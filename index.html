@@ -314,6 +314,28 @@
       font-weight: 600;
     }
 
+    /* 3-Line Referral Bonus Card */
+    .referral-card-3l {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(245, 158, 11, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-top: 18px;
+    }
+
+    .referral-card-3l h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .referral-card-3l p {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
     /* Game Cards Grid */
     .games-grid-large {
       display: grid;
@@ -620,7 +642,7 @@
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 13px;
-      padding: 10px;
+      padding: 11px;
       text-align: center;
       color: var(--text-main);
       font-family: inherit;
@@ -665,15 +687,17 @@
       color: #fcd34d;
     }
 
+    /* Enlarged Pack Currency Logo Box */
     .pack-thumb-wrap {
-      width: 66px;
-      height: 50px;
-      border-radius: 10px;
+      width: 88px;
+      height: 64px;
+      border-radius: 11px;
       overflow: hidden;
       display: grid;
       place-items: center;
-      margin: 4px 0 6px;
-      background: rgba(255, 255, 255, 0.03);
+      margin: 4px 0 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       position: relative;
     }
 
@@ -681,12 +705,11 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      position: relative;
-      z-index: 1;
+      display: block;
     }
 
     .pack-qty {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 800;
       color: #ffffff;
     }
@@ -758,11 +781,10 @@
     }
 
     .pay-badge-icon img {
-      position: relative;
-      z-index: 1;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .vip-box {
@@ -770,6 +792,7 @@
       border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: 16px;
       padding: 15px;
+      margin-top: 18px;
       margin-bottom: 16px;
     }
 
@@ -910,11 +933,10 @@
     }
 
     .soc-img-btn img {
-      position: relative;
-      z-index: 1;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .mf-pay-logos {
@@ -1225,30 +1247,6 @@
       cursor: pointer;
     }
 
-    .google-auth-btn {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: #ffffff;
-      color: #0f172a;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      margin-bottom: 12px;
-    }
-
-    .or-divider {
-      text-align: center;
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
     .feedback-box {
       margin-top: 10px;
       padding: 9px 11px;
@@ -1350,7 +1348,17 @@
       </div>
       <section class="games-grid-large" id="homeGamesGrid"></section>
 
-      <section class="vip-box" style="margin-top:20px;">
+      <!-- 3-Line Referral Bonus Section -->
+      <section class="referral-card-3l" id="referralSection">
+        <h3>🎁 Referral Bonus Program — Up to 1800 UC</h3>
+        <p>
+          Invite your squad and friends to top up on GameGalaxy BD using your Gmail or Player ID as referral.<br/>
+          Earn milestone referral rewards step by step and unlock up to 1800 UC bonus on qualifying referrals.<br/>
+          Claim your referral milestone directly with our support team after your friends complete their orders.
+        </p>
+      </section>
+
+      <section class="vip-box">
         <div class="sec-head" style="margin-top:0;">
           <span class="sec-title">VIP &amp; Monthly Gifts</span>
           <span class="sec-sub">Sign In Required</span>
@@ -1609,33 +1617,23 @@
     </div>
   </div>
 
-  <!-- Sign In Modal -->
+  <!-- Single-Box Sign In Modal -->
   <div class="modal-bg" id="signInModal">
     <div class="modal-box">
       <div class="modal-top">
-        <h3 style="font-size:15.5px; font-weight:800;">Sign In — GameGalaxy BD</h3>
+        <h3 style="font-size:15.5px; font-weight:800;">Sign In / Sign Up</h3>
         <button type="button" class="x-btn" id="closeSignInModal">×</button>
       </div>
 
-      <button type="button" class="google-auth-btn" id="continueGoogleBtn">
-        <svg width="18" height="18" viewBox="0 0 24 24">
-          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.74z"/>
-          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.1C3.26 21.3 7.31 24 12 24z"/>
-          <path fill="#FBBC05" d="M5.27 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.61H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.39l3.98-3.1z"/>
-          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.61l3.98 3.1c.95-2.85 3.6-4.96 6.73-4.96z"/>
-        </svg>
-        <span>Continue with Google</span>
-      </button>
+      <label class="input-lbl" for="siCombinedInput">Gmail &amp; Player ID *</label>
+      <input
+        type="text"
+        id="siCombinedInput"
+        class="txt-inp"
+        placeholder="Enter Gmail and Player ID (e.g. name@gmail.com | 5123456789)"
+      />
 
-      <div class="or-divider">or sign in with gamer profile</div>
-
-      <label class="input-lbl" for="siName">Gamer Name / Username *</label>
-      <input type="text" id="siName" class="txt-inp" placeholder="e.g. GamerRaju" />
-
-      <label class="input-lbl" for="siContact">Email / Phone / Telegram *</label>
-      <input type="text" id="siContact" class="txt-inp" placeholder="e.g. @gamerraju or +8801XXXXXXXXX" />
-
-      <button type="button" class="primary-submit" id="saveSignInBtn">Sign In</button>
+      <button type="button" class="primary-submit" id="saveSignInBtn">Continue</button>
       <div class="feedback-box" id="signInFeedback"></div>
     </div>
   </div>
@@ -1675,9 +1673,6 @@
     const BOT_TOKEN = "9289125061:AAFD6t7kc4WtpDR7pSoHhL2XkuJDV5Z4q5M";
     const CHAT_ID = "7920311549";
 
-    // Optional: Add your Google OAuth Web Client ID from Google Cloud Console for live Google login
-    const GOOGLE_CLIENT_ID = "";
-
     const SUPPORT_LINKS = {
       whatsapp: "https://wa.me/8801XXXXXXXXX?text=Hello%20GameGalaxy%20BD%20Support",
       telegram: "https://t.me/YourSupportUsername",
@@ -1710,7 +1705,7 @@
       return Math.random() < 0.5 ? "uc3.jpg" : "uc4.jpg";
     }
 
-    // Grand Opening discount: 10 to 200 BDT less than the reference prices in screenshots
+    // Grand Opening discount: 10 to 200 BDT less than reference prices
     const PUBG_GRAND_OPENING_PACKS = [
       { qty: "30 UC", ucNum: 30, bonus: "", refPrice: 54, strike: 59, discount: 10, off: "-8.47%", pop: "" },
       { qty: "60 UC", ucNum: 60, bonus: "", refPrice: 109, strike: 119, discount: 12, off: "-8.4%", pop: "Popular" },
@@ -1775,12 +1770,12 @@
         desc: "Fast Free Fire UID Diamonds and Booyah Pass top-up.",
         tournamentLabel: "Free Fire Official Turnament",
         packs: [
-          { id: "ff50", qty: "50 Diamonds", bonus: "", price: 35, strike: 45, savedBdt: 10, off: "-22%", pop: "Starter", img: "ff.jpg" },
-          { id: "ff115", qty: "115 Diamonds", bonus: "", price: 75, strike: 90, savedBdt: 15, off: "-17%", pop: "" , img: "ff.jpg" },
-          { id: "ff240", qty: "240 Diamonds", bonus: "+Event Bonus", price: 155, strike: 180, savedBdt: 25, off: "-14%", pop: "Popular", img: "ff.jpg" },
-          { id: "ff610", qty: "610 Diamonds", bonus: "Popular Pack", price: 400, strike: 440, savedBdt: 40, off: "-9%", pop: "Best", img: "ff.jpg" },
-          { id: "ff1240", qty: "1240 Diamonds", bonus: "High Value", price: 810, strike: 880, savedBdt: 70, off: "-8%", pop: "", img: "ff.jpg" },
-          { id: "ff2530", qty: "2530 Diamonds", bonus: "Pro Pack", price: 1620, strike: 1740, savedBdt: 120, off: "-7%", pop: "VIP", img: "ff.jpg" }
+          { id: "ff50", qty: "50 Diamonds", bonus: "", price: 35, strike: 45, savedBdt: 10, off: "-22%", pop: "Starter", img: "ffd.jpg" },
+          { id: "ff115", qty: "115 Diamonds", bonus: "", price: 75, strike: 90, savedBdt: 15, off: "-17%", pop: "", img: "ffd.jpg" },
+          { id: "ff240", qty: "240 Diamonds", bonus: "+Event Bonus", price: 155, strike: 180, savedBdt: 25, off: "-14%", pop: "Popular", img: "ffd.jpg" },
+          { id: "ff610", qty: "610 Diamonds", bonus: "Popular Pack", price: 400, strike: 440, savedBdt: 40, off: "-9%", pop: "Best", img: "ffd.jpg" },
+          { id: "ff1240", qty: "1240 Diamonds", bonus: "High Value", price: 810, strike: 880, savedBdt: 70, off: "-8%", pop: "", img: "ffd.jpg" },
+          { id: "ff2530", qty: "2530 Diamonds", bonus: "Pro Pack", price: 1620, strike: 1740, savedBdt: 120, off: "-7%", pop: "VIP", img: "ffd.jpg" }
         ]
       },
       {
@@ -1925,7 +1920,7 @@
     function payIconHtml(m) {
       return `
         <span class="pay-badge-icon" style="background:${m.color};">
-          <img src="${m.img}" alt="${m.name}" onerror="this.remove();" />
+          <img src="${m.img}" alt="${m.name}" onload="this.previousElementSibling && (this.previousElementSibling.style.display='none')" onerror="this.remove();" />
         </span>
       `;
     }
@@ -1935,8 +1930,8 @@
       wrap.innerHTML = SOCIAL_LINKS.map(
         (s) => `
           <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="soc-img-btn" title="${s.name}">
-            <span>${s.label}</span>
-            <img src="${s.img}" alt="${s.name}" onerror="this.remove();" />
+            <span class="soc-txt-fb">${s.label}</span>
+            <img src="${s.img}" alt="${s.name}" onload="if(this.previousElementSibling) this.previousElementSibling.style.display='none';" onerror="this.remove();" />
           </a>
         `
       ).join("");
@@ -2130,7 +2125,7 @@
         `💳 *Payment:* ${currentPay.name}\n` +
         `🧾 *TrxID:* \`${trx}\`\n` +
         `📞 *Contact:* ${contact}\n` +
-        `👤 *Account:* ${signedInUser ? signedInUser.name : "Guest"}\n` +
+        `👤 *Account:* ${signedInUser ? signedInUser.info : "Guest"}\n` +
         `🕒 *Time (BD):* ${bdTime}`;
 
       const btn = document.getElementById("popSubmitBtn");
@@ -2184,10 +2179,10 @@
 
     function updateUserLabels() {
       document.getElementById("homeSessionInfo").textContent = signedInUser
-        ? `Mode: Signed In (${signedInUser.name})`
+        ? `Mode: Signed In (${signedInUser.info})`
         : "Mode: Guest (Top-Up Ready)";
       document.getElementById("drawerUserSub").textContent = signedInUser
-        ? `${signedInUser.name} • ${signedInUser.contact}`
+        ? signedInUser.info
         : "Guest Account";
       document.getElementById("drawerAuthText").textContent = signedInUser ? "🚪 Logout" : "🔐 Sign In";
     }
@@ -2207,7 +2202,7 @@
       menuDrawer.classList.remove("open");
       document.getElementById("infoModalTitle").textContent = "Account Information";
       document.getElementById("infoModalBody").innerHTML = signedInUser
-        ? `<p><b>Status:</b> Signed In</p><p style="margin-top:6px;"><b>Name:</b> ${signedInUser.name}</p><p style="margin-top:6px;"><b>Contact:</b> ${signedInUser.contact}</p>`
+        ? `<p><b>Status:</b> Signed In</p><p style="margin-top:6px;"><b>Gmail &amp; Player ID:</b> ${signedInUser.info}</p>`
         : `<p>You are browsing as a <b>Guest</b>. Guest top-up is enabled; Sign In is required for VIP &amp; Monthly Gifts.</p>`;
       infoModal.classList.add("open");
     });
@@ -2252,28 +2247,15 @@
       }
     });
 
-    document.getElementById("continueGoogleBtn").addEventListener("click", () => {
-      if (!GOOGLE_CLIENT_ID) {
-        signInFeedback.className = "feedback-box err";
-        signInFeedback.textContent =
-          "Continue with Google button is ready—add your Google Cloud OAuth Client ID in GOOGLE_CLIENT_ID or sign in with your name & contact below.";
-        return;
-      }
-      signedInUser = { name: "Google Gamer", contact: "Google OAuth" };
-      signInModal.classList.remove("open");
-      updateUserLabels();
-    });
-
     document.getElementById("closeSignInModal").addEventListener("click", () => signInModal.classList.remove("open"));
     document.getElementById("saveSignInBtn").addEventListener("click", () => {
-      const n = document.getElementById("siName").value.trim();
-      const c = document.getElementById("siContact").value.trim();
-      if (!n || !c) {
+      const val = document.getElementById("siCombinedInput").value.trim();
+      if (!val) {
         signInFeedback.className = "feedback-box err";
-        signInFeedback.textContent = "Please enter your gamer name and contact.";
+        signInFeedback.textContent = "Please enter your Gmail and Player ID.";
         return;
       }
-      signedInUser = { name: n, contact: c };
+      signedInUser = { info: val };
       signInModal.classList.remove("open");
       updateUserLabels();
     });
@@ -2295,7 +2277,7 @@
           `🎁 *Gift Claim — GameGalaxy BD*\n` +
           `━━━━━━━━━━━━━━━━━━\n` +
           `🎉 *Gift:* ${giftTitle}\n` +
-          `👤 *User:* ${signedInUser.name} (${signedInUser.contact})`;
+          `👤 *User:* ${signedInUser.info}`;
         try {
           await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
             method: "POST",
@@ -2303,7 +2285,7 @@
             body: JSON.stringify({ chat_id: CHAT_ID, text: gMsg, parse_mode: "Markdown" })
           });
           homeGiftFeedback.className = "feedback-box ok";
-          homeGiftFeedback.textContent = `"${giftTitle}" claim request submitted for ${signedInUser.name}!`;
+          homeGiftFeedback.textContent = `"${giftTitle}" claim request submitted for ${signedInUser.info}!`;
         } catch {
           homeGiftFeedback.className = "feedback-box err";
           homeGiftFeedback.textContent = "Network error while sending gift claim.";
@@ -2337,7 +2319,7 @@
         `🎮 *Game:* ${currentGame.name}\n` +
         `🛡️ *Team / Player:* ${team}\n` +
         `🆔 *In-Game UID:* \`${tUid}\`\n` +
-        `👤 *Account:* ${signedInUser ? signedInUser.name : "Guest"}`;
+        `👤 *Account:* ${signedInUser ? signedInUser.info : "Guest"}`;
       try {
         await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
           method: "POST",
@@ -2360,7 +2342,7 @@
     document.getElementById("notifBtn").addEventListener("click", () => {
       document.getElementById("infoModalTitle").textContent = "Notifications";
       document.getElementById("infoModalBody").innerHTML =
-        "<p>🎉 Grand Opening Sale is live! Get ৳10–৳200 off across top-up packs. Sign In to claim VIP &amp; Monthly Best Purchase Gifts.</p>";
+        "<p>🎉 Grand Opening Sale is live! Get ৳10–৳200 off across top-up packs and up to 1800 UC referral bonus.</p>";
       infoModal.classList.add("open");
     });
 
