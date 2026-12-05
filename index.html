@@ -3,1041 +3,1751 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GameGalaxy BD — PUBG Mobile UC Top-Up Store</title>
+  <title>GameGalaxy BD — Official Gaming Top-Up &amp; Tournament Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #090d16;
-      --bg-card: #111827;
-      --bg-card-hover: #172033;
+      --bg-base: #090d16;
+      --bg-surface: #111827;
+      --bg-surface-2: #172033;
       --bg-input: #0b101d;
-      --accent: #38bdf8;
-      --accent-2: #6366f1;
+      --theme-primary: #38bdf8;
+      --theme-secondary: #6366f1;
+      --theme-glow: rgba(56, 189, 248, 0.22);
       --gold: #f59e0b;
       --success: #10b981;
       --danger: #ef4444;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
       --border: rgba(148, 163, 184, 0.16);
-      --glow: 0 0 28px rgba(56, 189, 248, 0.18);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
       font-family: 'Hind Siliguri', sans-serif;
       background:
-        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 35%),
-        radial-gradient(circle at 85% 15%, rgba(99, 102, 241, 0.15), transparent 38%),
-        var(--bg-main);
-      color: var(--text);
+        radial-gradient(circle at 12% 8%, var(--theme-glow), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.16), transparent 38%),
+        var(--bg-base);
+      color: var(--text-main);
       min-height: 100vh;
-      line-height: 1.55;
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background 0.35s ease;
     }
 
-    .display-font {
+    .font-hd {
       font-family: 'Rajdhani', 'Hind Siliguri', sans-serif;
     }
 
-    /* Navbar */
-    .navbar {
+    /* Top Navbar */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 50;
+      background: rgba(9, 13, 22, 0.88);
       backdrop-filter: blur(14px);
-      background: rgba(9, 13, 22, 0.82);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav-inner {
-      max-width: 1220px;
+    .topbar-inner {
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
-      color: var(--text);
+      color: var(--text-main);
+      min-width: 0;
     }
 
-    .brand-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
       display: grid;
       place-items: center;
       font-weight: 700;
-      font-size: 18px;
+      font-size: 16px;
       color: #06101d;
-      box-shadow: var(--glow);
+      flex-shrink: 0;
+      box-shadow: 0 0 18px var(--theme-glow);
     }
 
-    .brand-title {
-      font-size: 22px;
+    .brand-name {
+      font-size: 18px;
       font-weight: 700;
-      letter-spacing: 0.4px;
       line-height: 1.1;
+      white-space: nowrap;
     }
 
-    .brand-sub {
-      font-size: 12px;
-      color: var(--accent);
+    .brand-tag {
+      font-size: 11px;
+      color: var(--theme-primary);
       font-weight: 600;
+      white-space: nowrap;
     }
 
-    .nav-actions {
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
+    }
+
+    .nav-links a,
+    .nav-links button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 8px;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links button:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .signin-btn {
+      background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+      color: #050b14;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: 0.2s ease;
+    }
+
+    .signin-btn.signed-in {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 14px 64px;
+    }
+
+    /* Game Switcher Strip */
+    .game-bar-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .game-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
 
-    .pill {
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px;
+    .game-bar-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .game-bar-hint {
+      font-size: 11.5px;
+      color: var(--theme-primary);
       font-weight: 600;
+    }
+
+    .games-scroll {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+    }
+
+    .game-chip {
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      background: rgba(17, 24, 39, 0.85);
-      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-main);
+      font-family: inherit;
+      transition: 0.2s ease;
+    }
+
+    .game-chip:hover {
+      background: var(--bg-surface-2);
+      border-color: var(--theme-primary);
+    }
+
+    .game-chip.active {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+      border-color: var(--theme-primary);
+      box-shadow: 0 0 0 2px var(--theme-glow);
+    }
+
+    .game-mini-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .game-chip-name {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .game-chip-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    /* Event Hero Banner with Bottom-Right Tournament Card */
+    .event-hero {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 20px;
+      margin-bottom: 18px;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .event-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--hero-bg);
+      opacity: 0.95;
+      z-index: 0;
+      transition: background 0.35s ease;
+    }
+
+    .event-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 13, 22, 0.25) 0%, rgba(9, 13, 22, 0.88) 100%);
+      z-index: 1;
+    }
+
+    .hero-content-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-game-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .hero-emblem {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .event-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(9, 13, 22, 0.72);
+      border: 1px solid var(--theme-primary);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-size: clamp(22px, 3.6vw, 34px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: #e2e8f0;
+      max-width: 640px;
+      margin-top: 6px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .primary-action {
+      background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+      color: #050b14;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: 0.2s ease;
     }
 
-    .pill:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .pill.live {
-      border-color: rgba(16, 185, 129, 0.4);
-      color: #6ee7b7;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 10px var(--success);
-    }
-
-    /* Hero */
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 26px 20px 64px;
-    }
-
-    .hero {
-      background: linear-gradient(125deg, rgba(17, 24, 39, 0.96), rgba(15, 23, 42, 0.85)),
-                  linear-gradient(90deg, rgba(56, 189, 248, 0.12), rgba(99, 102, 241, 0.14));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px;
-      margin-bottom: 26px;
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 24px;
-      align-items: center;
-      box-shadow: var(--glow);
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(245, 158, 11, 0.14);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .hero h1 {
-      font-size: clamp(28px, 4vw, 42px);
-      line-height: 1.15;
-      margin-bottom: 10px;
-      font-weight: 700;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(90deg, var(--accent), #a5b4fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 15.5px;
-      margin-bottom: 18px;
-    }
-
-    .steps-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .step-box {
-      background: rgba(9, 13, 22, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .step-num {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 2px;
-    }
-
-    .step-text {
-      font-size: 13.5px;
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .support-panel {
-      background: rgba(9, 13, 22, 0.78);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .support-panel h3 {
-      font-size: 17px;
-      margin-bottom: 6px;
-    }
-
-    .support-panel p {
-      font-size: 13.5px;
-      margin-bottom: 14px;
-    }
-
-    .support-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .sup-btn {
+    /* Bottom-Right Official Tournament Box inside Hero */
+    .hero-bottom-bar {
+      position: relative;
+      z-index: 2;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
-      padding: 11px 14px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 14.5px;
-      border: 1px solid var(--border);
-      transition: 0.2s ease;
-      color: var(--text);
-    }
-
-    .sup-btn.wa {
-      background: rgba(16, 185, 129, 0.13);
-      border-color: rgba(16, 185, 129, 0.35);
-      color: #a7f3d0;
-    }
-
-    .sup-btn.tg {
-      background: rgba(56, 189, 248, 0.13);
-      border-color: rgba(56, 189, 248, 0.35);
-      color: #bae6fd;
-    }
-
-    .sup-btn.ms {
-      background: rgba(99, 102, 241, 0.15);
-      border-color: rgba(99, 102, 241, 0.38);
-      color: #c7d2fe;
-    }
-
-    .sup-btn:hover {
-      transform: translateX(3px);
-      filter: brightness(1.08);
-    }
-
-    /* Main Layout */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .section-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      margin-bottom: 22px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-      gap: 10px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
-    .section-title {
+    .hero-quick-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quick-pill {
+      background: rgba(9, 13, 22, 0.72);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .tournament-corner-card {
+      margin-left: auto;
+      background: rgba(9, 13, 22, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--theme-primary);
+      box-shadow: 0 0 22px var(--theme-glow);
+      border-radius: 14px;
+      padding: 12px 14px;
+      max-width: 290px;
+      width: 100%;
+    }
+
+    .tourn-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .tourn-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .tourn-game-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 9px;
+    }
+
+    .enter-now-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold), #ea580c);
+      color: #090d16;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .enter-now-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Feature Tabs */
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .sub-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sub-tab {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s ease;
+    }
+
+    .sub-tab.active {
+      background: var(--theme-primary);
+      color: #050b14;
+      border-color: var(--theme-primary);
+    }
+
+    /* Main Grid: Shop + Order Summary */
+    .store-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 19px;
-      font-weight: 700;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .badge-step {
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 2px 10px;
+    .step-pill {
+      font-size: 11.5px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
-    /* UID Input */
-    .field-group {
-      margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--theme-primary);
+      border: 1px solid var(--theme-primary);
     }
 
     label {
       display: block;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
       color: #e2e8f0;
     }
 
-    .input-control,
-    select {
+    .field-input {
       width: 100%;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 15px;
+      color: var(--text-main);
+      padding: 11px 13px;
+      border-radius: 11px;
+      font-size: 14.5px;
       font-family: inherit;
       outline: none;
-      transition: 0.2s ease;
     }
 
-    .input-control:focus,
-    select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+    .field-input:focus {
+      border-color: var(--theme-primary);
     }
 
-    .hint {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 6px;
+    .help-text {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 5px;
     }
 
-    /* UC Packages Grid */
-    .uc-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .uc-item {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      cursor: pointer;
-      transition: 0.2s ease;
-      position: relative;
-      text-align: left;
-      color: var(--text);
-      font-family: inherit;
-    }
-
-    .uc-item:hover {
-      background: var(--bg-card-hover);
-      border-color: rgba(56, 189, 248, 0.45);
-      transform: translateY(-2px);
-    }
-
-    .uc-item.active {
-      background: linear-gradient(160deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.14));
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28);
-    }
-
-    .uc-tag {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.18);
-      color: #fcd34d;
-    }
-
-    .uc-amount {
-      font-size: 18px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-
-    .uc-price {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    /* Payment Selector */
-    .pay-grid {
+    /* Pack Cards Grid */
+    .pack-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 16px;
     }
 
-    .pay-btn {
+    .pack-card {
       background: var(--bg-input);
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 11px 12px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
+      border-radius: 13px;
+      padding: 11px;
+      text-align: left;
+      color: var(--text-main);
       font-family: inherit;
-      transition: 0.2s ease;
+      cursor: pointer;
+      position: relative;
+      transition: 0.18s ease;
+    }
+
+    .pack-card:hover {
+      background: var(--bg-surface-2);
+      border-color: var(--theme-primary);
+    }
+
+    .pack-card.selected {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      border-color: var(--theme-primary);
+      box-shadow: 0 0 0 2px var(--theme-glow);
+    }
+
+    .pack-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .pack-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+
+    .pack-disc {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+    }
+
+    .pack-main {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .pack-bonus {
+      font-size: 11.5px;
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    .pack-price {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--theme-primary);
+      margin-top: 4px;
+    }
+
+    .pack-old {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-left: 4px;
+    }
+
+    /* Payment Grid */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .method-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 9px 8px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
       text-align: center;
     }
 
-    .pay-btn:hover {
-      border-color: rgba(56, 189, 248, 0.45);
+    .method-btn.active {
+      border-color: var(--theme-primary);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--theme-primary);
     }
 
-    .pay-btn.active {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: var(--accent);
-      color: #e0f2fe;
-    }
-
-    .pay-details-box {
+    .pay-box {
       background: var(--bg-input);
-      border: 1px dashed rgba(56, 189, 248, 0.45);
-      border-radius: 14px;
-      padding: 15px;
-      margin-bottom: 16px;
+      border: 1px dashed var(--theme-primary);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
     }
 
-    .pay-row {
+    .pay-acc-line {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
+      gap: 8px;
+      margin-bottom: 6px;
     }
 
-    .pay-account {
-      font-size: 16px;
+    .pay-acc-val {
+      font-size: 14px;
       font-weight: 700;
       color: #fcd34d;
       word-break: break-all;
     }
 
-    .copy-btn {
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12.5px;
+    .copy-mini-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--theme-primary);
+      color: var(--theme-primary);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
       font-weight: 700;
-      cursor: pointer;
       font-family: inherit;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .copy-btn:hover {
-      background: rgba(56, 189, 248, 0.26);
-    }
-
-    .pay-note {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* Checkout Summary Card */
-    .summary-sticky {
+    /* Order Summary Box */
+    .summary-card {
       position: sticky;
-      top: 84px;
-      background: var(--bg-card);
+      top: 68px;
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: var(--glow);
+      border-radius: 16px;
+      padding: 16px;
     }
 
-    .summary-title {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .sum-line {
+    .sum-row {
       display: flex;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-      font-size: 14.5px;
+      gap: 8px;
+      font-size: 13.5px;
+      margin-bottom: 8px;
     }
 
-    .sum-label {
-      color: var(--muted);
+    .sum-key {
+      color: var(--text-muted);
     }
 
-    .sum-val {
-      font-weight: 600;
+    .sum-v {
+      font-weight: 700;
       text-align: right;
     }
 
-    .sum-total {
+    .sum-total-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 12px;
-      margin-top: 10px;
-      margin-bottom: 16px;
       border-top: 1px solid var(--border);
-      font-size: 18px;
+      padding-top: 10px;
+      margin: 10px 0 14px;
+      font-size: 17px;
       font-weight: 700;
     }
 
-    .sum-total span:last-child {
-      color: var(--accent);
+    .sum-total-row span:last-child {
+      color: var(--theme-primary);
     }
 
-    .submit-btn {
+    .order-submit-btn {
       width: 100%;
-      padding: 14px 18px;
+      padding: 13px 16px;
       border: none;
-      border-radius: 13px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #050b14;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      transition: 0.2s ease;
-    }
-
-    .submit-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
-    }
-
-    .submit-btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    .status-box {
-      margin-top: 14px;
-      padding: 12px 14px;
       border-radius: 12px;
-      font-size: 13.5px;
+      background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+      color: #050b14;
+      font-size: 15.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .alert-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
       display: none;
     }
 
-    .status-box.success {
+    .alert-msg.ok {
       display: block;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.45);
       color: #a7f3d0;
     }
 
-    .status-box.error {
+    .alert-msg.err {
       display: block;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.45);
       color: #fecaca;
     }
 
+    /* VIP & Monthly Gift Section */
+    .gift-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .gift-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .gift-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      margin-bottom: 6px;
+    }
+
+    .gift-card h4 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .gift-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .claim-btn {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* FAQ & Customer Service */
+    .faq-list details {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+    }
+
+    .faq-list summary {
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .faq-list p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 7px;
+    }
+
+    .cs-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .cs-link {
+      text-decoration: none;
+      padding: 11px 10px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid var(--border);
+      color: #ffffff;
+    }
+
+    .cs-wa { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.4); color: #a7f3d0; }
+    .cs-tg { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.4); color: #bae6fd; }
+    .cs-ms { background: rgba(99, 102, 241, 0.18); border-color: rgba(99, 102, 241, 0.45); color: #c7d2fe; }
+
+    /* Payment Logos Strip */
+    .pay-logos-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .pay-logo-tag {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
     /* Footer */
-    footer {
-      max-width: 1220px;
-      margin: 20px auto 0;
-      padding: 22px 20px 40px;
+    .site-footer {
       border-top: 1px solid var(--border);
+      background: rgba(9, 13, 22, 0.9);
+      padding: 20px 14px 36px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
-      color: var(--muted);
-      font-size: 13.5px;
+      gap: 10px;
     }
 
-    .footer-links {
+    /* Modal (Sign In & Tournament) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
       display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
     }
 
-    .footer-links a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      max-width: 420px;
+      width: 100%;
     }
 
-    @media (max-width: 920px) {
-      .hero,
-      .main-grid {
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #ffffff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .store-grid {
         grid-template-columns: 1fr;
       }
-      .summary-sticky {
+      .summary-card {
         position: static;
+      }
+      .nav-links {
+        display: none;
       }
     }
 
     @media (max-width: 600px) {
-      .steps-strip,
-      .uc-grid,
-      .pay-grid {
-        grid-template-columns: 1fr 1fr;
+      .games-scroll {
+        grid-template-columns: repeat(2, 1fr);
       }
-      .steps-strip {
+      .pack-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .method-grid,
+      .gift-grid,
+      .cs-buttons {
         grid-template-columns: 1fr;
+      }
+      .tournament-corner-card {
+        max-width: 100%;
       }
     }
   </style>
 </head>
 <body>
 
-  <nav class="navbar">
-    <div class="nav-inner">
-      <a class="brand" href="#">
-        <div class="brand-badge display-font">GG</div>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand" id="homeBrandBtn">
+        <div class="brand-logo font-hd">GG</div>
         <div>
-          <div class="brand-title display-font">GameGalaxy BD</div>
-          <div class="brand-sub">PUBG Mobile UC Top-Up</div>
+          <div class="brand-name font-hd">GameGalaxy BD</div>
+          <div class="brand-tag" id="activeThemeTag">Galaxy Theme • Top-Up Hub</div>
         </div>
       </a>
-      <div class="nav-actions">
-        <span class="pill live"><span class="dot"></span> Order Open</span>
-        <a class="pill" href="#order-section">UC কিনুন</a>
-        <a class="pill" href="#support-box">সাপোর্ট</a>
+
+      <nav class="nav-links">
+        <a href="#games-section">Games</a>
+        <a href="#order-form">Top-Up</a>
+        <a href="#vip-gifts">VIP &amp; Gifts</a>
+        <a href="#faq-section">FAQ</a>
+        <a href="#cs-section">Support</a>
+      </nav>
+
+      <div class="top-right">
+        <button type="button" class="signin-btn" id="openAuthBtn">
+          <span id="authBtnLabel">Sign In</span>
+        </button>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <main class="container">
-    <section class="hero">
-      <div>
-        <div class="hero-tag">⚡ Instant Player ID Top-Up • BD &amp; Asia</div>
-        <h1>সহজ ও দ্রুত <span>PUBG Mobile UC</span> টপ-আপ সেন্টার</h1>
-        <p>
-          আপনার Player ID (UID) দিন, পছন্দের UC প্যাক সিলেক্ট করুন, নির্ধারিত মাধ্যমে পেমেন্ট করে TrxID সাবমিট করুন। অর্ডার সাবমিট হওয়া মাত্রই আমাদের সিস্টেমে লাইভ অ্যালার্ট পৌঁছে যাবে।
-        </p>
-        <div class="steps-strip">
-          <div class="step-box">
-            <div class="step-num">ধাপ ০১</div>
-            <div class="step-text">Player ID ও UC প্যাক সিলেক্ট করুন</div>
+  <main class="wrap">
+    <!-- Game Selector (PUBG Mobile + Free Fire + Other Popular Games) -->
+    <section class="game-bar-card" id="games-section">
+      <div class="game-bar-top">
+        <div class="game-bar-title">গেম সিলেক্ট করুন (লোগোতে ক্লিক করে ভেতরে যান)</div>
+        <div class="game-bar-hint" id="currentGameBadge">Active: PUBG Mobile</div>
+      </div>
+      <div class="games-scroll" id="gamesGrid"></div>
+    </section>
+
+    <!-- Dynamic Game Event Hero + Bottom-Right Official Tournament Card -->
+    <section class="event-hero" id="eventHero">
+      <div class="hero-content-row">
+        <div>
+          <div class="hero-game-head">
+            <div class="hero-emblem font-hd" id="heroEmblem">PM</div>
+            <div>
+              <div class="event-badge" id="heroEventBadge">🔥 Latest Event • Royale &amp; UC Rush</div>
+              <h1 class="hero-title" id="heroTitle">PUBG Mobile Official Top-Up</h1>
+            </div>
           </div>
-          <div class="step-box">
-            <div class="step-num">ধাপ ০২</div>
-            <div class="step-text">পেমেন্ট করে TrxID কপি করুন</div>
-          </div>
-          <div class="step-box">
-            <div class="step-num">ধাপ ০৩</div>
-            <div class="step-text">ফর্ম সাবমিট করে UC বুঝে নিন</div>
+          <p class="hero-desc" id="heroDesc">
+            আপনার Player ID (UID) দিয়ে দ্রুত UC টপ-আপ করুন। Sign In ছাড়াই সরাসরি অর্ডার করতে পারবেন, আর VIP ও Monthly Gift-এ Sign In বাধ্যতামূলক।
+          </p>
+          <div class="hero-cta-row">
+            <a href="#order-form" class="primary-action" id="heroTopupCta">এখনই Top-Up করুন ↓</a>
+            <span class="quick-pill" id="heroRegionPill">BD / Global UID Support</span>
           </div>
         </div>
       </div>
 
-      <aside class="support-panel" id="support-box">
-        <h3>লাইভ সাপোর্ট চ্যানেল</h3>
-        <p>পেমেন্ট বা ডেলিভারি সংক্রান্ত যেকোনো সহায়তায় সরাসরি যোগাযোগ করুন:</p>
-        <div class="support-grid">
-          <a id="waLink" class="sup-btn wa" href="#" target="_blank" rel="noopener noreferrer">
-            <span>💬 WhatsApp Support</span>
-            <span>চ্যাট করুন →</span>
-          </a>
-          <a id="tgLink" class="sup-btn tg" href="#" target="_blank" rel="noopener noreferrer">
-            <span>✈️ Telegram Support</span>
-            <span>মেসেজ দিন →</span>
-          </a>
-          <a id="msLink" class="sup-btn ms" href="#" target="_blank" rel="noopener noreferrer">
-            <span>💙 Messenger Support</span>
-            <span>ইনবক্স করুন →</span>
-          </a>
+      <div class="hero-bottom-bar">
+        <div class="hero-quick-tags">
+          <span class="quick-pill">⚡ Fast UID Delivery</span>
+          <span class="quick-pill">🎁 VIP &amp; Monthly Rewards</span>
+          <span class="quick-pill">🛡️ Verified TrxID Flow</span>
         </div>
-      </aside>
+
+        <!-- Bottom-Right Official Tournament Box -->
+        <div class="tournament-corner-card" id="tournamentCard">
+          <div class="tourn-label">🏆 Official Esports Hub</div>
+          <div class="tourn-title">Game Galaxy Official Turnament</div>
+          <div class="tourn-game-meta" id="tournGameSub">PUBG Mobile Tournament Division</div>
+          <button type="button" class="enter-now-btn" id="enterTournamentBtn">Enter Now →</button>
+        </div>
+      </div>
     </section>
 
-    <form id="orderForm" class="main-grid" novalidate>
-      <div id="order-section">
-        <!-- Step 1: UID & UC Package -->
-        <div class="section-card">
-          <div class="section-head">
-            <div class="section-title">
-              <span class="badge-step">ধাপ ১</span>
-              Player ID ও UC প্যাকেজ
-            </div>
+    <!-- Quick Section Tabs -->
+    <div class="sub-tabs">
+      <button type="button" class="sub-tab active" data-target="#order-form">💎 UC / Diamond Top-Up</button>
+      <button type="button" class="sub-tab" data-target="#vip-gifts">🎁 VIP &amp; Monthly Gift</button>
+      <button type="button" class="sub-tab" data-target="#faq-section">❓ FAQ</button>
+      <button type="button" class="sub-tab" data-target="#cs-section">🎧 Customer Service</button>
+    </div>
+
+    <!-- Main Top-Up Form & Order Summary -->
+    <form id="order-form" class="store-grid" novalidate>
+      <div>
+        <!-- Step 1: UID & Game Packs -->
+        <div class="panel">
+          <div class="panel-title">
+            <span id="packStepHeading">ধাপ ১: Player ID ও PUBG Mobile প্যাক</span>
+            <span class="step-pill" id="currencyUnitPill">UC</span>
           </div>
 
-          <div class="field-group">
-            <label for="playerUid">PUBG Mobile Player ID (UID) *</label>
+          <div style="margin-bottom: 14px;">
+            <label for="uidInput" id="uidLabel">Player ID (UID) *</label>
             <input
               type="text"
-              id="playerUid"
-              class="input-control"
+              id="uidInput"
+              class="field-input"
               placeholder="যেমন: 5123456789"
               required
             />
-            <div class="hint">গেমের প্রোফাইলে গিয়ে নামের নিচে থাকা সঠিক ডিজিটাল UID লিখুন।</div>
+            <div class="help-text" id="uidHelpText">Sign In না করেই সরাসরি Player ID দিয়ে Top-Up করতে পারবেন।</div>
           </div>
 
-          <div class="field-group" style="margin-bottom: 0;">
-            <label>UC প্যাকেজ সিলেক্ট করুন *</label>
-            <div class="uc-grid" id="ucGrid"></div>
-          </div>
+          <label id="packGridLabel">প্যাক সিলেক্ট করুন *</label>
+          <div class="pack-grid" id="packsGrid"></div>
         </div>
 
         <!-- Step 2: Payment Method & TrxID -->
-        <div class="section-card">
-          <div class="section-head">
-            <div class="section-title">
-              <span class="badge-step">ধাপ ২</span>
-              পেমেন্ট মাধ্যম ও TrxID
-            </div>
+        <div class="panel">
+          <div class="panel-title">
+            <span>ধাপ ২: পেমেন্ট মাধ্যম ও TrxID</span>
+            <span class="step-pill">Instant Alert</span>
           </div>
 
-          <div class="pay-grid" id="payGrid"></div>
+          <div class="method-grid" id="methodsGrid"></div>
 
-          <div class="pay-details-box">
-            <div class="pay-row">
+          <div class="pay-box">
+            <div class="pay-acc-line">
               <div>
-                <div class="hint" style="margin-top: 0;">সিলেক্টেড মাধ্যমের নম্বর / অ্যাড্রেস:</div>
-                <div class="pay-account" id="payAccountText">01XXXXXXXXX</div>
+                <div class="help-text" style="margin-top: 0;">পেমেন্ট নম্বর / অ্যাড্রেস:</div>
+                <div class="pay-acc-val" id="payAccountDisplay">01XXXXXXXXX (Personal)</div>
               </div>
-              <button type="button" class="copy-btn" id="copyAccountBtn">Copy</button>
+              <button type="button" class="copy-mini-btn" id="copyPayBtn">Copy</button>
             </div>
-            <div class="pay-note" id="payInstructionText"></div>
+            <div class="help-text" id="payNoteDisplay"></div>
           </div>
 
-          <div class="field-group">
-            <label for="trxId">Transaction ID (TrxID) / TxHash *</label>
+          <div style="margin-bottom: 12px;">
+            <label for="trxInput">Transaction ID (TrxID) / TxHash *</label>
             <input
               type="text"
-              id="trxId"
-              class="input-control"
-              placeholder="পেমেন্ট করার পর পাওয়া TrxID বা Hash লিখুন"
+              id="trxInput"
+              class="field-input"
+              placeholder="পেমেন্টের TrxID বা Hash লিখুন"
               required
             />
           </div>
 
-          <div class="field-group" style="margin-bottom: 0;">
-            <label for="customerContact">আপনার Telegram Username / WhatsApp / ফোন নম্বর *</label>
+          <div>
+            <label for="contactInput">আপনার Telegram / WhatsApp / ফোন নম্বর *</label>
             <input
               type="text"
-              id="customerContact"
-              class="input-control"
+              id="contactInput"
+              class="field-input"
               placeholder="যেমন: @username অথবা 017XXXXXXXX"
               required
             />
           </div>
+
+          <div class="pay-logos-row">
+            <span class="pay-logo-tag">bKash</span>
+            <span class="pay-logo-tag">Nagad</span>
+            <span class="pay-logo-tag">Rocket</span>
+            <span class="pay-logo-tag">Upay</span>
+            <span class="pay-logo-tag">Binance TRC20</span>
+            <span class="pay-logo-tag">Bank Transfer</span>
+          </div>
+        </div>
+
+        <!-- VIP Member Gift & Monthly Best Purchase Gift -->
+        <div class="panel" id="vip-gifts">
+          <div class="panel-title">
+            <span>🎁 VIP Member Gift &amp; Monthly Best Purchase Gift</span>
+            <span class="step-pill">Sign In Required</span>
+          </div>
+          <p class="help-text" style="margin-bottom: 12px;">
+            নরমাল Top-Up-এ Sign In লাগে না, কিন্তু VIP Member Gift বা Monthly Best Purchase Gift Claim করতে অবশ্যই Sign In করতে হবে।
+          </p>
+
+          <div class="gift-grid">
+            <div class="gift-card">
+              <span class="gift-badge">VIP EXCLUSIVE</span>
+              <h4>GameGalaxy BD VIP Member Gift</h4>
+              <p>নিয়মিত ক্রেতা ও VIP মেম্বারদের জন্য বিশেষ বোনাস UC / Diamond ও প্রাইওরিটি সাপোর্ট রিওয়ার্ড।</p>
+              <button type="button" class="claim-btn" data-gift="VIP Member Gift">VIP Gift Claim করুন</button>
+            </div>
+
+            <div class="gift-card">
+              <span class="gift-badge">MONTHLY LEADERBOARD</span>
+              <h4>Monthly Best Purchase Gift</h4>
+              <p>প্রতি মাসে সর্বোচ্চ Top-Up সম্পন্নকারী ইউজারদের জন্য মাসিক স্পেশাল গিফট প্যাক।</p>
+              <button type="button" class="claim-btn" data-gift="Monthly Best Purchase Gift">Monthly Gift Claim করুন</button>
+            </div>
+          </div>
+          <div id="giftFeedback" class="alert-msg" style="margin-top: 10px;"></div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="panel" id="faq-section">
+          <div class="panel-title">
+            <span>❓ Frequently Asked Questions (FAQ)</span>
+          </div>
+          <div class="faq-list">
+            <details open>
+              <summary>১. Top-Up করতে কি Sign In করা বাধ্যতামূলক?</summary>
+              <p>না। Sign In না করেই সরাসরি Player ID, প্যাক, পেমেন্ট মাধ্যম এবং TrxID দিয়ে Top-Up অর্ডার করতে পারবেন। শুধু VIP Member Gift বা Monthly Best Purchase Gift Claim করতে Sign In প্রয়োজন।</p>
+            </details>
+            <details>
+              <summary>২. "Game Galaxy Official Turnament" বাটন কীভাবে কাজ করে?</summary>
+              <p>আপনি যে গেমের (যেমন PUBG Mobile বা Free Fire) ভেতরে থাকবেন, সেই গেমের অফিশিয়াল টুর্নামেন্ট সেকশন ও এন্ট্রি উইন্ডো খুলবে।</p>
+            </details>
+            <details>
+              <summary>৩. পেমেন্টের পর কত সময়ে UC বা Diamonds ডেলিভারি হয়?</summary>
+              <p>TrxID যাচাইয়ের পর সাধারণত দ্রুততম সময়ের মধ্যে আপনার Player ID-তে ডেলিভারি সম্পন্ন করা হয়। বিলম্ব হলে নিচের Customer Service-এ যোগাযোগ করুন।</p>
+            </details>
+          </div>
+        </div>
+
+        <!-- Customer Service Section -->
+        <div class="panel" id="cs-section" style="margin-bottom: 0;">
+          <div class="panel-title">
+            <span>🎧 Customer Service</span>
+            <span class="step-pill">3 Channels</span>
+          </div>
+          <p class="help-text" style="margin-bottom: 12px;">
+            অর্ডার, পেমেন্ট বা টুর্নামেন্ট সংক্রান্ত যেকোনো সহায়তায় WhatsApp, Telegram বা Messenger-এ মেসেজ দিন:
+          </p>
+          <div class="cs-buttons">
+            <a id="csWaLink" href="#" target="_blank" rel="noopener noreferrer" class="cs-link cs-wa">💬 WhatsApp</a>
+            <a id="csTgLink" href="#" target="_blank" rel="noopener noreferrer" class="cs-link cs-tg">✈️ Telegram</a>
+            <a id="csMsLink" href="#" target="_blank" rel="noopener noreferrer" class="cs-link cs-ms">💙 Messenger</a>
+          </div>
         </div>
       </div>
 
-      <!-- Right Summary & Submit -->
-      <aside class="summary-sticky">
-        <div class="summary-title">অর্ডার সামারি</div>
-
-        <div class="sum-line">
-          <span class="sum-label">Player UID:</span>
-          <span class="sum-val" id="sumUid">—</span>
-        </div>
-        <div class="sum-line">
-          <span class="sum-label">সিলেক্টেড প্যাক:</span>
-          <span class="sum-val" id="sumPack">60 UC</span>
-        </div>
-        <div class="sum-line">
-          <span class="sum-label">পেমেন্ট মেথড:</span>
-          <span class="sum-val" id="sumMethod">bKash</span>
-        </div>
-        <div class="sum-line">
-          <span class="sum-label">TrxID:</span>
-          <span class="sum-val" id="sumTrx">—</span>
+      <!-- Sticky Order Summary -->
+      <aside class="summary-card">
+        <div class="panel-title" style="margin-bottom: 10px;">
+          <span>অর্ডার সামারি</span>
+          <span class="step-pill" id="sumGamePill">PUBG Mobile</span>
         </div>
 
-        <div class="sum-total">
-          <span>পরিশোধযোগ্য মূল্য</span>
-          <span id="sumPrice">৳115</span>
+        <div class="sum-row">
+          <span class="sum-key">Account Status:</span>
+          <span class="sum-v" id="sumUserStatus">Guest (No Sign-In)</span>
+        </div>
+        <div class="sum-row">
+          <span class="sum-key">Player UID:</span>
+          <span class="sum-v" id="sumUid">—</span>
+        </div>
+        <div class="sum-row">
+          <span class="sum-key">সিলেক্টেড প্যাক:</span>
+          <span class="sum-v" id="sumPack">60 UC</span>
+        </div>
+        <div class="sum-row">
+          <span class="sum-key">পেমেন্ট মেথড:</span>
+          <span class="sum-v" id="sumPay">bKash</span>
+        </div>
+        <div class="sum-row">
+          <span class="sum-key">TrxID:</span>
+          <span class="sum-v" id="sumTrx">—</span>
         </div>
 
-        <button type="submit" class="submit-btn" id="submitBtn">অর্ডার কনফার্ম করুন</button>
+        <div class="sum-total-row">
+          <span>মোট মূল্য</span>
+          <span id="sumTotal">৳115</span>
+        </div>
 
-        <div id="statusBox" class="status-box" role="alert"></div>
+        <button type="submit" class="order-submit-btn" id="submitOrderBtn">অর্ডার সাবমিট করুন</button>
+        <div id="orderStatusBox" class="alert-msg"></div>
       </aside>
     </form>
   </main>
 
-  <footer>
-    <div>© <span id="year"></span> GameGalaxy BD. All rights reserved.</div>
-    <div class="footer-links">
-      <a id="footerWa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-      <a id="footerTg" href="#" target="_blank" rel="noopener noreferrer">Telegram</a>
-      <a id="footerMs" href="#" target="_blank" rel="noopener noreferrer">Messenger</a>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© <span id="footerYear"></span> GameGalaxy BD. All rights reserved.</div>
+      <div>Payments: bKash • Nagad • Rocket • Upay • Binance TRC20 • Bank Transfer</div>
     </div>
   </footer>
 
+  <!-- Sign In Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="authModalTitle">Sign In — GameGalaxy BD</h3>
+        <button type="button" class="modal-close" id="closeAuthModal">×</button>
+      </div>
+      <p class="help-text" style="margin-bottom: 12px;">
+        VIP Member Gift ও Monthly Best Purchase Gift Claim করার জন্য আপনার নাম/ইমেইল বা Player ID দিয়ে Sign In করুন।
+      </p>
+      <div style="margin-bottom: 10px;">
+        <label for="authNameInput">আপনার নাম বা ইউজারনেম *</label>
+        <input type="text" id="authNameInput" class="field-input" placeholder="যেমন: GamerRaju" />
+      </div>
+      <div style="margin-bottom: 14px;">
+        <label for="authContactInput">ইমেইল বা ফোন / Telegram *</label>
+        <input type="text" id="authContactInput" class="field-input" placeholder="যেমন: @gamerraju বা 017XXXXXXXX" />
+      </div>
+      <button type="button" class="order-submit-btn" id="confirmSignInBtn">Sign In সম্পন্ন করুন</button>
+    </div>
+  </div>
+
+  <!-- Tournament Modal -->
+  <div class="modal-backdrop" id="tournamentModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="tournModalTitle">Game Galaxy Official Turnament</h3>
+        <button type="button" class="modal-close" id="closeTournModal">×</button>
+      </div>
+      <p class="help-text" id="tournModalDesc" style="margin-bottom: 12px;"></p>
+      <div style="margin-bottom: 10px;">
+        <label for="tournTeamInput">Squad / Player Name *</label>
+        <input type="text" id="tournTeamInput" class="field-input" placeholder="টিম বা প্লেয়ারের নাম লিখুন" />
+      </div>
+      <div style="margin-bottom: 12px;">
+        <label for="tournUidInput">In-Game UID *</label>
+        <input type="text" id="tournUidInput" class="field-input" placeholder="গেমের UID লিখুন" />
+      </div>
+      <button type="button" class="enter-now-btn" id="submitTournRegBtn">Tournament Request পাঠান</button>
+      <div id="tournFeedback" class="alert-msg"></div>
+    </div>
+  </div>
+
   <script>
-    // ==========================================
+    // ======================================================
     // ১. TELEGRAM BOT কনফিগারেশন
-    // ==========================================
+    // ======================================================
     const BOT_TOKEN = "9289125061:AAFD6t7kc4WtpDR7pSoHhL2XkuJDV5Z4q5M";
     const CHAT_ID = "7920311549";
 
-    // ==========================================
-    // ২. সাপোর্ট লিংক কনফিগারেশন
-    // নিচের লিংক/নম্বরগুলো নিজের আসল তথ্য দিয়ে আপডেট করে নাও
-    // ==========================================
-    const SUPPORT_CONFIG = {
-      whatsapp: "https://wa.me/8801XXXXXXXXX?text=Hello%20GameGalaxy%20BD%2C%20I%20need%20help%20with%20UC%20order.",
+    // ======================================================
+    // ২. সাপোর্ট লিংকসমূহ (নিজের আসল লিংক বসাও)
+    // ======================================================
+    const SUPPORT_LINKS = {
+      whatsapp: "https://wa.me/8801XXXXXXXXX?text=Hello%20GameGalaxy%20BD%20Support",
       telegram: "https://t.me/YourSupportUsername",
       messenger: "https://m.me/YourPageUsername"
     };
 
-    // ==========================================
-    // ৩. UC প্যাকেজ ও দাম (নিজের রেট অনুযায়ী বদলাও)
-    // ==========================================
-    const UC_PACKAGES = [
-      { id: "60uc", label: "60 UC", price: 115, tag: "Starter" },
-      { id: "325uc", label: "325 UC", price: 560, tag: "Popular" },
-      { id: "660uc", label: "660 UC", price: 1120, tag: "Best Value" },
-      { id: "1800uc", label: "1800 UC", price: 2950, tag: "" },
-      { id: "3850uc", label: "3850 UC", price: 6150, tag: "Pro" },
-      { id: "8100uc", label: "8100 UC", price: 12400, tag: "VIP" }
+    // ======================================================
+    // ৩. পেমেন্ট মাধ্যমসমূহ (নিজের আসল নম্বর/অ্যাড্রেস বসাও)
+    // ======================================================
+    const PAYMENTS = [
+      { id: "bKash", name: "bKash", acc: "01XXXXXXXXX (Personal)", note: "Send Money করে TrxID দিন।" },
+      { id: "Nagad", name: "Nagad", acc: "01XXXXXXXXX (Personal)", note: "Send Money করে TrxID দিন।" },
+      { id: "Rocket", name: "Rocket", acc: "01XXXXXXXXX-X", note: "Send Money করে TrxID দিন।" },
+      { id: "Upay", name: "Upay", acc: "01XXXXXXXXX", note: "Send Money করে TrxID দিন।" },
+      { id: "Binance TRC20", name: "Binance TRC20", acc: "YOUR_TRC20_ADDRESS", note: "USDT (TRC20) পাঠিয়ে TxHash দিন।" },
+      { id: "Bank Transfer", name: "Bank Transfer", acc: "Bank Acc: XXXXXXXXXXXXXX", note: "ট্রান্সফার রেফারেন্স / TrxID দিন।" }
     ];
 
-    // ==========================================
-    // ৪. পেমেন্ট মেথডসমূহ (নিজের নম্বর/অ্যাড্রেস বসাও)
-    // ==========================================
-    const PAYMENT_METHODS = [
+    // ======================================================
+    // ৪. গেমসমূহ, লোগো কালার, লেটেস্ট ইভেন্ট ব্যাকগ্রাউন্ড ও প্যাক
+    // ======================================================
+    const GAMES = [
       {
-        id: "bKash",
-        name: "bKash",
-        account: "01XXXXXXXXX (Personal)",
-        note: "Send Money করে TrxID কপি করুন এবং নিচের ঘরে সাবমিট করুন।"
+        id: "pubg",
+        short: "PM",
+        name: "PUBG Mobile",
+        currency: "UC",
+        logoBg: "linear-gradient(135deg, #f59e0b, #b45309)",
+        themePrimary: "#f59e0b",
+        themeSecondary: "#d97706",
+        themeGlow: "rgba(245, 158, 11, 0.24)",
+        heroBg: "radial-gradient(circle at 75% 25%, rgba(245, 158, 11, 0.42), transparent 52%), linear-gradient(125deg, #1f1608, #0f172a 65%, #1e1b4b)",
+        eventBadge: "🔥 Latest Event • Golden Royale & UC Crate",
+        heroDesc: "PUBG Mobile-এর লেটেস্ট ইভেন্ট ও Royale Pass-এর জন্য দ্রুত Player ID UC টপ-আপ।",
+        tournamentSub: "PUBG Mobile Official Turnament • Squad & Solo",
+        packs: [
+          { id: "pm-60", main: "60 UC", bonus: "", price: 115, oldPrice: 125, disc: "-8%", tag: "Starter" },
+          { id: "pm-325", main: "300 + 25 UC", bonus: "+25 Bonus UC", price: 560, oldPrice: 610, disc: "-8%", tag: "Popular" },
+          { id: "pm-660", main: "600 + 60 UC", bonus: "+60 Bonus UC", price: 1120, oldPrice: 1220, disc: "-8%", tag: "Best" },
+          { id: "pm-1800", main: "1500 + 300 UC", bonus: "+300 Bonus UC", price: 2950, oldPrice: 3200, disc: "-8%", tag: "" },
+          { id: "pm-3850", main: "3000 + 850 UC", bonus: "+850 Bonus UC", price: 6150, oldPrice: 6650, disc: "-7%", tag: "Pro" },
+          { id: "pm-8100", main: "6000 + 2100 UC", bonus: "+2100 Bonus UC", price: 12400, oldPrice: 13400, disc: "-7%", tag: "VIP" }
+        ]
       },
       {
-        id: "Nagad",
-        name: "Nagad",
-        account: "01XXXXXXXXX (Personal)",
-        note: "Send Money করে TrxID কপি করুন এবং নিচের ঘরে সাবমিট করুন।"
+        id: "freefire",
+        short: "FF",
+        name: "Free Fire",
+        currency: "Diamonds",
+        logoBg: "linear-gradient(135deg, #ef4444, #f97316)",
+        themePrimary: "#fb7185",
+        themeSecondary: "#f97316",
+        themeGlow: "rgba(251, 113, 133, 0.24)",
+        heroBg: "radial-gradient(circle at 75% 25%, rgba(239, 68, 68, 0.45), transparent 52%), linear-gradient(125deg, #2a0d12, #111827 65%, #3b130a)",
+        eventBadge: "🔥 Latest Event • Booyah Pass & Evo Rush",
+        heroDesc: "PUBG Mobile-এর পাশাপাশি Free Fire UID দিয়ে দ্রুত Diamonds ও Booyah Pass টপ-আপ।",
+        tournamentSub: "Free Fire Official Turnament • BR & CS",
+        packs: [
+          { id: "ff-115", main: "115 Diamonds", bonus: "", price: 85, oldPrice: 95, disc: "-10%", tag: "Starter" },
+          { id: "ff-240", main: "240 Diamonds", bonus: "+Bonus Spin", price: 175, oldPrice: 195, disc: "-10%", tag: "Popular" },
+          { id: "ff-610", main: "610 Diamonds", bonus: "Popular Pack", price: 435, oldPrice: 480, disc: "-9%", tag: "Best" },
+          { id: "ff-1240", main: "1240 Diamonds", bonus: "High Value", price: 870, oldPrice: 950, disc: "-8%", tag: "" },
+          { id: "ff-2530", main: "2530 Diamonds", bonus: "Pro Pack", price: 1740, oldPrice: 1890, disc: "-8%", tag: "Pro" },
+          { id: "ff-wk", main: "Weekly Lite/Pass", bonus: "Event Deal", price: 155, oldPrice: 170, disc: "-9%", tag: "Event" }
+        ]
       },
       {
-        id: "Rocket",
-        name: "Rocket",
-        account: "01XXXXXXXXX-X",
-        note: "Send Money করে TrxID কপি করুন এবং নিচের ঘরে সাবমিট করুন।"
+        id: "mlbb",
+        short: "ML",
+        name: "Mobile Legends",
+        currency: "Diamonds",
+        logoBg: "linear-gradient(135deg, #3b82f6, #06b6d4)",
+        themePrimary: "#38bdf8",
+        themeSecondary: "#3b82f6",
+        themeGlow: "rgba(56, 189, 248, 0.24)",
+        heroBg: "radial-gradient(circle at 75% 25%, rgba(59, 130, 246, 0.42), transparent 52%), linear-gradient(125deg, #0b1936, #0f172a 65%, #082f49)",
+        eventBadge: "⚡ Latest Event • Starlight & Skin Draw",
+        heroDesc: "Mobile Legends Bang Bang User ID ও Zone ID দিয়ে দ্রুত Diamonds টপ-আপ।",
+        tournamentSub: "MLBB Official Turnament • 5v5 Clash",
+        packs: [
+          { id: "ml-86", main: "86 Diamonds", bonus: "", price: 135, oldPrice: 145, disc: "-7%", tag: "Starter" },
+          { id: "ml-172", main: "172 Diamonds", bonus: "", price: 265, oldPrice: 285, disc: "-7%", tag: "Popular" },
+          { id: "ml-257", main: "257 Diamonds", bonus: "", price: 395, oldPrice: 425, disc: "-7%", tag: "" },
+          { id: "ml-706", main: "706 Diamonds", bonus: "", price: 1060, oldPrice: 1140, disc: "-7%", tag: "Best" },
+          { id: "ml-1346", main: "1346 Diamonds", bonus: "", price: 2010, oldPrice: 2150, disc: "-6%", tag: "Pro" },
+          { id: "ml-2195", main: "2195 Diamonds", bonus: "", price: 3250, oldPrice: 3480, disc: "-6%", tag: "VIP" }
+        ]
       },
       {
-        id: "Upay",
-        name: "Upay",
-        account: "01XXXXXXXXX",
-        note: "Send Money করে TrxID কপি করুন এবং নিচের ঘরে সাবমিট করুন।"
+        id: "genshin",
+        short: "GI",
+        name: "Genshin Impact",
+        currency: "Crystals",
+        logoBg: "linear-gradient(135deg, #a855f7, #ec4899)",
+        themePrimary: "#c084fc",
+        themeSecondary: "#ec4899",
+        themeGlow: "rgba(192, 132, 252, 0.24)",
+        heroBg: "radial-gradient(circle at 75% 25%, rgba(168, 85, 247, 0.42), transparent 52%), linear-gradient(125deg, #241038, #0f172a 65%, #381029)",
+        eventBadge: "✨ Latest Event • Banner Wish & Blessings",
+        heroDesc: "Genshin Impact UID ও Server দিয়ে Genesis Crystals ও Welkin Moon টপ-আপ।",
+        tournamentSub: "Genshin Showcase & Event Cup",
+        packs: [
+          { id: "gi-60", main: "60 Crystals", bonus: "", price: 120, oldPrice: 130, disc: "-8%", tag: "Starter" },
+          { id: "gi-330", main: "300 + 30 Crystals", bonus: "+30 Bonus", price: 590, oldPrice: 640, disc: "-8%", tag: "Popular" },
+          { id: "gi-1090", main: "980 + 110 Crystals", bonus: "+110 Bonus", price: 1890, oldPrice: 2050, disc: "-8%", tag: "Best" },
+          { id: "gi-2240", main: "1980 + 260 Crystals", bonus: "+260 Bonus", price: 3790, oldPrice: 4100, disc: "-7%", tag: "" },
+          { id: "gi-3880", main: "3280 + 600 Crystals", bonus: "+600 Bonus", price: 6150, oldPrice: 6600, disc: "-7%", tag: "Pro" },
+          { id: "gi-welkin", main: "Blessing of Welkin", bonus: "30 Days", price: 580, oldPrice: 630, disc: "-8%", tag: "Event" }
+        ]
       },
       {
-        id: "Binance TRC20",
-        name: "Binance TRC20",
-        account: "YOUR_TRC20_WALLET_ADDRESS",
-        note: "সঠিক সমপরিমাণ USDT (TRC20) পাঠিয়ে TxHash সাবমিট করুন।"
-      },
-      {
-        id: "Bank Transfer",
-        name: "Bank Transfer",
-        account: "Bank Name • Acc: XXXXXXXXXXXXXX • Routing: XXXXXXXXX",
-        note: "ট্রান্সফার সম্পন্ন করে রেফারেন্স / TrxID সাবমিট করুন।"
+        id: "honorofkings",
+        short: "HOK",
+        name: "Honor of Kings",
+        currency: "Tokens",
+        logoBg: "linear-gradient(135deg, #10b981, #eab308)",
+        themePrimary: "#34d399",
+        themeSecondary: "#eab308",
+        themeGlow: "rgba(52, 211, 153, 0.24)",
+        heroBg: "radial-gradient(circle at 75% 25%, rgba(16, 185, 129, 0.4), transparent 52%), linear-gradient(125deg, #09261f, #0f172a 65%, #2b2308)",
+        eventBadge: "👑 Latest Event • Global Season & Skins",
+        heroDesc: "Honor of Kings Player ID দিয়ে দ্রুত Tokens টপ-আপ করুন।",
+        tournamentSub: "Honor of Kings Official Turnament",
+        packs: [
+          { id: "hok-80", main: "80 Tokens", bonus: "", price: 125, oldPrice: 135, disc: "-7%", tag: "Starter" },
+          { id: "hok-240", main: "240 Tokens", bonus: "", price: 365, oldPrice: 395, disc: "-8%", tag: "Popular" },
+          { id: "hok-600", main: "600 Tokens", bonus: "", price: 890, oldPrice: 960, disc: "-7%", tag: "Best" },
+          { id: "hok-1200", main: "1200 Tokens", bonus: "", price: 1760, oldPrice: 1900, disc: "-7%", tag: "" },
+          { id: "hok-2400", main: "2400 Tokens", bonus: "", price: 3490, oldPrice: 3750, disc: "-7%", tag: "Pro" },
+          { id: "hok-4000", main: "4000 Tokens", bonus: "", price: 5750, oldPrice: 6150, disc: "-6%", tag: "VIP" }
+        ]
       }
     ];
 
-    // স্টেট ভেরিয়েবল
-    let selectedPack = UC_PACKAGES[0];
-    let selectedMethod = PAYMENT_METHODS[0];
+    // স্টেট
+    let activeGame = GAMES[0];
+    let activePack = activeGame.packs[0];
+    let activePayment = PAYMENTS[0];
+    let currentUser = null; // null মানে Guest (Sign In ছাড়াও Top-Up করা যাবে)
 
-    // DOM এলিমেন্ট
-    const ucGrid = document.getElementById("ucGrid");
-    const payGrid = document.getElementById("payGrid");
-    const payAccountText = document.getElementById("payAccountText");
-    const payInstructionText = document.getElementById("payInstructionText");
-    const copyAccountBtn = document.getElementById("copyAccountBtn");
+    // DOM রেফারেন্স
+    const gamesGrid = document.getElementById("gamesGrid");
+    const packsGrid = document.getElementById("packsGrid");
+    const methodsGrid = document.getElementById("methodsGrid");
 
-    const playerUidInput = document.getElementById("playerUid");
-    const trxIdInput = document.getElementById("trxId");
-    const customerContactInput = document.getElementById("customerContact");
+    const uidInput = document.getElementById("uidInput");
+    const trxInput = document.getElementById("trxInput");
+    const contactInput = document.getElementById("contactInput");
 
-    const sumUid = document.getElementById("sumUid");
-    const sumPack = document.getElementById("sumPack");
-    const sumMethod = document.getElementById("sumMethod");
-    const sumTrx = document.getElementById("sumTrx");
-    const sumPrice = document.getElementById("sumPrice");
+    const orderForm = document.getElementById("order-form");
+    const submitOrderBtn = document.getElementById("submitOrderBtn");
+    const orderStatusBox = document.getElementById("orderStatusBox");
 
-    const orderForm = document.getElementById("orderForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const statusBox = document.getElementById("statusBox");
+    // সাপোর্ট লিংক সেট
+    document.getElementById("csWaLink").href = SUPPORT_LINKS.whatsapp;
+    document.getElementById("csTgLink").href = SUPPORT_LINKS.telegram;
+    document.getElementById("csMsLink").href = SUPPORT_LINKS.messenger;
+    document.getElementById("footerYear").textContent = new Date().getFullYear();
 
-    // সাপোর্ট লিংক সেট করা
-    document.getElementById("waLink").href = SUPPORT_CONFIG.whatsapp;
-    document.getElementById("tgLink").href = SUPPORT_CONFIG.telegram;
-    document.getElementById("msLink").href = SUPPORT_CONFIG.messenger;
-    document.getElementById("footerWa").href = SUPPORT_CONFIG.whatsapp;
-    document.getElementById("footerTg").href = SUPPORT_CONFIG.telegram;
-    document.getElementById("footerMs").href = SUPPORT_CONFIG.messenger;
-    document.getElementById("year").textContent = new Date().getFullYear();
+    // গেমের লোগো কালার অনুযায়ী থিম আপডেট
+    function applyGameTheme(game) {
+      document.documentElement.style.setProperty("--theme-primary", game.themePrimary);
+      document.documentElement.style.setProperty("--theme-secondary", game.themeSecondary);
+      document.documentElement.style.setProperty("--theme-glow", game.themeGlow);
+      document.getElementById("eventHero").style.setProperty("--hero-bg", game.heroBg);
 
-    // UC কার্ড রেন্ডার
-    function renderPackages() {
-      ucGrid.innerHTML = "";
-      UC_PACKAGES.forEach((pack) => {
+      document.getElementById("activeThemeTag").textContent = `${game.name} Theme • Top-Up Hub`;
+      document.getElementById("currentGameBadge").textContent = `Active: ${game.name}`;
+      document.getElementById("heroEmblem").textContent = game.short;
+      document.getElementById("heroEmblem").style.background = game.logoBg;
+      document.getElementById("heroEventBadge").textContent = game.eventBadge;
+      document.getElementById("heroTitle").textContent = `${game.name} Official Top-Up`;
+      document.getElementById("heroDesc").textContent = game.heroDesc;
+      document.getElementById("tournGameSub").textContent = game.tournamentSub;
+
+      document.getElementById("packStepHeading").textContent = `ধাপ ১: Player ID ও ${game.name} প্যাক`;
+      document.getElementById("currencyUnitPill").textContent = game.currency;
+      document.getElementById("uidLabel").textContent = `${game.name} Player ID (UID) *`;
+      document.getElementById("packGridLabel").textContent = `${game.currency} প্যাকেজ সিলেক্ট করুন *`;
+      document.getElementById("sumGamePill").textContent = game.name;
+    }
+
+    function renderGames() {
+      gamesGrid.innerHTML = "";
+      GAMES.forEach((game) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `uc-item ${pack.id === selectedPack.id ? "active" : ""}`;
+        btn.className = `game-chip ${game.id === activeGame.id ? "active" : ""}`;
         btn.innerHTML = `
-          ${pack.tag ? `<span class="uc-tag">${pack.tag}</span>` : ""}
-          <div class="uc-amount">${pack.label}</div>
-          <div class="uc-price">৳${pack.price}</div>
+          <div class="game-mini-icon font-hd" style="background: ${game.logoBg}">${game.short}</div>
+          <div>
+            <div class="game-chip-name">${game.name}</div>
+            <div class="game-chip-sub">${game.currency} Top-Up</div>
+          </div>
         `;
         btn.addEventListener("click", () => {
-          selectedPack = pack;
-          renderPackages();
-          updateSummary();
+          activeGame = game;
+          activePack = game.packs[0];
+          applyGameTheme(game);
+          renderGames();
+          renderPacks();
+          syncSummary();
         });
-        ucGrid.appendChild(btn);
+        gamesGrid.appendChild(btn);
       });
     }
 
-    // পেমেন্ট মেথড রেন্ডার
-    function renderPaymentMethods() {
-      payGrid.innerHTML = "";
-      PAYMENT_METHODS.forEach((method) => {
+    function renderPacks() {
+      packsGrid.innerHTML = "";
+      activeGame.packs.forEach((pack) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `pack-card ${pack.id === activePack.id ? "selected" : ""}`;
+        card.innerHTML = `
+          <div class="pack-top-row">
+            ${pack.tag ? `<span class="pack-tag">${pack.tag}</span>` : `<span></span>`}
+            ${pack.disc ? `<span class="pack-disc">${pack.disc}</span>` : ``}
+          </div>
+          <div class="pack-main">${pack.main}</div>
+          ${pack.bonus ? `<div class="pack-bonus">${pack.bonus}</div>` : `<div class="help-text" style="margin-top:0;">Instant UID</div>`}
+          <div class="pack-price">৳${pack.price}${pack.oldPrice ? `<span class="pack-old">৳${pack.oldPrice}</span>` : ""}</div>
+        `;
+        card.addEventListener("click", () => {
+          activePack = pack;
+          renderPacks();
+          syncSummary();
+        });
+        packsGrid.appendChild(card);
+      });
+    }
+
+    function renderPayments() {
+      methodsGrid.innerHTML = "";
+      PAYMENTS.forEach((pay) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `pay-btn ${method.id === selectedMethod.id ? "active" : ""}`;
-        btn.textContent = method.name;
+        btn.className = `method-btn ${pay.id === activePayment.id ? "active" : ""}`;
+        btn.textContent = pay.name;
         btn.addEventListener("click", () => {
-          selectedMethod = method;
-          renderPaymentMethods();
-          updatePaymentBox();
-          updateSummary();
+          activePayment = pay;
+          renderPayments();
+          syncPaymentBox();
+          syncSummary();
         });
-        payGrid.appendChild(btn);
+        methodsGrid.appendChild(btn);
       });
     }
 
-    function updatePaymentBox() {
-      payAccountText.textContent = selectedMethod.account;
-      payInstructionText.textContent = selectedMethod.note;
-      copyAccountBtn.textContent = "Copy";
+    function syncPaymentBox() {
+      document.getElementById("payAccountDisplay").textContent = activePayment.acc;
+      document.getElementById("payNoteDisplay").textContent = activePayment.note;
+      document.getElementById("copyPayBtn").textContent = "Copy";
     }
 
-    function updateSummary() {
-      const uidVal = playerUidInput.value.trim();
-      const trxVal = trxIdInput.value.trim();
+    function syncSummary() {
+      document.getElementById("sumUserStatus").textContent = currentUser
+        ? `Signed In (${currentUser.name})`
+        : "Guest (No Sign-In)";
+      document.getElementById("sumUid").textContent = uidInput.value.trim() || "—";
+      document.getElementById("sumPack").textContent = activePack.main;
+      document.getElementById("sumPay").textContent = activePayment.name;
+      document.getElementById("sumTrx").textContent = trxInput.value.trim() || "—";
+      document.getElementById("sumTotal").textContent = `৳${activePack.price}`;
 
-      sumUid.textContent = uidVal || "—";
-      sumPack.textContent = selectedPack.label;
-      sumMethod.textContent = selectedMethod.name;
-      sumTrx.textContent = trxVal || "—";
-      sumPrice.textContent = `৳${selectedPack.price}`;
+      const authBtn = document.getElementById("openAuthBtn");
+      const authLabel = document.getElementById("authBtnLabel");
+      if (currentUser) {
+        authBtn.classList.add("signed-in");
+        authLabel.textContent = `✓ ${currentUser.name}`;
+      } else {
+        authBtn.classList.remove("signed-in");
+        authLabel.textContent = "Sign In";
+      }
     }
 
-    copyAccountBtn.addEventListener("click", async () => {
+    document.getElementById("copyPayBtn").addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(selectedMethod.account);
-        copyAccountBtn.textContent = "Copied ✓";
+        await navigator.clipboard.writeText(activePayment.acc);
+        document.getElementById("copyPayBtn").textContent = "Copied ✓";
       } catch {
-        copyAccountBtn.textContent = "Copy Failed";
+        document.getElementById("copyPayBtn").textContent = "Copy Failed";
       }
     });
 
-    playerUidInput.addEventListener("input", updateSummary);
-    trxIdInput.addEventListener("input", updateSummary);
+    uidInput.addEventListener("input", syncSummary);
+    trxInput.addEventListener("input", syncSummary);
 
-    function showStatus(type, message) {
-      statusBox.className = `status-box ${type}`;
-      statusBox.textContent = message;
-    }
+    // Sub-tabs active state
+    document.querySelectorAll(".sub-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".sub-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const targetEl = document.querySelector(tab.dataset.target);
+        if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
 
-    // অর্ডার সাবমিট -> Telegram Bot API
+    // Sign In Modal লজিক
+    const authModal = document.getElementById("authModal");
+    document.getElementById("openAuthBtn").addEventListener("click", () => {
+      authModal.classList.add("open");
+    });
+    document.getElementById("closeAuthModal").addEventListener("click", () => {
+      authModal.classList.remove("open");
+    });
+    document.getElementById("confirmSignInBtn").addEventListener("click", () => {
+      const name = document.getElementById("authNameInput").value.trim();
+      const contact = document.getElementById("authContactInput").value.trim();
+      if (!name || !contact) {
+        alert("অনুগ্রহ করে নাম এবং ইমেইল/ফোন/Telegram দিন।");
+        return;
+      }
+      currentUser = { name, contact };
+      authModal.classList.remove("open");
+      syncSummary();
+    });
+
+    // VIP & Monthly Gift Claim (Sign In বাধ্যতামূলক)
+    const giftFeedback = document.getElementById("giftFeedback");
+    document.querySelectorAll(".claim-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const giftName = btn.dataset.gift;
+        if (!currentUser) {
+          giftFeedback.className = "alert-msg err";
+          giftFeedback.textContent = `"${giftName}" Claim করতে হলে আগে উপরে ডানদিকের Sign In বাটনে ক্লিক করে Sign In করুন।`;
+          authModal.classList.add("open");
+          return;
+        }
+
+        const msg =
+          `🎁 *Gift Claim Request — GameGalaxy BD*\n` +
+          `━━━━━━━━━━━━━━━━━━\n` +
+          `🎉 *Gift:* ${giftName}\n` +
+          `👤 *User:* ${currentUser.name} (${currentUser.contact})\n` +
+          `🎮 *Selected Game:* ${activeGame.name}`;
+
+        try {
+          await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: CHAT_ID, text: msg, parse_mode: "Markdown" })
+          });
+          giftFeedback.className = "alert-msg ok";
+          giftFeedback.textContent = `"${giftName}"-এর জন্য আপনার Claim রিকোয়েস্ট (${currentUser.name}) সফলভাবে পাঠানো হয়েছে!`;
+        } catch {
+          giftFeedback.className = "alert-msg err";
+          giftFeedback.textContent = "রিকোয়েস্ট পাঠাতে নেটওয়ার্ক সমস্যা হয়েছে।";
+        }
+      });
+    });
+
+    // Tournament Modal (Active Game অনুযায়ী)
+    const tournModal = document.getElementById("tournamentModal");
+    document.getElementById("enterTournamentBtn").addEventListener("click", () => {
+      document.getElementById("tournModalTitle").textContent = `${activeGame.name} — Game Galaxy Official Turnament`;
+      document.getElementById("tournModalDesc").textContent =
+        `${activeGame.name}-এর অফিশিয়াল টুর্নামেন্টে অংশ নিতে আপনার টিম/প্লেয়ার নাম ও UID দিন।`;
+      document.getElementById("tournFeedback").className = "alert-msg";
+      tournModal.classList.add("open");
+    });
+
+    document.getElementById("closeTournModal").addEventListener("click", () => {
+      tournModal.classList.remove("open");
+    });
+
+    document.getElementById("submitTournRegBtn").addEventListener("click", async () => {
+      const team = document.getElementById("tournTeamInput").value.trim();
+      const tUid = document.getElementById("tournUidInput").value.trim();
+      const tFb = document.getElementById("tournFeedback");
+
+      if (!team || !tUid) {
+        tFb.className = "alert-msg err";
+        tFb.textContent = "অনুগ্রহ করে নাম/টিম এবং In-Game UID লিখুন।";
+        return;
+      }
+
+      const tMsg =
+        `🏆 *Tournament Entry — Game Galaxy Official Turnament*\n` +
+        `━━━━━━━━━━━━━━━━━━\n` +
+        `🎮 *Game:* ${activeGame.name}\n` +
+        `🛡️ *Team / Player:* ${team}\n` +
+        `🆔 *In-Game UID:* \`${tUid}\`\n` +
+        `👤 *Account:* ${currentUser ? currentUser.name : "Guest"}`;
+
+      try {
+        await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: CHAT_ID, text: tMsg, parse_mode: "Markdown" })
+        });
+        tFb.className = "alert-msg ok";
+        tFb.textContent = `${activeGame.name} টুর্নামেন্ট এন্ট্রি রিকোয়েস্ট জমা হয়েছে!`;
+        document.getElementById("tournTeamInput").value = "";
+        document.getElementById("tournUidInput").value = "";
+      } catch {
+        tFb.className = "alert-msg err";
+        tFb.textContent = "এন্ট্রি পাঠাতে নেটওয়ার্ক সমস্যা হয়েছে।";
+      }
+    });
+
+    // Top-Up Order Submit -> Telegram Bot
     orderForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-
-      const uid = playerUidInput.value.trim();
-      const trx = trxIdInput.value.trim();
-      const contact = customerContactInput.value.trim();
+      const uid = uidInput.value.trim();
+      const trx = trxInput.value.trim();
+      const contact = contactInput.value.trim();
 
       if (!uid) {
-        showStatus("error", "অনুগ্রহ করে আপনার PUBG Mobile Player ID (UID) লিখুন।");
-        playerUidInput.focus();
+        orderStatusBox.className = "alert-msg err";
+        orderStatusBox.textContent = `অনুগ্রহ করে ${activeGame.name}-এর Player ID (UID) লিখুন।`;
+        uidInput.focus();
         return;
       }
       if (!trx) {
-        showStatus("error", "অনুগ্রহ করে পেমেন্টের Transaction ID (TrxID) লিখুন।");
-        trxIdInput.focus();
+        orderStatusBox.className = "alert-msg err";
+        orderStatusBox.textContent = "অনুগ্রহ করে পেমেন্টের Transaction ID (TrxID) লিখুন।";
+        trxInput.focus();
         return;
       }
       if (!contact) {
-        showStatus("error", "অনুগ্রহ করে আপনার Telegram / WhatsApp / ফোন নম্বর দিন।");
-        customerContactInput.focus();
+        orderStatusBox.className = "alert-msg err";
+        orderStatusBox.textContent = "অনুগ্রহ করে আপনার Telegram / WhatsApp / ফোন নম্বর লিখুন।";
+        contactInput.focus();
         return;
       }
 
-      const orderTime = new Date().toLocaleString("en-GB", { timeZone: "Asia/Dhaka" });
-      const messageText =
-        `🛒 *New Order — GameGalaxy BD*\n` +
+      const bdTime = new Date().toLocaleString("en-GB", { timeZone: "Asia/Dhaka" });
+      const text =
+        `🛒 *New Top-Up Order — GameGalaxy BD*\n` +
         `━━━━━━━━━━━━━━━━━━\n` +
-        `🎮 *Player UID:* \`${uid}\`\n` +
-        `💎 *Package:* ${selectedPack.label} (৳${selectedPack.price})\n` +
-        `💳 *Payment Method:* ${selectedMethod.name}\n` +
-        `🧾 *TrxID / Hash:* \`${trx}\`\n` +
-        `📞 *Customer Contact:* ${contact}\n` +
-        `🕒 *Time (BD):* ${orderTime}`;
+        `🎮 *Game:* ${activeGame.name}\n` +
+        `🆔 *Player UID:* \`${uid}\`\n` +
+        `💎 *Package:* ${activePack.main} (৳${activePack.price})\n` +
+        `💳 *Payment:* ${activePayment.name}\n` +
+        `🧾 *TrxID:* \`${trx}\`\n` +
+        `📞 *Contact:* ${contact}\n` +
+        `👤 *User Mode:* ${currentUser ? `Signed In (${currentUser.name})` : "Guest"}\n` +
+        `🕒 *Time (BD):* ${bdTime}`;
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = "অর্ডার পাঠানো হচ্ছে...";
+      submitOrderBtn.disabled = true;
+      submitOrderBtn.textContent = "অর্ডার পাঠানো হচ্ছে...";
 
       try {
         const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
@@ -1045,38 +1755,36 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             chat_id: CHAT_ID,
-            text: messageText,
+            text,
             parse_mode: "Markdown"
           })
         });
-
         const data = await res.json();
         if (res.ok && data.ok) {
-          showStatus(
-            "success",
-            "আপনার অর্ডারটি সফলভাবে জমা হয়েছে! TrxID যাচাই শেষে দ্রুত আপনার Player ID-তে UC ডেলিভারি করা হবে।"
-          );
-          trxIdInput.value = "";
-          updateSummary();
+          orderStatusBox.className = "alert-msg ok";
+          orderStatusBox.textContent = "আপনার অর্ডারটি সফলভাবে জমা হয়েছে! TrxID যাচাই করে দ্রুত ডেলিভারি দেওয়া হবে।";
+          trxInput.value = "";
+          syncSummary();
         } else {
-          showStatus(
-            "error",
-            "টেলিগ্রামে মেসেজ পাঠাতে সমস্যা হয়েছে। বটটি স্টার্ট করা আছে কি না চেক করুন।"
-          );
+          orderStatusBox.className = "alert-msg err";
+          orderStatusBox.textContent = "টেলিগ্রামে মেসেজ পাঠাতে সমস্যা হয়েছে। বট /start করা আছে কি না চেক করুন।";
         }
-      } catch (err) {
-        showStatus("error", "নেটওয়ার্ক সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
+      } catch {
+        orderStatusBox.className = "alert-msg err";
+        orderStatusBox.textContent = "নেটওয়ার্ক সমস্যা হয়েছে। আবার চেষ্টা করুন।";
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "অর্ডার কনফার্ম করুন";
+        submitOrderBtn.disabled = false;
+        submitOrderBtn.textContent = "অর্ডার সাবমিট করুন";
       }
     });
 
-    // ইনিশিয়ালাইজেশন
-    renderPackages();
-    renderPaymentMethods();
-    updatePaymentBox();
-    updateSummary();
+    // Initial Render
+    applyGameTheme(activeGame);
+    renderGames();
+    renderPacks();
+    renderPayments();
+    syncPaymentBox();
+    syncSummary();
   </script>
 </body>
 </html>
