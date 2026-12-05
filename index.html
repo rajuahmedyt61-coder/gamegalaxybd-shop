@@ -3,149 +3,1041 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GameGalaxy BD - PUBG Mobile UC Top-Up</title>
+  <title>GameGalaxy BD — PUBG Mobile UC Top-Up Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
+    :root {
+      --bg-main: #090d16;
+      --bg-card: #111827;
+      --bg-card-hover: #172033;
+      --bg-input: #0b101d;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --gold: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --glow: 0 0 28px rgba(56, 189, 248, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding: 20px;
+      padding: 0;
     }
-    .container {
-      max-width: 520px;
-      margin: 30px auto;
-      background: #1e293b;
-      padding: 24px;
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(99, 102, 241, 0.15), transparent 38%),
+        var(--bg-main);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    .display-font {
+      font-family: 'Rajdhani', 'Hind Siliguri', sans-serif;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 13, 22, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 18px;
+      color: #06101d;
+      box-shadow: var(--glow);
     }
-    h1 {
-      margin-top: 0;
-      font-size: 24px;
-      color: #38bdf8;
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      line-height: 1.1;
     }
-    .payment-box {
-      background: #0f172a;
-      padding: 14px;
-      border-radius: 8px;
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.85);
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .pill.live {
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+    }
+
+    /* Hero */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(125deg, rgba(17, 24, 39, 0.96), rgba(15, 23, 42, 0.85)),
+                  linear-gradient(90deg, rgba(56, 189, 248, 0.12), rgba(99, 102, 241, 0.14));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 26px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--glow);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.15;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent), #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 15.5px;
       margin-bottom: 18px;
-      font-size: 14px;
-      line-height: 1.6;
-      border: 1px solid #334155;
     }
+
+    .steps-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .step-box {
+      background: rgba(9, 13, 22, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .step-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .step-text {
+      font-size: 13.5px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .support-panel {
+      background: rgba(9, 13, 22, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .support-panel h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .support-panel p {
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .sup-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14.5px;
+      border: 1px solid var(--border);
+      transition: 0.2s ease;
+      color: var(--text);
+    }
+
+    .sup-btn.wa {
+      background: rgba(16, 185, 129, 0.13);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+    }
+
+    .sup-btn.tg {
+      background: rgba(56, 189, 248, 0.13);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+
+    .sup-btn.ms {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: rgba(99, 102, 241, 0.38);
+      color: #c7d2fe;
+    }
+
+    .sup-btn:hover {
+      transform: translateX(3px);
+      filter: brightness(1.08);
+    }
+
+    /* Main Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .badge-step {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* UID Input */
+    .field-group {
+      margin-bottom: 16px;
+    }
+
     label {
       display: block;
-      margin-top: 12px;
-      margin-bottom: 6px;
-      font-weight: bold;
       font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: #e2e8f0;
     }
-    input, select, button {
+
+    .input-control,
+    select {
       width: 100%;
-      padding: 11px;
-      border-radius: 8px;
-      border: 1px solid #475569;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 12px;
       font-size: 15px;
-      box-sizing: border-box;
+      font-family: inherit;
+      outline: none;
+      transition: 0.2s ease;
     }
-    input, select {
-      background: #0f172a;
-      color: #ffffff;
+
+    .input-control:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
     }
-    button {
-      margin-top: 18px;
-      background: #22c55e;
-      color: #052e16;
-      font-weight: bold;
-      border: none;
+
+    .hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* UC Packages Grid */
+    .uc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .uc-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
       cursor: pointer;
+      transition: 0.2s ease;
+      position: relative;
+      text-align: left;
+      color: var(--text);
+      font-family: inherit;
     }
-    button:hover {
-      background: #16a34a;
+
+    .uc-item:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-2px);
     }
-    #status {
-      margin-top: 14px;
+
+    .uc-item.active {
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.14));
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28);
+    }
+
+    .uc-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
+
+    .uc-amount {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .uc-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Payment Selector */
+    .pay-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pay-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 12px;
       font-size: 14px;
-      font-weight: bold;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s ease;
+      text-align: center;
+    }
+
+    .pay-btn:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .pay-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: #e0f2fe;
+    }
+
+    .pay-details-box {
+      background: var(--bg-input);
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 16px;
+    }
+
+    .pay-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .pay-account {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fcd34d;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .copy-btn:hover {
+      background: rgba(56, 189, 248, 0.26);
+    }
+
+    .pay-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Checkout Summary Card */
+    .summary-sticky {
+      position: sticky;
+      top: 84px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--glow);
+    }
+
+    .summary-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sum-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 14.5px;
+    }
+
+    .sum-label {
+      color: var(--muted);
+    }
+
+    .sum-val {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .sum-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      margin-top: 10px;
+      margin-bottom: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .sum-total span:last-child {
+      color: var(--accent);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #050b14;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .status-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      display: none;
+    }
+
+    .status-box.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #a7f3d0;
+    }
+
+    .status-box.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1220px;
+      margin: 20px auto 0;
+      padding: 22px 20px 40px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .summary-sticky {
+        position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .steps-strip,
+      .uc-grid,
+      .pay-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .steps-strip {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>GameGalaxy BD</h1>
-    <p>PUBG Mobile UC অর্ডার করতে নিচের পেমেন্ট নম্বর/অ্যাড্রেসে টাকা বা USDT পাঠিয়ে TrxID সাবমিট করুন।</p>
 
-    <div class="payment-box">
-      <strong>পেমেন্ট মাধ্যমসমূহ:</strong><br />
-      • bKash / Nagad / Rocket / Upay: <code>01XXXXXXXXX</code><br />
-      • Binance Pay / TRC20: <code>YOUR_TRC20_ADDRESS</code><br />
-      • Bank Transfer: <code>Account Details Here</code>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <div class="brand-badge display-font">GG</div>
+        <div>
+          <div class="brand-title display-font">GameGalaxy BD</div>
+          <div class="brand-sub">PUBG Mobile UC Top-Up</div>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <span class="pill live"><span class="dot"></span> Order Open</span>
+        <a class="pill" href="#order-section">UC কিনুন</a>
+        <a class="pill" href="#support-box">সাপোর্ট</a>
+      </div>
     </div>
+  </nav>
 
-    <form id="orderForm">
-      <label for="playerId">PUBG Player ID (UID)</label>
-      <input type="text" id="playerId" required placeholder="যেমন: 5123456789" />
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="hero-tag">⚡ Instant Player ID Top-Up • BD &amp; Asia</div>
+        <h1>সহজ ও দ্রুত <span>PUBG Mobile UC</span> টপ-আপ সেন্টার</h1>
+        <p>
+          আপনার Player ID (UID) দিন, পছন্দের UC প্যাক সিলেক্ট করুন, নির্ধারিত মাধ্যমে পেমেন্ট করে TrxID সাবমিট করুন। অর্ডার সাবমিট হওয়া মাত্রই আমাদের সিস্টেমে লাইভ অ্যালার্ট পৌঁছে যাবে।
+        </p>
+        <div class="steps-strip">
+          <div class="step-box">
+            <div class="step-num">ধাপ ০১</div>
+            <div class="step-text">Player ID ও UC প্যাক সিলেক্ট করুন</div>
+          </div>
+          <div class="step-box">
+            <div class="step-num">ধাপ ০২</div>
+            <div class="step-text">পেমেন্ট করে TrxID কপি করুন</div>
+          </div>
+          <div class="step-box">
+            <div class="step-num">ধাপ ০৩</div>
+            <div class="step-text">ফর্ম সাবমিট করে UC বুঝে নিন</div>
+          </div>
+        </div>
+      </div>
 
-      <label for="packageSelect">UC প্যাকেজ সিলেক্ট করুন</label>
-      <select id="packageSelect">
-        <option value="60 UC - ৳115">60 UC - ৳115</option>
-        <option value="325 UC - ৳560">325 UC - ৳560</option>
-        <option value="660 UC - ৳1120">660 UC - ৳1120</option>
-        <option value="1800 UC - ৳2950">1800 UC - ৳2950</option>
-      </select>
+      <aside class="support-panel" id="support-box">
+        <h3>লাইভ সাপোর্ট চ্যানেল</h3>
+        <p>পেমেন্ট বা ডেলিভারি সংক্রান্ত যেকোনো সহায়তায় সরাসরি যোগাযোগ করুন:</p>
+        <div class="support-grid">
+          <a id="waLink" class="sup-btn wa" href="#" target="_blank" rel="noopener noreferrer">
+            <span>💬 WhatsApp Support</span>
+            <span>চ্যাট করুন →</span>
+          </a>
+          <a id="tgLink" class="sup-btn tg" href="#" target="_blank" rel="noopener noreferrer">
+            <span>✈️ Telegram Support</span>
+            <span>মেসেজ দিন →</span>
+          </a>
+          <a id="msLink" class="sup-btn ms" href="#" target="_blank" rel="noopener noreferrer">
+            <span>💙 Messenger Support</span>
+            <span>ইনবক্স করুন →</span>
+          </a>
+        </div>
+      </aside>
+    </section>
 
-      <label for="method">পেমেন্ট মেথড</label>
-      <select id="method">
-        <option value="bKash">bKash</option>
-        <option value="Nagad">Nagad</option>
-        <option value="Rocket">Rocket</option>
-        <option value="Upay">Upay</option>
-        <option value="Binance TRC20">Binance TRC20</option>
-        <option value="Bank Transfer">Bank Transfer</option>
-      </select>
+    <form id="orderForm" class="main-grid" novalidate>
+      <div id="order-section">
+        <!-- Step 1: UID & UC Package -->
+        <div class="section-card">
+          <div class="section-head">
+            <div class="section-title">
+              <span class="badge-step">ধাপ ১</span>
+              Player ID ও UC প্যাকেজ
+            </div>
+          </div>
 
-      <label for="trxId">Transaction ID (TrxID) / Hash</label>
-      <input type="text" id="trxId" required placeholder="পেমেন্টের TrxID লিখুন" />
+          <div class="field-group">
+            <label for="playerUid">PUBG Mobile Player ID (UID) *</label>
+            <input
+              type="text"
+              id="playerUid"
+              class="input-control"
+              placeholder="যেমন: 5123456789"
+              required
+            />
+            <div class="hint">গেমের প্রোফাইলে গিয়ে নামের নিচে থাকা সঠিক ডিজিটাল UID লিখুন।</div>
+          </div>
 
-      <label for="tgContact">আপনার Telegram Username বা নম্বর</label>
-      <input type="text" id="tgContact" required placeholder="@username অথবা 01XXXXXXXXX" />
+          <div class="field-group" style="margin-bottom: 0;">
+            <label>UC প্যাকেজ সিলেক্ট করুন *</label>
+            <div class="uc-grid" id="ucGrid"></div>
+          </div>
+        </div>
 
-      <button type="submit">অর্ডার ও TrxID পাঠান</button>
+        <!-- Step 2: Payment Method & TrxID -->
+        <div class="section-card">
+          <div class="section-head">
+            <div class="section-title">
+              <span class="badge-step">ধাপ ২</span>
+              পেমেন্ট মাধ্যম ও TrxID
+            </div>
+          </div>
+
+          <div class="pay-grid" id="payGrid"></div>
+
+          <div class="pay-details-box">
+            <div class="pay-row">
+              <div>
+                <div class="hint" style="margin-top: 0;">সিলেক্টেড মাধ্যমের নম্বর / অ্যাড্রেস:</div>
+                <div class="pay-account" id="payAccountText">01XXXXXXXXX</div>
+              </div>
+              <button type="button" class="copy-btn" id="copyAccountBtn">Copy</button>
+            </div>
+            <div class="pay-note" id="payInstructionText"></div>
+          </div>
+
+          <div class="field-group">
+            <label for="trxId">Transaction ID (TrxID) / TxHash *</label>
+            <input
+              type="text"
+              id="trxId"
+              class="input-control"
+              placeholder="পেমেন্ট করার পর পাওয়া TrxID বা Hash লিখুন"
+              required
+            />
+          </div>
+
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="customerContact">আপনার Telegram Username / WhatsApp / ফোন নম্বর *</label>
+            <input
+              type="text"
+              id="customerContact"
+              class="input-control"
+              placeholder="যেমন: @username অথবা 017XXXXXXXX"
+              required
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Summary & Submit -->
+      <aside class="summary-sticky">
+        <div class="summary-title">অর্ডার সামারি</div>
+
+        <div class="sum-line">
+          <span class="sum-label">Player UID:</span>
+          <span class="sum-val" id="sumUid">—</span>
+        </div>
+        <div class="sum-line">
+          <span class="sum-label">সিলেক্টেড প্যাক:</span>
+          <span class="sum-val" id="sumPack">60 UC</span>
+        </div>
+        <div class="sum-line">
+          <span class="sum-label">পেমেন্ট মেথড:</span>
+          <span class="sum-val" id="sumMethod">bKash</span>
+        </div>
+        <div class="sum-line">
+          <span class="sum-label">TrxID:</span>
+          <span class="sum-val" id="sumTrx">—</span>
+        </div>
+
+        <div class="sum-total">
+          <span>পরিশোধযোগ্য মূল্য</span>
+          <span id="sumPrice">৳115</span>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">অর্ডার কনফার্ম করুন</button>
+
+        <div id="statusBox" class="status-box" role="alert"></div>
+      </aside>
     </form>
+  </main>
 
-    <div id="status"></div>
-  </div>
+  <footer>
+    <div>© <span id="year"></span> GameGalaxy BD. All rights reserved.</div>
+    <div class="footer-links">
+      <a id="footerWa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a id="footerTg" href="#" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <a id="footerMs" href="#" target="_blank" rel="noopener noreferrer">Messenger</a>
+    </div>
+  </footer>
 
   <script>
-    const BOT_TOKEN = "YOUR_BOT_TOKEN";
-    const CHAT_ID = "YOUR_CHAT_ID";
+    // ==========================================
+    // ১. TELEGRAM BOT কনফিগারেশন
+    // ==========================================
+    const BOT_TOKEN = "9289125061:AAFD6t7kc4WtpDR7pSoHhL2XkuJDV5Z4q5M";
+    const CHAT_ID = "7920311549";
 
-    document.getElementById("orderForm").addEventListener("submit", async function (e) {
+    // ==========================================
+    // ২. সাপোর্ট লিংক কনফিগারেশন
+    // নিচের লিংক/নম্বরগুলো নিজের আসল তথ্য দিয়ে আপডেট করে নাও
+    // ==========================================
+    const SUPPORT_CONFIG = {
+      whatsapp: "https://wa.me/8801XXXXXXXXX?text=Hello%20GameGalaxy%20BD%2C%20I%20need%20help%20with%20UC%20order.",
+      telegram: "https://t.me/YourSupportUsername",
+      messenger: "https://m.me/YourPageUsername"
+    };
+
+    // ==========================================
+    // ৩. UC প্যাকেজ ও দাম (নিজের রেট অনুযায়ী বদলাও)
+    // ==========================================
+    const UC_PACKAGES = [
+      { id: "60uc", label: "60 UC", price: 115, tag: "Starter" },
+      { id: "325uc", label: "325 UC", price: 560, tag: "Popular" },
+      { id: "660uc", label: "660 UC", price: 1120, tag: "Best Value" },
+      { id: "1800uc", label: "1800 UC", price: 2950, tag: "" },
+      { id: "3850uc", label: "3850 UC", price: 6150, tag: "Pro" },
+      { id: "8100uc", label: "8100 UC", price: 12400, tag: "VIP" }
+    ];
+
+    // ==========================================
+    // ৪. পেমেন্ট মেথডসমূহ (নিজের নম্বর/অ্যাড্রেস বসাও)
+    // ==========================================
+    const PAYMENT_METHODS = [
+      {
+        id: "bKash",
+        name: "bKash",
+        account: "01XXXXXXXXX (Personal)",
+        note: "Send Money করে TrxID কপি করুন এবং নিচের ঘরে সাবমিট করুন।"
+      },
+      {
+        id: "Nagad",
+        name: "Nagad",
+        account: "01XXXXXXXXX (Personal)",
+        note: "Send Money করে TrxID কপি করুন এবং নিচের ঘরে সাবমিট করুন।"
+      },
+      {
+        id: "Rocket",
+        name: "Rocket",
+        account: "01XXXXXXXXX-X",
+        note: "Send Money করে TrxID কপি করুন এবং নিচের ঘরে সাবমিট করুন।"
+      },
+      {
+        id: "Upay",
+        name: "Upay",
+        account: "01XXXXXXXXX",
+        note: "Send Money করে TrxID কপি করুন এবং নিচের ঘরে সাবমিট করুন।"
+      },
+      {
+        id: "Binance TRC20",
+        name: "Binance TRC20",
+        account: "YOUR_TRC20_WALLET_ADDRESS",
+        note: "সঠিক সমপরিমাণ USDT (TRC20) পাঠিয়ে TxHash সাবমিট করুন।"
+      },
+      {
+        id: "Bank Transfer",
+        name: "Bank Transfer",
+        account: "Bank Name • Acc: XXXXXXXXXXXXXX • Routing: XXXXXXXXX",
+        note: "ট্রান্সফার সম্পন্ন করে রেফারেন্স / TrxID সাবমিট করুন।"
+      }
+    ];
+
+    // স্টেট ভেরিয়েবল
+    let selectedPack = UC_PACKAGES[0];
+    let selectedMethod = PAYMENT_METHODS[0];
+
+    // DOM এলিমেন্ট
+    const ucGrid = document.getElementById("ucGrid");
+    const payGrid = document.getElementById("payGrid");
+    const payAccountText = document.getElementById("payAccountText");
+    const payInstructionText = document.getElementById("payInstructionText");
+    const copyAccountBtn = document.getElementById("copyAccountBtn");
+
+    const playerUidInput = document.getElementById("playerUid");
+    const trxIdInput = document.getElementById("trxId");
+    const customerContactInput = document.getElementById("customerContact");
+
+    const sumUid = document.getElementById("sumUid");
+    const sumPack = document.getElementById("sumPack");
+    const sumMethod = document.getElementById("sumMethod");
+    const sumTrx = document.getElementById("sumTrx");
+    const sumPrice = document.getElementById("sumPrice");
+
+    const orderForm = document.getElementById("orderForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusBox = document.getElementById("statusBox");
+
+    // সাপোর্ট লিংক সেট করা
+    document.getElementById("waLink").href = SUPPORT_CONFIG.whatsapp;
+    document.getElementById("tgLink").href = SUPPORT_CONFIG.telegram;
+    document.getElementById("msLink").href = SUPPORT_CONFIG.messenger;
+    document.getElementById("footerWa").href = SUPPORT_CONFIG.whatsapp;
+    document.getElementById("footerTg").href = SUPPORT_CONFIG.telegram;
+    document.getElementById("footerMs").href = SUPPORT_CONFIG.messenger;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // UC কার্ড রেন্ডার
+    function renderPackages() {
+      ucGrid.innerHTML = "";
+      UC_PACKAGES.forEach((pack) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `uc-item ${pack.id === selectedPack.id ? "active" : ""}`;
+        btn.innerHTML = `
+          ${pack.tag ? `<span class="uc-tag">${pack.tag}</span>` : ""}
+          <div class="uc-amount">${pack.label}</div>
+          <div class="uc-price">৳${pack.price}</div>
+        `;
+        btn.addEventListener("click", () => {
+          selectedPack = pack;
+          renderPackages();
+          updateSummary();
+        });
+        ucGrid.appendChild(btn);
+      });
+    }
+
+    // পেমেন্ট মেথড রেন্ডার
+    function renderPaymentMethods() {
+      payGrid.innerHTML = "";
+      PAYMENT_METHODS.forEach((method) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `pay-btn ${method.id === selectedMethod.id ? "active" : ""}`;
+        btn.textContent = method.name;
+        btn.addEventListener("click", () => {
+          selectedMethod = method;
+          renderPaymentMethods();
+          updatePaymentBox();
+          updateSummary();
+        });
+        payGrid.appendChild(btn);
+      });
+    }
+
+    function updatePaymentBox() {
+      payAccountText.textContent = selectedMethod.account;
+      payInstructionText.textContent = selectedMethod.note;
+      copyAccountBtn.textContent = "Copy";
+    }
+
+    function updateSummary() {
+      const uidVal = playerUidInput.value.trim();
+      const trxVal = trxIdInput.value.trim();
+
+      sumUid.textContent = uidVal || "—";
+      sumPack.textContent = selectedPack.label;
+      sumMethod.textContent = selectedMethod.name;
+      sumTrx.textContent = trxVal || "—";
+      sumPrice.textContent = `৳${selectedPack.price}`;
+    }
+
+    copyAccountBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(selectedMethod.account);
+        copyAccountBtn.textContent = "Copied ✓";
+      } catch {
+        copyAccountBtn.textContent = "Copy Failed";
+      }
+    });
+
+    playerUidInput.addEventListener("input", updateSummary);
+    trxIdInput.addEventListener("input", updateSummary);
+
+    function showStatus(type, message) {
+      statusBox.className = `status-box ${type}`;
+      statusBox.textContent = message;
+    }
+
+    // অর্ডার সাবমিট -> Telegram Bot API
+    orderForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const statusEl = document.getElementById("status");
-      statusEl.style.color = "#facc15";
-      statusEl.textContent = "অর্ডার পাঠানো হচ্ছে...";
 
-      const playerId = document.getElementById("playerId").value.trim();
-      const pkg = document.getElementById("packageSelect").value;
-      const method = document.getElementById("method").value;
-      const trxId = document.getElementById("trxId").value.trim();
-      const tgContact = document.getElementById("tgContact").value.trim();
+      const uid = playerUidInput.value.trim();
+      const trx = trxIdInput.value.trim();
+      const contact = customerContactInput.value.trim();
 
-      const text =
-        `🛒 *নতুন UC অর্ডার এসেছে!*\n` +
-        `• Player ID: \`${playerId}\`\n` +
-        `• Package: *${pkg}*\n` +
-        `• Method: *${method}*\n` +
-        `• TrxID: \`${trxId}\`\n` +
-        `• Contact: ${tgContact}`;
-
-      if (BOT_TOKEN === "YOUR_BOT_TOKEN" || CHAT_ID === "YOUR_CHAT_ID") {
-        statusEl.style.color = "#38bdf8";
-        statusEl.textContent = "ডেমো মোড সক্রিয়: কোডে আপনার Telegram Bot Token ও Chat ID বসালে সরাসরি টেলিগ্রামে মেসেজ যাবে।";
+      if (!uid) {
+        showStatus("error", "অনুগ্রহ করে আপনার PUBG Mobile Player ID (UID) লিখুন।");
+        playerUidInput.focus();
         return;
       }
+      if (!trx) {
+        showStatus("error", "অনুগ্রহ করে পেমেন্টের Transaction ID (TrxID) লিখুন।");
+        trxIdInput.focus();
+        return;
+      }
+      if (!contact) {
+        showStatus("error", "অনুগ্রহ করে আপনার Telegram / WhatsApp / ফোন নম্বর দিন।");
+        customerContactInput.focus();
+        return;
+      }
+
+      const orderTime = new Date().toLocaleString("en-GB", { timeZone: "Asia/Dhaka" });
+      const messageText =
+        `🛒 *New Order — GameGalaxy BD*\n` +
+        `━━━━━━━━━━━━━━━━━━\n` +
+        `🎮 *Player UID:* \`${uid}\`\n` +
+        `💎 *Package:* ${selectedPack.label} (৳${selectedPack.price})\n` +
+        `💳 *Payment Method:* ${selectedMethod.name}\n` +
+        `🧾 *TrxID / Hash:* \`${trx}\`\n` +
+        `📞 *Customer Contact:* ${contact}\n` +
+        `🕒 *Time (BD):* ${orderTime}`;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "অর্ডার পাঠানো হচ্ছে...";
 
       try {
         const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
@@ -153,24 +1045,38 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             chat_id: CHAT_ID,
-            text: text,
+            text: messageText,
             parse_mode: "Markdown"
           })
         });
 
-        if (res.ok) {
-          statusEl.style.color = "#4ade80";
-          statusEl.textContent = "সফলভাবে জমা হয়েছে! ভেরিফিকেশনের পর দ্রুত UC ডেলিভারি করা হবে।";
-          document.getElementById("orderForm").reset();
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          showStatus(
+            "success",
+            "আপনার অর্ডারটি সফলভাবে জমা হয়েছে! TrxID যাচাই শেষে দ্রুত আপনার Player ID-তে UC ডেলিভারি করা হবে।"
+          );
+          trxIdInput.value = "";
+          updateSummary();
         } else {
-          statusEl.style.color = "#f87171";
-          statusEl.textContent = "টেলিগ্রামে মেসেজ পাঠাতে সমস্যা হয়েছে। Bot Token বা Chat ID চেক করুন।";
+          showStatus(
+            "error",
+            "টেলিগ্রামে মেসেজ পাঠাতে সমস্যা হয়েছে। বটটি স্টার্ট করা আছে কি না চেক করুন।"
+          );
         }
       } catch (err) {
-        statusEl.style.color = "#f87171";
-        statusEl.textContent = "নেটওয়ার্ক ত্রুটি হয়েছে, আবার চেষ্টা করুন।";
+        showStatus("error", "নেটওয়ার্ক সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "অর্ডার কনফার্ম করুন";
       }
     });
+
+    // ইনিশিয়ালাইজেশন
+    renderPackages();
+    renderPaymentMethods();
+    updatePaymentBox();
+    updateSummary();
   </script>
 </body>
 </html>
