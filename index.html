@@ -314,7 +314,7 @@
       font-weight: 600;
     }
 
-    /* 3-Line Referral Bonus Card */
+    /* 3-Line Referral Card + Interactive Referral Logic */
     .referral-card-3l {
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(245, 158, 11, 0.12));
       border: 1px solid rgba(56, 189, 248, 0.35);
@@ -330,10 +330,79 @@
       margin-bottom: 6px;
     }
 
-    .referral-card-3l p {
+    .referral-card-3l .ref-3lines {
       font-size: 12.5px;
       color: #cbd5e1;
       line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .ref-logic-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px;
+    }
+
+    .ref-code-pill {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 6px 10px;
+      border-radius: 8px;
+      flex: 1 1 200px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ref-act-btn {
+      background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+      color: #050b14;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .ref-claim-btn {
+      background: linear-gradient(135deg, var(--gold), #ea580c);
+      color: #070b14;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .ref-tiers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .ref-tier-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+    }
+
+    .ref-tier-box strong {
+      display: block;
+      color: var(--theme-primary);
+      font-size: 12.5px;
     }
 
     /* Game Cards Grid */
@@ -933,10 +1002,18 @@
     }
 
     .soc-img-btn img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      z-index: 2;
+    }
+
+    .soc-txt-fb {
+      position: relative;
+      z-index: 1;
     }
 
     .mf-pay-logos {
@@ -1267,7 +1344,7 @@
     }
 
     @media (max-width: 680px) {
-      .mf-mid-grid, .mf-contact-row { grid-template-columns: 1fr; }
+      .mf-mid-grid, .mf-contact-row, .ref-tiers { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 560px) {
@@ -1348,14 +1425,37 @@
       </div>
       <section class="games-grid-large" id="homeGamesGrid"></section>
 
-      <!-- 3-Line Referral Bonus Section -->
+      <!-- 3-Line Referral Card + Interactive Referral Logic (Up to 1800 UC) -->
       <section class="referral-card-3l" id="referralSection">
         <h3>🎁 Referral Bonus Program — Up to 1800 UC</h3>
-        <p>
-          Invite your squad and friends to top up on GameGalaxy BD using your Gmail or Player ID as referral.<br/>
-          Earn milestone referral rewards step by step and unlock up to 1800 UC bonus on qualifying referrals.<br/>
-          Claim your referral milestone directly with our support team after your friends complete their orders.
+        <p class="ref-3lines">
+          Invite your squad and friends to top up on GameGalaxy BD using your referral link or code.<br/>
+          Earn milestone rewards step by step and unlock up to 1800 UC bonus on qualifying referrals.<br/>
+          Copy your link below and submit your referral bonus claim once your referrals complete orders.
         </p>
+
+        <div class="ref-logic-bar">
+          <span class="ref-code-pill" id="referralLinkDisplay">https://gamegalaxybd.com/?ref=GG-GUEST1800</span>
+          <button type="button" class="ref-act-btn" id="copyReferralBtn">Copy Link</button>
+          <button type="button" class="ref-claim-btn" id="claimReferralBtn">Claim Bonus (Up to 1800 UC)</button>
+        </div>
+
+        <div class="ref-tiers">
+          <div class="ref-tier-box">
+            <strong>Tier 1 • +300 UC</strong>
+            <span>5 Qualified Referrals</span>
+          </div>
+          <div class="ref-tier-box">
+            <strong>Tier 2 • +600 UC</strong>
+            <span>12 Qualified Referrals</span>
+          </div>
+          <div class="ref-tier-box">
+            <strong>Max Tier • +900 UC (1800 UC Total)</strong>
+            <span>25 Qualified Referrals</span>
+          </div>
+        </div>
+
+        <div class="feedback-box" id="referralFeedback"></div>
       </section>
 
       <section class="vip-box">
@@ -1917,10 +2017,27 @@
     document.querySelectorAll(".js-ms-link").forEach((a) => (a.href = SUPPORT_LINKS.messenger));
     document.getElementById("ftYear").textContent = new Date().getFullYear();
 
+    function getReferralCode() {
+      const base = signedInUser && signedInUser.info ? signedInUser.info : "GUEST1800";
+      const clean = base.replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 10) || "GUEST1800";
+      return `GG-${clean}`;
+    }
+
+    function getReferralLink() {
+      const origin = window.location.origin && window.location.origin.startsWith("http")
+        ? window.location.origin + window.location.pathname
+        : "https://gamegalaxybd.com/";
+      return `${origin}?ref=${getReferralCode()}`;
+    }
+
+    function updateReferralUI() {
+      document.getElementById("referralLinkDisplay").textContent = getReferralLink();
+    }
+
     function payIconHtml(m) {
       return `
         <span class="pay-badge-icon" style="background:${m.color};">
-          <img src="${m.img}" alt="${m.name}" onload="this.previousElementSibling && (this.previousElementSibling.style.display='none')" onerror="this.remove();" />
+          <img src="${m.img}" alt="${m.name}" onerror="this.remove();" />
         </span>
       `;
     }
@@ -1931,7 +2048,7 @@
         (s) => `
           <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="soc-img-btn" title="${s.name}">
             <span class="soc-txt-fb">${s.label}</span>
-            <img src="${s.img}" alt="${s.name}" onload="if(this.previousElementSibling) this.previousElementSibling.style.display='none';" onerror="this.remove();" />
+            <img src="${s.img}" alt="${s.name}" onerror="this.remove();" />
           </a>
         `
       ).join("");
@@ -2049,6 +2166,42 @@
         gameAvailPayGrid.appendChild(div);
       });
     }
+
+    // Referral Logic Buttons
+    const referralFeedback = document.getElementById("referralFeedback");
+    document.getElementById("copyReferralBtn").addEventListener("click", async () => {
+      const link = getReferralLink();
+      try {
+        await navigator.clipboard.writeText(link);
+        referralFeedback.className = "feedback-box ok";
+        referralFeedback.textContent = `Copied referral link: ${link}`;
+      } catch {
+        referralFeedback.className = "feedback-box ok";
+        referralFeedback.textContent = `Referral Code: ${getReferralCode()} — Share with friends to earn up to 1800 UC!`;
+      }
+    });
+
+    document.getElementById("claimReferralBtn").addEventListener("click", async () => {
+      const code = getReferralCode();
+      const userInfo = signedInUser ? signedInUser.info : "Guest User";
+      const rMsg =
+        `🎁 *Referral Bonus Claim (Up to 1800 UC) — GameGalaxy BD*\n` +
+        `━━━━━━━━━━━━━━━━━━\n` +
+        `🔗 *Referral Code:* \`${code}\`\n` +
+        `👤 *User:* ${userInfo}`;
+      try {
+        await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: CHAT_ID, text: rMsg, parse_mode: "Markdown" })
+        });
+        referralFeedback.className = "feedback-box ok";
+        referralFeedback.textContent = `Referral bonus claim (${code}, up to 1800 UC) sent for verification!`;
+      } catch {
+        referralFeedback.className = "feedback-box err";
+        referralFeedback.textContent = "Network error while submitting referral bonus claim.";
+      }
+    });
 
     const checkoutModal = document.getElementById("checkoutModal");
     const popPayChoiceGrid = document.getElementById("popPayChoiceGrid");
@@ -2185,6 +2338,7 @@
         ? signedInUser.info
         : "Guest Account";
       document.getElementById("drawerAuthText").textContent = signedInUser ? "🚪 Logout" : "🔐 Sign In";
+      updateReferralUI();
     }
 
     document.getElementById("menuDrawerBtn").addEventListener("click", () => {
@@ -2202,7 +2356,7 @@
       menuDrawer.classList.remove("open");
       document.getElementById("infoModalTitle").textContent = "Account Information";
       document.getElementById("infoModalBody").innerHTML = signedInUser
-        ? `<p><b>Status:</b> Signed In</p><p style="margin-top:6px;"><b>Gmail &amp; Player ID:</b> ${signedInUser.info}</p>`
+        ? `<p><b>Status:</b> Signed In</p><p style="margin-top:6px;"><b>Gmail &amp; Player ID:</b> ${signedInUser.info}</p><p style="margin-top:6px;"><b>Referral Code:</b> ${getReferralCode()}</p>`
         : `<p>You are browsing as a <b>Guest</b>. Guest top-up is enabled; Sign In is required for VIP &amp; Monthly Gifts.</p>`;
       infoModal.classList.add("open");
     });
