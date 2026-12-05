@@ -31,9 +31,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', sans-serif;
@@ -48,11 +46,9 @@
       transition: background 0.3s ease;
     }
 
-    .font-hd {
-      font-family: 'Rajdhani', 'Inter', sans-serif;
-    }
+    .font-hd { font-family: 'Rajdhani', 'Inter', sans-serif; }
 
-    /* Header Bar (Mobile First) */
+    /* Header Bar */
     .header {
       position: sticky;
       top: 0;
@@ -65,7 +61,7 @@
     .header-inner {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 10px 14px;
+      padding: 9px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -75,7 +71,7 @@
     .brand-home {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       background: none;
       border: none;
       color: var(--text-main);
@@ -84,17 +80,24 @@
       padding: 2px 0;
     }
 
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+    .brand-logo-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
       display: grid;
       place-items: center;
-      font-weight: 800;
-      font-size: 15px;
-      color: #06101d;
       flex-shrink: 0;
+      position: relative;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .brand-text {
@@ -113,7 +116,7 @@
     .header-tools {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
     .locale-pill {
@@ -173,14 +176,13 @@
       right: 6px;
     }
 
-    /* Main Container */
     .container {
       max-width: 1180px;
       margin: 0 auto;
       padding: 14px 14px 56px;
     }
 
-    /* Banner Carousel / Featured Card */
+    /* Home Promo Banner */
     .promo-banner {
       position: relative;
       border-radius: 18px;
@@ -189,10 +191,52 @@
       background: linear-gradient(120deg, #1d4ed8, #0284c7 55%, #0f172a);
       padding: 18px;
       margin-bottom: 18px;
-      min-height: 165px;
+      min-height: 168px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+    }
+
+    .promo-banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.25;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .promo-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .promo-head-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .promo-logo-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      overflow: hidden;
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .promo-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .promo-top {
@@ -200,7 +244,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      flex-wrap: wrap;
     }
 
     .promo-badge {
@@ -247,7 +291,6 @@
       cursor: pointer;
     }
 
-    /* Section Headings */
     .sec-head {
       display: flex;
       align-items: center;
@@ -270,11 +313,11 @@
       font-weight: 600;
     }
 
-    /* Large Midasbuy-Style Game Cards Grid */
+    /* Large Game Cards Grid */
     .games-grid-large {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 11px;
     }
 
     .game-tile {
@@ -298,7 +341,7 @@
     }
 
     .game-art-box {
-      height: 112px;
+      height: 118px;
       width: 100%;
       position: relative;
       display: flex;
@@ -307,12 +350,25 @@
       overflow: hidden;
     }
 
-    .game-art-code {
-      font-size: 28px;
-      font-weight: 800;
-      color: rgba(255, 255, 255, 0.95);
-      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-      letter-spacing: 1px;
+    .game-art-box img.game-cover-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .game-svg-fallback {
+      position: relative;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 14px;
     }
 
     .game-ribbon {
@@ -320,6 +376,7 @@
       bottom: 0;
       left: 0;
       right: 0;
+      z-index: 2;
       padding: 3px 6px;
       font-size: 9.5px;
       font-weight: 800;
@@ -330,7 +387,7 @@
     }
 
     .game-tile-footer {
-      padding: 9px 8px;
+      padding: 9px 6px;
       text-align: center;
       background: var(--bg-surface);
     }
@@ -349,17 +406,9 @@
     }
 
     /* Active Game Top-Up View */
-    .game-detail-view {
-      display: none;
-    }
-
-    .game-detail-view.active {
-      display: block;
-    }
-
-    .home-view.hidden {
-      display: none;
-    }
+    .game-detail-view { display: none; }
+    .game-detail-view.active { display: block; }
+    .home-view.hidden { display: none; }
 
     .back-row {
       display: flex;
@@ -381,7 +430,7 @@
       cursor: pointer;
     }
 
-    /* Game Event Hero + Bottom-Right Official Tournament Card */
+    /* Game Event Banner with Uploaded Game Banner Image */
     .game-event-banner {
       position: relative;
       border-radius: 18px;
@@ -389,7 +438,7 @@
       border: 1px solid var(--theme-primary);
       padding: 18px;
       margin-bottom: 16px;
-      min-height: 215px;
+      min-height: 225px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -405,26 +454,39 @@
       z-index: 0;
     }
 
+    .game-hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+      z-index: 1;
+      pointer-events: none;
+    }
+
     .game-event-banner::after {
       content: "";
       position: absolute;
       inset: 0;
       background: linear-gradient(180deg, rgba(7, 11, 20, 0.25) 0%, rgba(7, 11, 20, 0.9) 100%);
-      z-index: 1;
+      z-index: 2;
+      pointer-events: none;
     }
 
     .game-banner-top {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
     .game-banner-logo {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      overflow: hidden;
       display: grid;
       place-items: center;
       font-size: 20px;
@@ -432,6 +494,15 @@
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.28);
       flex-shrink: 0;
+      position: relative;
+    }
+
+    .game-banner-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
     }
 
     .event-pill {
@@ -462,7 +533,7 @@
 
     .game-banner-bottom {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -486,7 +557,6 @@
       color: #e2e8f0;
     }
 
-    /* Bottom-Right Official Tournament Box */
     .official-tourn-box {
       margin-left: auto;
       background: rgba(7, 11, 20, 0.9);
@@ -532,7 +602,6 @@
       cursor: pointer;
     }
 
-    /* Packs Grid inside Game View */
     .card-panel {
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -616,7 +685,6 @@
       margin-left: 4px;
     }
 
-    /* Available Payment Methods Strip */
     .avail-pay-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -634,7 +702,6 @@
       color: #e2e8f0;
     }
 
-    /* VIP & Monthly Gift Card */
     .vip-box {
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(99, 102, 241, 0.1));
       border: 1px solid rgba(245, 158, 11, 0.35);
@@ -657,16 +724,8 @@
       padding: 12px;
     }
 
-    .vip-card h4 {
-      font-size: 14px;
-      margin-bottom: 4px;
-    }
-
-    .vip-card p {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 9px;
-    }
+    .vip-card h4 { font-size: 14px; margin-bottom: 4px; }
+    .vip-card p { font-size: 12px; color: var(--text-muted); margin-bottom: 9px; }
 
     .claim-gift-btn {
       width: 100%;
@@ -680,7 +739,6 @@
       cursor: pointer;
     }
 
-    /* FAQ & Customer Service (Bottom of Home & Game View) */
     .faq-item {
       background: var(--bg-input);
       border: 1px solid var(--border);
@@ -723,7 +781,7 @@
     .sup-tg { background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.4); color: #bae6fd; }
     .sup-ms { background: rgba(99, 102, 241, 0.18); border-color: rgba(99, 102, 241, 0.45); color: #c7d2fe; }
 
-    /* Slide-Over Menu Drawer (3-Bar Menu) */
+    /* Drawer & Modals */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -732,10 +790,7 @@
       display: none;
       justify-content: flex-end;
     }
-
-    .drawer-backdrop.open {
-      display: flex;
-    }
+    .drawer-backdrop.open { display: flex; }
 
     .drawer-panel {
       width: 300px;
@@ -777,11 +832,6 @@
       text-decoration: none;
     }
 
-    .drawer-item:hover {
-      border-color: var(--theme-primary);
-    }
-
-    /* Modals (Pack Checkout Popup, Sign In, Tournament, Info) */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -793,10 +843,7 @@
       justify-content: center;
       padding: 14px;
     }
-
-    .modal-bg.open {
-      display: flex;
-    }
+    .modal-bg.open { display: flex; }
 
     .modal-box {
       background: var(--bg-surface);
@@ -848,10 +895,6 @@
       font-family: inherit;
       margin-bottom: 11px;
       outline: none;
-    }
-
-    .txt-inp:focus {
-      border-color: var(--theme-primary);
     }
 
     .popup-summary-strip {
@@ -943,20 +986,8 @@
       font-size: 12px;
       display: none;
     }
-
-    .feedback-box.ok {
-      display: block;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #a7f3d0;
-    }
-
-    .feedback-box.err {
-      display: block;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fecaca;
-    }
+    .feedback-box.ok { display: block; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45); color: #a7f3d0; }
+    .feedback-box.err { display: block; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; }
 
     .site-ft {
       border-top: 1px solid var(--border);
@@ -967,37 +998,30 @@
     }
 
     @media (min-width: 768px) {
-      .games-grid-large {
-        grid-template-columns: repeat(4, 1fr);
-      }
-      .game-art-box {
-        height: 132px;
-      }
+      .games-grid-large { grid-template-columns: repeat(4, 1fr); }
+      .game-art-box { height: 142px; }
     }
 
     @media (max-width: 560px) {
-      .packs-grid,
-      .avail-pay-grid,
-      .vip-row,
-      .support-3-grid {
-        grid-template-columns: 1fr;
-      }
-      .packs-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .official-tourn-box {
-        max-width: 100%;
-      }
+      .avail-pay-grid, .vip-row, .support-3-grid { grid-template-columns: 1fr; }
+      .packs-grid { grid-template-columns: repeat(2, 1fr); }
+      .official-tourn-box { max-width: 100%; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Header -->
+  <!-- Header -->
   <header class="header">
     <div class="header-inner">
       <button type="button" class="brand-home" id="logoHomeBtn" title="Go to Home">
-        <div class="brand-mark font-hd">GG</div>
+        <div class="brand-logo-wrap">
+          <img class="js-brand-logo-img" src="logo.png.png" alt="GameGalaxy BD" />
+          <svg class="js-brand-logo-svg" style="display:none; width:26px; height:26px;" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" stroke="#06101d" stroke-width="2" fill="#38bdf8"/>
+            <path d="M8.5 12H11.5M10 10.5V13.5M14.5 11.5H14.51M16 13H16.01" stroke="#06101d" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
         <div>
           <div class="brand-text font-hd">GameGalaxy BD</div>
           <div class="brand-sub">Official Gaming Hub</div>
@@ -1012,30 +1036,38 @@
         <button type="button" class="icon-btn" id="notifBtn" title="Notifications">
           🔔<span class="notif-dot"></span>
         </button>
-        <button type="button" class="icon-btn" id="menuDrawerBtn" title="Menu">
-          ☰
-        </button>
+        <button type="button" class="icon-btn" id="menuDrawerBtn" title="Menu">☰</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-
     <!-- HOME VIEW -->
     <div class="home-view" id="homeView">
-      <!-- Top Event Banner -->
       <section class="promo-banner">
-        <div>
-          <div class="promo-top">
-            <span class="promo-badge">⚡ GameGalaxy BD • Instant Top-Up</span>
-            <span class="promo-badge">BD &amp; Global UID</span>
+        <img class="promo-banner-bg js-brand-banner-img" src="pubg-banner.jpg.png" alt="" onerror="this.style.display='none'" />
+
+        <div class="promo-content">
+          <div class="promo-head-row">
+            <div class="promo-logo-box">
+              <img class="js-brand-logo-img" src="logo.png.png" alt="GameGalaxy BD Logo" />
+              <span class="js-brand-logo-fallback" style="display:none; font-size:20px;">⚡</span>
+            </div>
+            <div>
+              <div class="promo-top" style="margin-bottom:4px;">
+                <span class="promo-badge">GameGalaxy BD • Instant Top-Up</span>
+                <span class="promo-badge">BD &amp; Global UID</span>
+              </div>
+              <h1 class="promo-title">UC, Diamonds &amp; Tokens Top-Up</h1>
+            </div>
           </div>
-          <h1 class="promo-title">UC, Diamonds &amp; Tokens Top-Up</h1>
+
           <p class="promo-sub">
             Select any game below to view packs and payment methods. Guest top-up works without Sign In; Sign In is required for VIP &amp; Monthly Best Purchase Gifts.
           </p>
         </div>
-        <div class="promo-bottom">
+
+        <div class="promo-bottom promo-content">
           <span style="font-size:11.5px; color:#e0f2fe; font-weight:600;" id="homeSessionInfo">
             Mode: Guest (Top-Up Ready)
           </span>
@@ -1043,14 +1075,12 @@
         </div>
       </section>
 
-      <!-- Games Section (PUBG Mobile, Free Fire & More) -->
       <div class="sec-head">
         <span class="sec-title">All Games</span>
         <span class="sec-sub">Tap a game to open packs</span>
       </div>
       <section class="games-grid-large" id="homeGamesGrid"></section>
 
-      <!-- VIP & Monthly Best Purchase Gift -->
       <section class="vip-box" style="margin-top:20px;">
         <div class="sec-head" style="margin-top:0;">
           <span class="sec-title">VIP &amp; Monthly Gifts</span>
@@ -1071,7 +1101,6 @@
         <div class="feedback-box" id="homeGiftFeedback"></div>
       </section>
 
-      <!-- FAQ Section (Bottom of Home) -->
       <section class="card-panel" id="homeFaqSection">
         <div class="sec-head" style="margin-top:0;">
           <span class="sec-title">FAQ</span>
@@ -1087,7 +1116,6 @@
         </div>
       </section>
 
-      <!-- Customer Service Section (Bottom of Home) -->
       <section class="card-panel" id="homeSupportSection">
         <div class="sec-head" style="margin-top:0;">
           <span class="sec-title">Customer Service</span>
@@ -1102,21 +1130,22 @@
       </section>
     </div>
 
-    <!-- ACTIVE GAME VIEW (Shows after clicking any game logo/card) -->
+    <!-- ACTIVE GAME VIEW -->
     <div class="game-detail-view" id="gameDetailView">
       <div class="back-row">
         <button type="button" class="back-home-btn" id="backToHomeBtn">← All Games</button>
         <span class="sec-sub" id="activeGameTopLabel">PUBG Mobile</span>
       </div>
 
-      <!-- Game Latest Event Banner + Bottom-Right Official Tournament Box -->
       <section class="game-event-banner" id="gameEventBanner">
+        <img class="game-hero-photo" id="gameHeroPhoto" src="" alt="" onerror="this.style.display='none'" />
+
         <div class="game-banner-top">
-          <div class="game-banner-logo font-hd" id="gameDetailLogo">PM</div>
+          <div class="game-banner-logo font-hd" id="gameDetailLogo"></div>
           <div>
             <span class="event-pill" id="gameEventBadge">🔥 Latest Event</span>
             <h1 class="game-banner-title" id="gameDetailTitle">PUBG Mobile</h1>
-            <p class="game-banner-desc" id="gameDetailDesc">Select a UC pack below to open the order popup.</p>
+            <p class="game-banner-desc" id="gameDetailDesc">Select a pack below to open the order popup.</p>
           </div>
         </div>
 
@@ -1126,7 +1155,6 @@
             <span class="mini-chip" id="gameCurrChip">Currency: UC</span>
           </div>
 
-          <!-- Bottom-Right Official Tournament Box -->
           <div class="official-tourn-box">
             <div class="tourn-kicker">🏆 Official Event</div>
             <div class="tourn-name">Game Galaxy Official Turnament</div>
@@ -1136,7 +1164,6 @@
         </div>
       </section>
 
-      <!-- Game UC / Diamond / Token Packs (Click opens Popup Modal) -->
       <section class="card-panel">
         <div class="sec-head" style="margin-top:0;">
           <span class="sec-title" id="packsSectionHeading">Select UC Pack</span>
@@ -1145,7 +1172,6 @@
         <div class="packs-grid" id="gamePacksGrid"></div>
       </section>
 
-      <!-- Available Payment Methods for this Game -->
       <section class="card-panel">
         <div class="sec-head" style="margin-top:0;">
           <span class="sec-title">Available Payment Methods</span>
@@ -1154,7 +1180,6 @@
         <div class="avail-pay-grid" id="gameAvailPayGrid"></div>
       </section>
 
-      <!-- FAQ & Customer Service below Game View -->
       <section class="card-panel">
         <div class="sec-head" style="margin-top:0;">
           <span class="sec-title">FAQ</span>
@@ -1163,10 +1188,6 @@
         <div class="faq-item">
           <summary>How do I place an order for this game?</summary>
           <p>Tap any pack above to open the order popup, enter your Player ID (UID), choose your payment method, send payment, and submit your TrxID.</p>
-        </div>
-        <div class="faq-item">
-          <summary>Can I buy without signing in?</summary>
-          <p>Yes. Guest checkout is supported for all top-up packs. Sign In is only required for VIP Member Gift and Monthly Best Purchase Gift.</p>
         </div>
       </section>
 
@@ -1182,14 +1203,13 @@
         </div>
       </section>
     </div>
-
   </main>
 
   <footer class="site-ft">
     © <span id="ftYear"></span> GameGalaxy BD. All rights reserved.
   </footer>
 
-  <!-- 3-Bar Slide Menu Drawer -->
+  <!-- 3-Bar Menu Drawer -->
   <div class="drawer-backdrop" id="menuDrawer">
     <aside class="drawer-panel">
       <div>
@@ -1202,27 +1222,22 @@
         </div>
 
         <a href="#homeSupportSection" class="drawer-item" id="drawerCsBtn">
-          <span>🎧 Customer Service</span>
-          <span>→</span>
+          <span>🎧 Customer Service</span><span>→</span>
         </a>
         <button type="button" class="drawer-item" id="drawerAccBtn">
-          <span>👤 Account Information</span>
-          <span>→</span>
+          <span>👤 Account Information</span><span>→</span>
         </button>
         <button type="button" class="drawer-item" id="drawerOrdersBtn">
-          <span>📦 Your Order</span>
-          <span>→</span>
+          <span>📦 Your Order</span><span>→</span>
         </button>
         <button type="button" class="drawer-item" id="drawerPayBtn">
-          <span>💳 Payment Method</span>
-          <span>→</span>
+          <span>💳 Payment Method</span><span>→</span>
         </button>
       </div>
 
       <div>
         <button type="button" class="drawer-item" id="drawerAuthActionBtn" style="margin-bottom:0; border-color:var(--theme-primary);">
-          <span id="drawerAuthText">🔐 Sign In</span>
-          <span>→</span>
+          <span id="drawerAuthText">🔐 Sign In</span><span>→</span>
         </button>
       </div>
     </aside>
@@ -1283,7 +1298,7 @@
         <button type="button" class="x-btn" id="closeSignInModal">×</button>
       </div>
       <p style="font-size:12px; color:var(--text-muted); margin-bottom:11px;">
-        Sign in to claim VIP Member Gift or Monthly Best Purchase Gift and track your session orders.
+        Sign in to claim VIP Member Gift or Monthly Best Purchase Gift.
       </p>
       <label class="input-lbl" for="siName">Gamer Name / Username *</label>
       <input type="text" id="siName" class="txt-inp" placeholder="e.g. GamerRaju" />
@@ -1315,7 +1330,7 @@
     </div>
   </div>
 
-  <!-- Info Modal (Account Info / Your Orders / Payment Methods) -->
+  <!-- Info Modal -->
   <div class="modal-bg" id="infoModal">
     <div class="modal-box">
       <div class="modal-top">
@@ -1327,24 +1342,15 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 1. TELEGRAM BOT CONFIGURATION
-    // =========================================================================
     const BOT_TOKEN = "9289125061:AAFD6t7kc4WtpDR7pSoHhL2XkuJDV5Z4q5M";
     const CHAT_ID = "7920311549";
 
-    // =========================================================================
-    // 2. SUPPORT LINKS (Replace with your live WhatsApp, Telegram, Messenger)
-    // =========================================================================
     const SUPPORT_LINKS = {
       whatsapp: "https://wa.me/8801XXXXXXXXX?text=Hello%20GameGalaxy%20BD%20Support",
       telegram: "https://t.me/YourSupportUsername",
       messenger: "https://m.me/YourPageUsername"
     };
 
-    // =========================================================================
-    // 3. AVAILABLE PAYMENT METHODS (Replace with your live numbers/addresses)
-    // =========================================================================
     const PAYMENT_METHODS = [
       { id: "bKash", name: "bKash", account: "01XXXXXXXXX (Personal)", note: "Send Money and enter the TrxID." },
       { id: "Nagad", name: "Nagad", account: "01XXXXXXXXX (Personal)", note: "Send Money and enter the TrxID." },
@@ -1354,18 +1360,21 @@
       { id: "Bank Transfer", name: "Bank Transfer", account: "Bank Acc: XXXXXXXXXXXXXX", note: "Complete transfer and enter reference / TrxID." }
     ];
 
-    // =========================================================================
-    // 4. GAMES CATALOG (PUBG Mobile, Free Fire & Other Games)
-    // =========================================================================
+    // Auto-detect logo filename variations
+    const LOGO_CANDIDATES = ["logo.png.png", "logo.jpg.png", "logo.png", "logo.jpg"];
+
+    // Game banners saved as <game>-banner.jpg.png in GitHub root
     const GAMES = [
       {
         id: "pubg",
         code: "PUBG",
+        banner: "pubg-banner.jpg.png",
+        svgIcon: `<svg width="54" height="54" viewBox="0 0 64 64" fill="none"><path d="M18 34C18 22 24 14 32 14C40 14 46 22 46 34V44H18V34Z" fill="#1e293b" stroke="#fbbf24" stroke-width="3"/><rect x="21" y="27" width="22" height="8" rx="3" fill="#38bdf8"/><path d="M14 36H50" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/></svg>`,
         name: "PUBG Mobile",
         currency: "UC",
         ribbon: "EXTRA DISCOUNT",
         ribbonColor: "#ea580c",
-        artGrad: "linear-gradient(135deg, #f59e0b, #78350f)",
+        artGrad: "linear-gradient(135deg, #f59e0b, #451a03)",
         heroGrad: "radial-gradient(circle at 75% 25%, rgba(245, 158, 11, 0.45), transparent 55%), linear-gradient(125deg, #271a06, #0f172a 65%, #1e1b4b)",
         themePrimary: "#f59e0b",
         themeSecondary: "#d97706",
@@ -1385,11 +1394,13 @@
       {
         id: "freefire",
         code: "FF",
+        banner: "ff-banner.jpg.png",
+        svgIcon: `<svg width="54" height="54" viewBox="0 0 64 64" fill="none"><path d="M32 10C38 20 48 25 46 39C44 49 38 54 32 54C25 54 18 48 18 38C18 29 24 23 27 18C27 23 30 25 32 25C30 19 31 14 32 10Z" fill="#fb7185" stroke="#fef08a" stroke-width="2.5"/></svg>`,
         name: "Free Fire",
         currency: "Diamonds",
         ribbon: "EVENT DEAL",
         ribbonColor: "#e11d48",
-        artGrad: "linear-gradient(135deg, #ef4444, #7f1d1d)",
+        artGrad: "linear-gradient(135deg, #ef4444, #450a0a)",
         heroGrad: "radial-gradient(circle at 75% 25%, rgba(239, 68, 68, 0.45), transparent 55%), linear-gradient(125deg, #2d0b12, #0f172a 65%, #3b130a)",
         themePrimary: "#fb7185",
         themeSecondary: "#f97316",
@@ -1409,6 +1420,8 @@
       {
         id: "deltaforce",
         code: "DF",
+        banner: "df-banner.jpg.png",
+        svgIcon: `<svg width="54" height="54" viewBox="0 0 64 64" fill="none"><polygon points="32,12 52,48 12,48" fill="#1e293b" stroke="#fb923c" stroke-width="3"/><circle cx="32" cy="36" r="6" fill="#fb923c"/></svg>`,
         name: "Delta Force",
         currency: "Delta Coins",
         ribbon: "EXTRA BONUS",
@@ -1431,6 +1444,8 @@
       {
         id: "hok",
         code: "HOK",
+        banner: "hok-banner.jpg.png",
+        svgIcon: `<svg width="54" height="54" viewBox="0 0 64 64" fill="none"><path d="M14 44L20 20L32 30L44 20L50 44H14Z" fill="#eab308" stroke="#fef08a" stroke-width="2.5"/></svg>`,
         name: "Honor of Kings",
         currency: "Tokens",
         ribbon: "EXTRA BONUS",
@@ -1453,6 +1468,8 @@
       {
         id: "aoe",
         code: "AOE",
+        banner: "aoe-banner.jpg.png",
+        svgIcon: `<svg width="54" height="54" viewBox="0 0 64 64" fill="none"><path d="M32 12L46 46L32 40L18 46L32 12Z" fill="#60a5fa" stroke="#fde047" stroke-width="2.5"/></svg>`,
         name: "Age of Empires",
         currency: "Coins",
         ribbon: "EXTRA BONUS",
@@ -1475,11 +1492,13 @@
       {
         id: "arenabreakout",
         code: "AB",
+        banner: "ab-banner.jpg.png",
+        svgIcon: `<svg width="54" height="54" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="16" stroke="#38bdf8" stroke-width="3"/><path d="M32 10V20M32 44V54M10 32H20M44 32H54" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/></svg>`,
         name: "Arena Breakout",
         currency: "Bonds",
         ribbon: "EXTRA BONUS",
         ribbonColor: "#e11d48",
-        artGrad: "linear-gradient(135deg, #64748b, #1e293b)",
+        artGrad: "linear-gradient(135deg, #475569, #0f172a)",
         heroGrad: "radial-gradient(circle at 75% 25%, rgba(148, 163, 184, 0.35), transparent 55%), linear-gradient(125deg, #1e293b, #0f172a 65%, #111827)",
         themePrimary: "#38bdf8",
         themeSecondary: "#64748b",
@@ -1497,11 +1516,13 @@
       {
         id: "poolcity",
         code: "8BALL",
+        banner: "8ball-banner.jpg.png",
+        svgIcon: `<svg width="54" height="54" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="19" fill="#090d16" stroke="#f97316" stroke-width="3.5"/><circle cx="32" cy="32" r="8" fill="#ffffff"/><text x="32" y="36" text-anchor="middle" fill="#090d16" font-size="12" font-weight="800">8</text></svg>`,
         name: "Pool City - 8 Ball",
         currency: "Cash & Coins",
         ribbon: "HOT DEAL",
         ribbonColor: "#ea580c",
-        artGrad: "linear-gradient(135deg, #ef4444, #111827)",
+        artGrad: "linear-gradient(135deg, #dc2626, #111827)",
         heroGrad: "radial-gradient(circle at 75% 25%, rgba(239, 68, 68, 0.4), transparent 55%), linear-gradient(125deg, #270c10, #0f172a 65%, #1f2937)",
         themePrimary: "#f87171",
         themeSecondary: "#f59e0b",
@@ -1518,25 +1539,40 @@
       }
     ];
 
-    // App State
     let currentGame = GAMES[0];
     let currentPack = currentGame.packs[0];
     let currentPay = PAYMENT_METHODS[0];
     let signedInUser = null;
     let sessionOrders = [];
 
-    // Elements
     const homeView = document.getElementById("homeView");
     const gameDetailView = document.getElementById("gameDetailView");
     const homeGamesGrid = document.getElementById("homeGamesGrid");
     const gamePacksGrid = document.getElementById("gamePacksGrid");
     const gameAvailPayGrid = document.getElementById("gameAvailPayGrid");
 
-    // Set Support Links & Year
     document.querySelectorAll(".js-wa-link").forEach((a) => (a.href = SUPPORT_LINKS.whatsapp));
     document.querySelectorAll(".js-tg-link").forEach((a) => (a.href = SUPPORT_LINKS.telegram));
     document.querySelectorAll(".js-ms-link").forEach((a) => (a.href = SUPPORT_LINKS.messenger));
     document.getElementById("ftYear").textContent = new Date().getFullYear();
+
+    // Try candidate filenames for brand logo
+    function initBrandLogo() {
+      const imgs = document.querySelectorAll(".js-brand-logo-img");
+      imgs.forEach((img) => {
+        let idx = 0;
+        img.src = LOGO_CANDIDATES[idx];
+        img.onerror = () => {
+          idx += 1;
+          if (idx < LOGO_CANDIDATES.length) {
+            img.src = LOGO_CANDIDATES[idx];
+          } else {
+            img.style.display = "none";
+            if (img.nextElementSibling) img.nextElementSibling.style.display = "inline-flex";
+          }
+        };
+      });
+    }
 
     function setThemeForGame(game) {
       document.documentElement.style.setProperty("--theme-primary", game.themePrimary);
@@ -1563,9 +1599,15 @@
       homeView.classList.add("hidden");
       gameDetailView.classList.add("active");
 
+      const heroPhoto = document.getElementById("gameHeroPhoto");
+      heroPhoto.style.display = "block";
+      heroPhoto.src = game.banner;
+
       document.getElementById("activeGameTopLabel").textContent = `${game.name} • ${game.currency}`;
-      document.getElementById("gameDetailLogo").textContent = game.code;
-      document.getElementById("gameDetailLogo").style.background = game.artGrad;
+      const logoBox = document.getElementById("gameDetailLogo");
+      logoBox.style.background = game.artGrad;
+      logoBox.innerHTML = `${game.svgIcon}<img src="${game.banner}" alt="${game.name}" onerror="this.style.display='none'" />`;
+
       document.getElementById("gameEventBadge").textContent = game.eventBadge;
       document.getElementById("gameDetailTitle").textContent = game.name;
       document.getElementById("gameDetailDesc").textContent = game.desc;
@@ -1586,7 +1628,8 @@
         tile.className = "game-tile";
         tile.innerHTML = `
           <div class="game-art-box" style="background: ${game.artGrad};">
-            <span class="game-art-code font-hd">${game.code}</span>
+            <div class="game-svg-fallback">${game.svgIcon}</div>
+            <img class="game-cover-img" src="${game.banner}" alt="${game.name}" onerror="this.style.display='none'" />
             <span class="game-ribbon" style="background: ${game.ribbonColor};">${game.ribbon}</span>
           </div>
           <div class="game-tile-footer">
@@ -1633,7 +1676,6 @@
       });
     }
 
-    // Checkout Popup Modal
     const checkoutModal = document.getElementById("checkoutModal");
     const popPayChoiceGrid = document.getElementById("popPayChoiceGrid");
     const popFeedback = document.getElementById("popFeedback");
@@ -1748,31 +1790,25 @@
       }
     });
 
-    // 3-Bar Menu Drawer & Sign In / Info Modals
     const menuDrawer = document.getElementById("menuDrawer");
     const signInModal = document.getElementById("signInModal");
     const infoModal = document.getElementById("infoModal");
 
     function updateUserLabels() {
-      const modeText = signedInUser
+      document.getElementById("homeSessionInfo").textContent = signedInUser
         ? `Mode: Signed In (${signedInUser.name})`
         : "Mode: Guest (Top-Up Ready)";
-      document.getElementById("homeSessionInfo").textContent = modeText;
       document.getElementById("drawerUserSub").textContent = signedInUser
         ? `${signedInUser.name} • ${signedInUser.contact}`
         : "Guest Account";
-      document.getElementById("drawerAuthText").textContent = signedInUser
-        ? "🚪 Logout"
-        : "🔐 Sign In";
+      document.getElementById("drawerAuthText").textContent = signedInUser ? "🚪 Logout" : "🔐 Sign In";
     }
 
     document.getElementById("menuDrawerBtn").addEventListener("click", () => {
       updateUserLabels();
       menuDrawer.classList.add("open");
     });
-    document.getElementById("closeDrawerBtn").addEventListener("click", () => {
-      menuDrawer.classList.remove("open");
-    });
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => menuDrawer.classList.remove("open"));
 
     document.getElementById("drawerCsBtn").addEventListener("click", () => {
       menuDrawer.classList.remove("open");
@@ -1788,26 +1824,24 @@
       document.getElementById("infoModalTitle").textContent = "Account Information";
       document.getElementById("infoModalBody").innerHTML = signedInUser
         ? `<p><b>Status:</b> Signed In</p><p style="margin-top:6px;"><b>Name:</b> ${signedInUser.name}</p><p style="margin-top:6px;"><b>Contact:</b> ${signedInUser.contact}</p>`
-        : `<p>You are currently browsing as a <b>Guest</b>. Guest top-up is enabled; Sign In is required for VIP &amp; Monthly Gifts.</p>`;
+        : `<p>You are browsing as a <b>Guest</b>. Guest top-up is enabled; Sign In is required for VIP &amp; Monthly Gifts.</p>`;
       infoModal.classList.add("open");
     });
 
     document.getElementById("drawerOrdersBtn").addEventListener("click", () => {
       menuDrawer.classList.remove("open");
       document.getElementById("infoModalTitle").textContent = "Your Order";
-      if (!sessionOrders.length) {
-        document.getElementById("infoModalBody").innerHTML = "<p>No orders submitted in this session yet.</p>";
-      } else {
-        document.getElementById("infoModalBody").innerHTML = sessionOrders
-          .map(
-            (o) =>
-              `<div style="padding:8px; border:1px solid var(--border); border-radius:9px; margin-bottom:8px;">
-                <b>${o.game}</b> — ${o.pack} (৳${o.price})<br/>
-                <span style="color:var(--text-muted);">UID: ${o.uid} • TrxID: ${o.trx}</span>
-              </div>`
-          )
-          .join("");
-      }
+      document.getElementById("infoModalBody").innerHTML = sessionOrders.length
+        ? sessionOrders
+            .map(
+              (o) =>
+                `<div style="padding:8px; border:1px solid var(--border); border-radius:9px; margin-bottom:8px;">
+                  <b>${o.game}</b> — ${o.pack} (৳${o.price})<br/>
+                  <span style="color:var(--text-muted);">UID: ${o.uid} • TrxID: ${o.trx}</span>
+                </div>`
+            )
+            .join("")
+        : "<p>No orders submitted in this session yet.</p>";
       infoModal.classList.add("open");
     });
 
@@ -1817,8 +1851,7 @@
       document.getElementById("infoModalBody").innerHTML = PAYMENT_METHODS.map(
         (p) =>
           `<div style="padding:8px; border:1px solid var(--border); border-radius:9px; margin-bottom:8px;">
-            <b>${p.name}</b><br/>
-            <span style="color:#fcd34d;">${p.account}</span>
+            <b>${p.name}</b><br/><span style="color:#fcd34d;">${p.account}</span>
           </div>`
       ).join("");
       infoModal.classList.add("open");
@@ -1834,10 +1867,7 @@
       }
     });
 
-    document.getElementById("closeSignInModal").addEventListener("click", () => {
-      signInModal.classList.remove("open");
-    });
-
+    document.getElementById("closeSignInModal").addEventListener("click", () => signInModal.classList.remove("open"));
     document.getElementById("saveSignInBtn").addEventListener("click", () => {
       const n = document.getElementById("siName").value.trim();
       const c = document.getElementById("siContact").value.trim();
@@ -1850,11 +1880,8 @@
       updateUserLabels();
     });
 
-    document.getElementById("closeInfoModal").addEventListener("click", () => {
-      infoModal.classList.remove("open");
-    });
+    document.getElementById("closeInfoModal").addEventListener("click", () => infoModal.classList.remove("open"));
 
-    // VIP & Monthly Gift Claim (Sign In Required)
     const homeGiftFeedback = document.getElementById("homeGiftFeedback");
     document.querySelectorAll(".claim-gift-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
@@ -1885,21 +1912,17 @@
       });
     });
 
-    // Game Galaxy Official Turnament Modal (Scoped to Active Game)
     const tournModal = document.getElementById("tournModal");
     const tournMsgBox = document.getElementById("tournMsgBox");
 
     document.getElementById("gameEnterTurnamentBtn").addEventListener("click", () => {
       document.getElementById("tournModalHeading").textContent = `${currentGame.name} — Game Galaxy Official Turnament`;
-      document.getElementById("tournModalSubText").textContent =
-        `Register your squad/player for the ${currentGame.name} tournament.`;
+      document.getElementById("tournModalSubText").textContent = `Register your squad/player for the ${currentGame.name} tournament.`;
       tournMsgBox.className = "feedback-box";
       tournModal.classList.add("open");
     });
 
-    document.getElementById("closeTournModal").addEventListener("click", () => {
-      tournModal.classList.remove("open");
-    });
+    document.getElementById("closeTournModal").addEventListener("click", () => tournModal.classList.remove("open"));
 
     document.getElementById("sendTournBtn").addEventListener("click", async () => {
       const team = document.getElementById("tmTeam").value.trim();
@@ -1932,7 +1955,6 @@
       }
     });
 
-    // Navigation & Quick Actions
     document.getElementById("logoHomeBtn").addEventListener("click", goHome);
     document.getElementById("backToHomeBtn").addEventListener("click", goHome);
     document.getElementById("quickPubgBtn").addEventListener("click", () => openGame(GAMES[0]));
@@ -1943,7 +1965,7 @@
       infoModal.classList.add("open");
     });
 
-    // Init
+    initBrandLogo();
     renderHomeGames();
     updateUserLabels();
   </script>
