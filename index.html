@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameGalaxy BD - PUBG Mobile UC Top-Up</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 520px;
+      margin: 30px auto;
+      background: #1e293b;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 24px;
+      color: #38bdf8;
+    }
+    .payment-box {
+      background: #0f172a;
+      padding: 14px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      line-height: 1.6;
+      border: 1px solid #334155;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+    input, select {
+      background: #0f172a;
+      color: #ffffff;
+    }
+    button {
+      margin-top: 18px;
+      background: #22c55e;
+      color: #052e16;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #16a34a;
+    }
+    #status {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>GameGalaxy BD</h1>
+    <p>PUBG Mobile UC অর্ডার করতে নিচের পেমেন্ট নম্বর/অ্যাড্রেসে টাকা বা USDT পাঠিয়ে TrxID সাবমিট করুন।</p>
+
+    <div class="payment-box">
+      <strong>পেমেন্ট মাধ্যমসমূহ:</strong><br />
+      • bKash / Nagad / Rocket / Upay: <code>01XXXXXXXXX</code><br />
+      • Binance Pay / TRC20: <code>YOUR_TRC20_ADDRESS</code><br />
+      • Bank Transfer: <code>Account Details Here</code>
+    </div>
+
+    <form id="orderForm">
+      <label for="playerId">PUBG Player ID (UID)</label>
+      <input type="text" id="playerId" required placeholder="যেমন: 5123456789" />
+
+      <label for="packageSelect">UC প্যাকেজ সিলেক্ট করুন</label>
+      <select id="packageSelect">
+        <option value="60 UC - ৳115">60 UC - ৳115</option>
+        <option value="325 UC - ৳560">325 UC - ৳560</option>
+        <option value="660 UC - ৳1120">660 UC - ৳1120</option>
+        <option value="1800 UC - ৳2950">1800 UC - ৳2950</option>
+      </select>
+
+      <label for="method">পেমেন্ট মেথড</label>
+      <select id="method">
+        <option value="bKash">bKash</option>
+        <option value="Nagad">Nagad</option>
+        <option value="Rocket">Rocket</option>
+        <option value="Upay">Upay</option>
+        <option value="Binance TRC20">Binance TRC20</option>
+        <option value="Bank Transfer">Bank Transfer</option>
+      </select>
+
+      <label for="trxId">Transaction ID (TrxID) / Hash</label>
+      <input type="text" id="trxId" required placeholder="পেমেন্টের TrxID লিখুন" />
+
+      <label for="tgContact">আপনার Telegram Username বা নম্বর</label>
+      <input type="text" id="tgContact" required placeholder="@username অথবা 01XXXXXXXXX" />
+
+      <button type="submit">অর্ডার ও TrxID পাঠান</button>
+    </form>
+
+    <div id="status"></div>
+  </div>
+
+  <script>
+    const BOT_TOKEN = "YOUR_BOT_TOKEN";
+    const CHAT_ID = "YOUR_CHAT_ID";
+
+    document.getElementById("orderForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const statusEl = document.getElementById("status");
+      statusEl.style.color = "#facc15";
+      statusEl.textContent = "অর্ডার পাঠানো হচ্ছে...";
+
+      const playerId = document.getElementById("playerId").value.trim();
+      const pkg = document.getElementById("packageSelect").value;
+      const method = document.getElementById("method").value;
+      const trxId = document.getElementById("trxId").value.trim();
+      const tgContact = document.getElementById("tgContact").value.trim();
+
+      const text =
+        `🛒 *নতুন UC অর্ডার এসেছে!*\n` +
+        `• Player ID: \`${playerId}\`\n` +
+        `• Package: *${pkg}*\n` +
+        `• Method: *${method}*\n` +
+        `• TrxID: \`${trxId}\`\n` +
+        `• Contact: ${tgContact}`;
+
+      if (BOT_TOKEN === "YOUR_BOT_TOKEN" || CHAT_ID === "YOUR_CHAT_ID") {
+        statusEl.style.color = "#38bdf8";
+        statusEl.textContent = "ডেমো মোড সক্রিয়: কোডে আপনার Telegram Bot Token ও Chat ID বসালে সরাসরি টেলিগ্রামে মেসেজ যাবে।";
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: CHAT_ID,
+            text: text,
+            parse_mode: "Markdown"
+          })
+        });
+
+        if (res.ok) {
+          statusEl.style.color = "#4ade80";
+          statusEl.textContent = "সফলভাবে জমা হয়েছে! ভেরিফিকেশনের পর দ্রুত UC ডেলিভারি করা হবে।";
+          document.getElementById("orderForm").reset();
+        } else {
+          statusEl.style.color = "#f87171";
+          statusEl.textContent = "টেলিগ্রামে মেসেজ পাঠাতে সমস্যা হয়েছে। Bot Token বা Chat ID চেক করুন।";
+        }
+      } catch (err) {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "নেটওয়ার্ক ত্রুটি হয়েছে, আবার চেষ্টা করুন।";
+      }
+    });
+  </script>
+</body>
+</html>
