@@ -1919,6 +1919,7 @@
     const BOT_TOKEN = "9289125061:AAFD6t7kc4WtpDR7pSoHhL2XkuJDV5Z4q5M";
     const CHAT_ID = "7920311549";
     const ORDERS_STORAGE_KEY = "ggbd_orders_v1";
+    const NTFY_PREFIX = "ggbd_order_9289125061";
 
     const SUPPORT_LINKS = {
       whatsapp: "https://wa.me/8801307624549?text=Hello%20GameGalaxy%20BD%20Support",
@@ -2229,6 +2230,61 @@
     let orderTimerInterval = null;
     let remainingSeconds = 300;
 
+    async function registerOrderInNtfy(orderId) {
+      try {
+        await fetch(`https://ntfy.sh/${NTFY_PREFIX}_${encodeURIComponent(orderId)}`, {
+          method: "POST",
+          body: "Processing"
+        });
+      } catch {}
+    }
+
+    async function pollOrdersStatusOnce() {
+      const pendingOrders = sessionOrders.filter(
+        (o) => !o.status || o.status === "Processing"
+      );
+      if (!pendingOrders.length) return;
+
+      let changed = false;
+      for (const ord of pendingOrders) {
+        try {
+          const url = `https://ntfy.sh/${NTFY_PREFIX}_${encodeURIComponent(ord.orderId)}/json?poll=1&since=1h`;
+          const res = await fetch(url);
+          const raw = await res.text();
+          const lines = raw.trim().split("\n").filter(Boolean);
+
+          for (let i = lines.length - 1; i >= 0; i--) {
+            const item = JSON.parse(lines[i]);
+            if (item.event === "message" && typeof item.message === "string") {
+              const msg = item.message.trim();
+              if (msg === "Complete" || msg === "Order Failed") {
+                if (ord.status !== msg) {
+                  ord.status = msg;
+                  changed = true;
+                }
+                break;
+              }
+            }
+          }
+        } catch {}
+      }
+
+      if (changed) {
+        saveOrdersToStorage(sessionOrders);
+        if (latestOrderId && processingModal.classList.contains("open")) {
+          renderProcessingModal(latestOrderId);
+        }
+        if (
+          infoModal.classList.contains("open") &&
+          document.getElementById("infoModalTitle").textContent.startsWith("Your Order")
+        ) {
+          renderFullOrdersModal();
+        }
+      }
+    }
+
+    setInterval(pollOrdersStatusOnce, 4000);
+
     const homeView = document.getElementById("homeView");
     const gameDetailView = document.getElementById("gameDetailView");
     const homeGamesGrid = document.getElementById("homeGamesGrid");
@@ -2319,7 +2375,7 @@
       if (latestOrderId === orderId) {
         renderProcessingModal(orderId);
       }
-      if (infoModal.classList.contains("open") && document.getElementById("infoModalTitle").textContent === "Your Order") {
+      if (infoModal.classList.contains("open") && document.getElementById("infoModalTitle").textContent.startsWith("Your Order")) {
         renderFullOrdersModal();
       }
     }
@@ -2660,6 +2716,7 @@
       sessionOrders.unshift(newOrder);
       latestOrderId = orderId;
       saveOrdersToStorage(sessionOrders);
+      registerOrderInNtfy(orderId);
 
       const msg =
         `🛒 *New Order — GameGalaxy BD*\n` +
@@ -2768,6 +2825,7 @@
       menuDrawer.classList.remove("open");
       renderFullOrdersModal();
       infoModal.classList.add("open");
+      pollOrdersStatusOnce();
     });
 
     document.getElementById("drawerPayBtn").addEventListener("click", () => {
@@ -2898,6 +2956,7 @@
     renderFooterSocials();
     renderFooterPayLogos();
     updateUserLabels();
+    pollOrdersStatusOnce();
   </script>
 </body>
 </html>
