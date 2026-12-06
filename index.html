@@ -120,37 +120,74 @@
       gap: 9px;
     }
 
+    /* Flag & Language Switcher */
+    .locale-wrap {
+      position: relative;
+    }
+
     .locale-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       font-size: 12px;
       font-weight: 700;
       color: #e2e8f0;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
-      padding: 5px 8px;
+      padding: 5px 9px;
       border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
     }
 
-    .flag-bd {
-      width: 16px;
-      height: 11px;
-      border-radius: 2px;
-      background: #006a4e;
-      position: relative;
-      display: inline-block;
+    .locale-pill:hover {
+      border-color: var(--theme-primary);
+      background: rgba(255, 255, 255, 0.09);
     }
 
-    .flag-bd::after {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #f42a41;
+    .locale-flag-emoji {
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .locale-menu {
       position: absolute;
-      top: 2.5px;
-      left: 4.5px;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 182px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      display: none;
+      z-index: 95;
+    }
+
+    .locale-menu.open {
+      display: block;
+    }
+
+    .locale-opt {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .locale-opt:hover {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--theme-primary);
     }
 
     .icon-btn {
@@ -1166,7 +1203,6 @@
       overflow-y: auto;
     }
 
-    /* Large Screen Modal for Full Order Details */
     .modal-box.wide-screen {
       max-width: 820px;
       width: 100%;
@@ -1183,7 +1219,6 @@
       border-bottom: 1px solid var(--border);
     }
 
-    /* 5-Minute Delivery Timer Banner */
     .delivery-timer-bar {
       background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(16, 185, 129, 0.4);
@@ -1353,7 +1388,7 @@
     .feedback-box.ok { display: block; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45); color: #a7f3d0; }
     .feedback-box.err { display: block; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; }
 
-    /* Processing Modal & Order Status Badges */
+    /* Processing Modal & Status Badges */
     .proc-spinner-box {
       text-align: center;
       padding: 14px 10px;
@@ -1499,10 +1534,15 @@
       </button>
 
       <div class="header-tools">
-        <div class="locale-pill">
-          <span class="flag-bd"></span>
-          <span>EN</span>
+        <div class="locale-wrap" id="localeWrap">
+          <button type="button" class="locale-pill" id="localeBtn" title="Change Flag &amp; Language">
+            <span class="locale-flag-emoji" id="currentFlagEmoji">🇧🇩</span>
+            <span id="currentLangCode">EN</span>
+            <span style="font-size:10px; opacity:0.8;">▾</span>
+          </button>
+          <div class="locale-menu" id="localeMenu"></div>
         </div>
+
         <button type="button" class="icon-btn" id="notifBtn" title="Notifications">
           🔔<span class="notif-dot"></span>
         </button>
@@ -1528,11 +1568,11 @@
                 <span class="promo-badge">Grand Opening Discount • ৳10–৳200 Off</span>
                 <span class="promo-badge">BD &amp; Global UID</span>
               </div>
-              <h1 class="promo-title">UC, Diamonds &amp; Tokens Top-Up</h1>
+              <h1 class="promo-title" id="heroPromoTitle">UC, Diamonds &amp; Tokens Top-Up</h1>
             </div>
           </div>
 
-          <p class="promo-sub">
+          <p class="promo-sub" id="heroPromoSub">
             Select any game below to view packs and payment methods. Guest top-up works without Sign In; Sign In is required for VIP &amp; Monthly Best Purchase Gifts.
           </p>
         </div>
@@ -1546,8 +1586,8 @@
       </section>
 
       <div class="sec-head">
-        <span class="sec-title">All Games</span>
-        <span class="sec-sub">Tap a game to open packs</span>
+        <span class="sec-title" id="allGamesSecTitle">All Games</span>
+        <span class="sec-sub" id="allGamesSecSub">Tap a game to open packs</span>
       </div>
       <section class="games-grid-large" id="homeGamesGrid"></section>
 
@@ -1570,19 +1610,19 @@
 
       <section class="vip-box">
         <div class="sec-head" style="margin-top:0;">
-          <span class="sec-title">VIP &amp; Monthly Gifts</span>
-          <span class="sec-sub">Sign In Required</span>
+          <span class="sec-title" id="vipSecTitle">VIP &amp; Monthly Gifts</span>
+          <span class="sec-sub" id="vipSecSub">Sign In Required</span>
         </div>
         <div class="vip-row">
           <div class="vip-card">
             <h4>GameGalaxy BD VIP Member Gift</h4>
-            <p>Exclusive reward perks for VIP members. Sign In required to claim.</p>
-            <button type="button" class="claim-gift-btn" data-gift-name="VIP Member Gift">Claim VIP Gift</button>
+            <p>Exclusive reward perks for VIP members (600 UC if confirmed). Sign In required to claim.</p>
+            <button type="button" class="claim-gift-btn" data-gift-type="vip" data-gift-name="VIP Member Gift">Claim VIP Gift</button>
           </div>
           <div class="vip-card">
             <h4>Monthly Best Purchase Gift</h4>
-            <p>Monthly reward for top buyers. Sign In required to claim.</p>
-            <button type="button" class="claim-gift-btn" data-gift-name="Monthly Best Purchase Gift">Claim Monthly Gift</button>
+            <p>Monthly reward for top buyers (600 UC if confirmed). Sign In required to claim.</p>
+            <button type="button" class="claim-gift-btn" data-gift-type="monthly" data-gift-name="Monthly Best Purchase Gift">Claim Monthly Gift</button>
           </div>
         </div>
         <div class="feedback-box" id="homeGiftFeedback"></div>
@@ -1788,7 +1828,6 @@
         <button type="button" class="x-btn" id="closeCheckoutModal">×</button>
       </div>
 
-      <!-- 5-Minute Delivery Countdown -->
       <div class="delivery-timer-bar" id="deliveryTimerBar">
         <span id="deliveryTimerStatus">⏱️ UC will arrive within 5 minutes time remaining</span>
         <span class="timer-badge" id="deliveryCountdownText">05:00</span>
@@ -1834,11 +1873,11 @@
     </div>
   </div>
 
-  <!-- Order Processing Popup Window -->
+  <!-- Order & Gift Status Popup Window -->
   <div class="modal-bg" id="processingModal">
     <div class="modal-box">
       <div class="modal-top">
-        <h3 style="font-size:15.5px; font-weight:800;">Order Status</h3>
+        <h3 style="font-size:15.5px; font-weight:800;" id="procModalTitle">Order Status</h3>
         <button type="button" class="x-btn" id="closeProcessingModal">×</button>
       </div>
 
@@ -1847,10 +1886,10 @@
         <div style="margin-bottom:6px;">
           <span class="status-pill status-processing" id="procStatusBadge">Processing</span>
         </div>
-        <div style="font-size:13px; font-weight:700; color:#ffffff;" id="procHeadline">
+        <div style="font-size:13.5px; font-weight:800; color:#ffffff;" id="procHeadline">
           Your order is currently in Processing
         </div>
-        <div style="font-size:11.5px; color:var(--text-muted); margin-top:4px;" id="procSubText">
+        <div style="font-size:12px; color:var(--text-muted); margin-top:4px;" id="procSubText">
           Once confirmed in Telegram, status will update to Complete — or Order Failed if declined.
         </div>
       </div>
@@ -1919,6 +1958,7 @@
     const BOT_TOKEN = "9289125061:AAFD6t7kc4WtpDR7pSoHhL2XkuJDV5Z4q5M";
     const CHAT_ID = "7920311549";
     const ORDERS_STORAGE_KEY = "ggbd_orders_v1";
+    const LOCALE_STORAGE_KEY = "ggbd_selected_locale_v1";
     const NTFY_PREFIX = "ggbd_order_9289125061";
 
     const SUPPORT_LINKS = {
@@ -1933,6 +1973,74 @@
       { label: "FB", name: "Facebook", img: "fb.jpg", url: SUPPORT_LINKS.messenger },
       { label: "DC", name: "Discord", img: "discord.jpg", url: "#" },
       { label: "X", name: "X / Twitter", img: "x.jpg", url: "#" }
+    ];
+
+    const LOCALES = [
+      {
+        code: "EN",
+        flag: "🇺🇸",
+        name: "English (US)",
+        dir: "ltr",
+        bannerTitle: "UC, Diamonds & Tokens Top-Up",
+        bannerSub: "Select any game below to view packs and payment methods. Guest top-up works without Sign In; Sign In is required for VIP & Monthly Best Purchase Gifts.",
+        allGames: "All Games",
+        tapGame: "Tap a game to open packs",
+        vipTitle: "VIP & Monthly Gifts",
+        vipSub: "Sign In Required",
+        confirmBtn: "Confirm Order"
+      },
+      {
+        code: "BN",
+        flag: "🇧🇩",
+        name: "বাংলা (BD)",
+        dir: "ltr",
+        bannerTitle: "UC, ডায়মন্ড ও টোকেন টপ-আপ",
+        bannerSub: "প্যাক এবং পেমেন্ট মেথড দেখতে নিচে যেকোনো গেম সিলেক্ট করো। Sign In ছাড়াই গেস্ট টপ-আপ করা যাবে; VIP ও মান্থলি গিফটের জন্য Sign In প্রয়োজন।",
+        allGames: "সকল গেমস",
+        tapGame: "প্যাক দেখতে গেমে ট্যাপ করো",
+        vipTitle: "VIP ও মান্থলি গিফট",
+        vipSub: "Sign In প্রয়োজন",
+        confirmBtn: "অর্ডার কনফার্ম করুন"
+      },
+      {
+        code: "HI",
+        flag: "🇮🇳",
+        name: "हिन्दी (IN)",
+        dir: "ltr",
+        bannerTitle: "UC, डायमंड्स और टोकन टॉप-अप",
+        bannerSub: "पैक और पेमेंट विकल्प देखने के लिए नीचे कोई भी गेम चुनें। गेस्ट टॉप-अप बिना Sign In के काम करता है।",
+        allGames: "सभी गेम्स",
+        tapGame: "पैक खोलने के लिए गेम चुनें",
+        vipTitle: "VIP और मंथली गिफ्ट्स",
+        vipSub: "Sign In आवश्यक",
+        confirmBtn: "ऑर्डर कन्फर्म करें"
+      },
+      {
+        code: "AR",
+        flag: "🇸🇦",
+        name: "العربية (SA)",
+        dir: "rtl",
+        bannerTitle: "شحن UC والجواهر والعملات",
+        bannerSub: "اختر أي لعبة بالأسفل لعرض الباقات وطرق الدفع. الشحن كضيف متاح بدون تسجيل دخول.",
+        allGames: "جميع الألعاب",
+        tapGame: "اضغط على لعبة لفتح الباقات",
+        vipTitle: "هدايا VIP والشهرية",
+        vipSub: "تسجيل الدخول مطلوب",
+        confirmBtn: "تأكيد الطلب"
+      },
+      {
+        code: "ES",
+        flag: "🇪🇸",
+        name: "Español (ES)",
+        dir: "ltr",
+        bannerTitle: "Recarga de UC, Diamantes y Tokens",
+        bannerSub: "Selecciona un juego para ver paquetes y métodos de pago. Recarga de invitado disponible sin iniciar sesión.",
+        allGames: "Todos los juegos",
+        tapGame: "Toca un juego para ver paquetes",
+        vipTitle: "Regalos VIP y Mensuales",
+        vipSub: "Requiere iniciar sesión",
+        confirmBtn: "Confirmar pedido"
+      }
     ];
 
     const PAYMENT_METHODS = [
@@ -2224,22 +2332,146 @@
     let currentGame = GAMES[0];
     let currentPack = currentGame.packs[0];
     let currentPay = PAYMENT_METHODS[0];
+    let currentLocale = LOCALES[0];
     let signedInUser = null;
     let sessionOrders = loadSavedOrders();
     let latestOrderId = sessionOrders[0] ? sessionOrders[0].orderId : null;
+    let activeGiftClaim = null;
     let orderTimerInterval = null;
     let remainingSeconds = 300;
 
-    async function registerOrderInNtfy(orderId) {
+    async function publishToNtfy(topicSuffix, bodyText) {
       try {
-        await fetch(`https://ntfy.sh/${NTFY_PREFIX}_${encodeURIComponent(orderId)}`, {
+        await fetch(`https://ntfy.sh/${NTFY_PREFIX}_${encodeURIComponent(topicSuffix)}`, {
           method: "POST",
-          body: "Processing"
+          body: bodyText
         });
       } catch {}
     }
 
+    function applyLocale(locale) {
+      currentLocale = locale;
+      document.getElementById("currentFlagEmoji").textContent = locale.flag;
+      document.getElementById("currentLangCode").textContent = locale.code;
+      document.documentElement.setAttribute("dir", locale.dir || "ltr");
+
+      document.getElementById("heroPromoTitle").textContent = locale.bannerTitle;
+      document.getElementById("heroPromoSub").textContent = locale.bannerSub;
+      document.getElementById("allGamesSecTitle").textContent = locale.allGames;
+      document.getElementById("allGamesSecSub").textContent = locale.tapGame;
+      document.getElementById("vipSecTitle").textContent = locale.vipTitle;
+      document.getElementById("vipSecSub").textContent = locale.vipSub;
+
+      const popSubBtn = document.getElementById("popSubmitBtn");
+      if (popSubBtn && !popSubBtn.disabled) {
+        popSubBtn.textContent = locale.confirmBtn;
+      }
+
+      try {
+        localStorage.setItem(LOCALE_STORAGE_KEY, locale.code);
+      } catch {}
+    }
+
+    function renderLocaleMenu() {
+      const menu = document.getElementById("localeMenu");
+      menu.innerHTML = LOCALES.map(
+        (loc) => `
+          <button type="button" class="locale-opt" data-code="${loc.code}">
+            <span>${loc.flag} ${loc.name}</span>
+            <span>${loc.code === currentLocale.code ? "✓" : ""}</span>
+          </button>
+        `
+      ).join("");
+
+      menu.querySelectorAll(".locale-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const chosen = LOCALES.find((l) => l.code === btn.dataset.code) || LOCALES[0];
+          applyLocale(chosen);
+          renderLocaleMenu();
+          menu.classList.remove("open");
+        });
+      });
+    }
+
+    function renderGiftPopupState(giftObj) {
+      const badgeEl = document.getElementById("procStatusBadge");
+      const headlineEl = document.getElementById("procHeadline");
+      const subEl = document.getElementById("procSubText");
+      const spinnerEl = document.getElementById("procSpinner");
+      const summaryEl = document.getElementById("procOrderSummary");
+
+      document.getElementById("procModalTitle").textContent = giftObj.giftName;
+
+      if (giftObj.state === "CONFIRMED") {
+        spinnerEl.style.display = "none";
+        badgeEl.className = "status-pill status-complete";
+        badgeEl.textContent = "✓ 600 UC Confirmed";
+        headlineEl.textContent = "600 UC";
+        subEl.textContent = `${giftObj.giftName} Confirmed — 600 UC`;
+      } else if (giftObj.state === "DECLINED") {
+        spinnerEl.style.display = "none";
+        badgeEl.className = "status-pill status-failed";
+        badgeEl.textContent = "✕ Declined";
+        headlineEl.textContent = giftObj.declineMessage;
+        subEl.textContent = `${giftObj.giftName} was declined in Telegram.`;
+      } else {
+        spinnerEl.style.display = "block";
+        badgeEl.className = "status-pill status-processing";
+        badgeEl.textContent = "⏳ Pending Approval";
+        headlineEl.textContent = `Checking ${giftObj.giftName} claim...`;
+        subEl.textContent = "Waiting for Telegram Confirm or Decline action.";
+      }
+
+      summaryEl.innerHTML = `
+        <div class="order-full-card" style="margin-bottom:0;">
+          <div><b>Claim ID:</b> ${giftObj.giftId}</div>
+          <div><b>Gift:</b> ${giftObj.giftName}</div>
+          <div><b>Account:</b> ${giftObj.account}</div>
+          <div><b>Reward:</b> 600 UC</div>
+        </div>
+      `;
+    }
+
     async function pollOrdersStatusOnce() {
+      // Poll active gift claim if pending
+      if (activeGiftClaim && activeGiftClaim.state === "PENDING") {
+        try {
+          const gUrl = `https://ntfy.sh/${NTFY_PREFIX}_${encodeURIComponent(activeGiftClaim.giftId)}/json?poll=1&since=1h`;
+          const gRes = await fetch(gUrl);
+          const gRaw = await gRes.text();
+          const gLines = gRaw.trim().split("\n").filter(Boolean);
+
+          for (let i = gLines.length - 1; i >= 0; i--) {
+            const item = JSON.parse(gLines[i]);
+            if (item.event === "message" && typeof item.message === "string") {
+              const msg = item.message.trim();
+              if (msg.startsWith("GIFT_CONFIRMED|")) {
+                activeGiftClaim.state = "CONFIRMED";
+                activeGiftClaim.reward = "600 UC";
+                if (processingModal.classList.contains("open")) {
+                  renderGiftPopupState(activeGiftClaim);
+                }
+                break;
+              }
+              if (msg.startsWith("GIFT_DECLINED|")) {
+                const parts = msg.split("|");
+                const defaultDecline =
+                  activeGiftClaim.giftType === "vip"
+                    ? "You are not VIP members"
+                    : "You are not best buyer in this month";
+                activeGiftClaim.state = "DECLINED";
+                activeGiftClaim.declineMessage = parts[2] || defaultDecline;
+                if (processingModal.classList.contains("open")) {
+                  renderGiftPopupState(activeGiftClaim);
+                }
+                break;
+              }
+            }
+          }
+        } catch {}
+      }
+
+      // Poll pending orders
       const pendingOrders = sessionOrders.filter(
         (o) => !o.status || o.status === "Processing"
       );
@@ -2271,7 +2503,7 @@
 
       if (changed) {
         saveOrdersToStorage(sessionOrders);
-        if (latestOrderId && processingModal.classList.contains("open")) {
+        if (latestOrderId && processingModal.classList.contains("open") && !activeGiftClaim) {
           renderProcessingModal(latestOrderId);
         }
         if (
@@ -2372,7 +2604,7 @@
         o.orderId === orderId ? { ...o, status: newStatus } : o
       );
       saveOrdersToStorage(sessionOrders);
-      if (latestOrderId === orderId) {
+      if (latestOrderId === orderId && !activeGiftClaim) {
         renderProcessingModal(orderId);
       }
       if (infoModal.classList.contains("open") && document.getElementById("infoModalTitle").textContent.startsWith("Your Order")) {
@@ -2381,6 +2613,8 @@
     }
 
     function renderProcessingModal(orderId) {
+      activeGiftClaim = null;
+      document.getElementById("procModalTitle").textContent = "Order Status";
       const ord = sessionOrders.find((o) => o.orderId === orderId) || sessionOrders[0];
       const badgeEl = document.getElementById("procStatusBadge");
       const headlineEl = document.getElementById("procHeadline");
@@ -2605,7 +2839,6 @@
       });
     }
 
-    // Simple Referral Copy Button
     const referralFeedback = document.getElementById("referralFeedback");
     document.getElementById("copyReferralBtn").addEventListener("click", async () => {
       const link = getReferralLink();
@@ -2716,7 +2949,7 @@
       sessionOrders.unshift(newOrder);
       latestOrderId = orderId;
       saveOrdersToStorage(sessionOrders);
-      registerOrderInNtfy(orderId);
+      publishToNtfy(orderId, "Processing");
 
       const msg =
         `🛒 *New Order — GameGalaxy BD*\n` +
@@ -2757,10 +2990,9 @@
           })
         });
       } catch {
-        // Still open Processing modal so user sees their order status
       } finally {
         btn.disabled = false;
-        btn.textContent = "Confirm Order";
+        btn.textContent = currentLocale.confirmBtn;
         document.getElementById("popTrxInput").value = "";
         closeCheckoutPopup();
         renderProcessingModal(orderId);
@@ -2868,10 +3100,13 @@
 
     document.getElementById("closeInfoModal").addEventListener("click", () => infoModal.classList.remove("open"));
 
+    // VIP & Monthly Best Purchase Gift Claim with Telegram Confirm/Decline Sync
     const homeGiftFeedback = document.getElementById("homeGiftFeedback");
     document.querySelectorAll(".claim-gift-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
+        const giftType = btn.dataset.giftType; // "vip" or "monthly"
         const giftTitle = btn.dataset.giftName;
+
         if (!signedInUser) {
           homeGiftFeedback.className = "feedback-box err";
           homeGiftFeedback.textContent = `Please Sign In first to claim "${giftTitle}".`;
@@ -2879,19 +3114,59 @@
           signInModal.classList.add("open");
           return;
         }
+
+        const giftId = "GIFT-" + Date.now().toString().slice(-6);
+        const bdTime = new Date().toLocaleString("en-GB", { timeZone: "Asia/Dhaka" });
+        const prefixCb = giftType === "vip" ? "giftvip" : "giftmon";
+
+        activeGiftClaim = {
+          giftId,
+          giftType,
+          giftName: giftTitle,
+          account: signedInUser.info,
+          state: "PENDING",
+          reward: "600 UC",
+          declineMessage:
+            giftType === "vip"
+              ? "You are not VIP members"
+              : "You are not best buyer in this month"
+        };
+
+        await publishToNtfy(giftId, "Pending");
+
         const gMsg =
           `🎁 *Gift Claim — GameGalaxy BD*\n` +
           `━━━━━━━━━━━━━━━━━━\n` +
+          `🔖 *Claim ID:* \`${giftId}\`\n` +
           `🎉 *Gift:* ${giftTitle}\n` +
-          `👤 *User:* ${signedInUser.info}`;
+          `💎 *Reward if Confirmed:* 600 UC\n` +
+          `👤 *User:* ${signedInUser.info}\n` +
+          `🕒 *Time (BD):* ${bdTime}`;
+
+        const replyMarkup = {
+          inline_keyboard: [
+            [
+              { text: "✅ Confirm Gift (600 UC)", callback_data: `${prefixCb}_CONF_${giftId}` },
+              { text: "❌ Decline Gift", callback_data: `${prefixCb}_DEC_${giftId}` }
+            ]
+          ]
+        };
+
         try {
           await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ chat_id: CHAT_ID, text: gMsg, parse_mode: "Markdown" })
+            body: JSON.stringify({
+              chat_id: CHAT_ID,
+              text: gMsg,
+              parse_mode: "Markdown",
+              reply_markup: replyMarkup
+            })
           });
           homeGiftFeedback.className = "feedback-box ok";
-          homeGiftFeedback.textContent = `"${giftTitle}" claim request submitted for ${signedInUser.info}!`;
+          homeGiftFeedback.textContent = `"${giftTitle}" claim sent to Telegram (${giftId}). Waiting for approval...`;
+          renderGiftPopupState(activeGiftClaim);
+          processingModal.classList.add("open");
         } catch {
           homeGiftFeedback.className = "feedback-box err";
           homeGiftFeedback.textContent = "Network error while sending gift claim.";
@@ -2942,6 +3217,16 @@
       }
     });
 
+    document.getElementById("localeBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      renderLocaleMenu();
+      document.getElementById("localeMenu").classList.toggle("open");
+    });
+
+    document.addEventListener("click", () => {
+      document.getElementById("localeMenu").classList.remove("open");
+    });
+
     document.getElementById("logoHomeBtn").addEventListener("click", goHome);
     document.getElementById("backToHomeBtn").addEventListener("click", goHome);
     document.getElementById("quickPubgBtn").addEventListener("click", () => openGame(GAMES[0]));
@@ -2951,6 +3236,16 @@
         "<p>🎉 Grand Opening Sale is live! Get ৳10–৳200 off across top-up packs with fast UID delivery.</p>"
       );
     });
+
+    (function initSavedLocale() {
+      try {
+        const saved = localStorage.getItem(LOCALE_STORAGE_KEY);
+        const found = LOCALES.find((l) => l.code === saved);
+        if (found) currentLocale = found;
+      } catch {}
+      applyLocale(currentLocale);
+      renderLocaleMenu();
+    })();
 
     renderHomeGames();
     renderFooterSocials();
