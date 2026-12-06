@@ -314,7 +314,7 @@
       font-weight: 600;
     }
 
-    /* Simple 3-Line Referral Card (No guaranteed UC promise) */
+    /* Simple 3-Line Referral Card */
     .referral-card-3l {
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(99, 102, 241, 0.1));
       border: 1px solid rgba(56, 189, 248, 0.32);
@@ -881,7 +881,7 @@
       margin-top: 6px;
     }
 
-    /* Midasbuy-Style Footer Setup */
+    /* Midasbuy-Style Footer */
     .midas-footer {
       background: #060911;
       border-top: 1px solid var(--border);
@@ -1166,6 +1166,14 @@
       overflow-y: auto;
     }
 
+    /* Large Screen Modal for Full Order Details */
+    .modal-box.wide-screen {
+      max-width: 820px;
+      width: 100%;
+      max-height: 88vh;
+      padding: 20px;
+    }
+
     .modal-top {
       display: flex;
       align-items: center;
@@ -1345,6 +1353,113 @@
     .feedback-box.ok { display: block; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45); color: #a7f3d0; }
     .feedback-box.err { display: block; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; }
 
+    /* Processing Modal & Order Status Badges */
+    .proc-spinner-box {
+      text-align: center;
+      padding: 14px 10px;
+      background: var(--bg-input);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .proc-spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(245, 158, 11, 0.25);
+      border-top-color: #f59e0b;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .status-processing {
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fcd34d;
+    }
+
+    .status-complete {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+
+    .status-failed {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    .order-full-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .order-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .order-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 12px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .order-sim-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .sim-btn-ok {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sim-btn-fail {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     @media (min-width: 768px) {
       .games-grid-large { grid-template-columns: repeat(4, 1fr); }
       .game-art-box { height: 142px; }
@@ -1355,7 +1470,7 @@
     }
 
     @media (max-width: 680px) {
-      .mf-mid-grid, .mf-contact-row { grid-template-columns: 1fr; }
+      .mf-mid-grid, .mf-contact-row, .order-detail-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 560px) {
@@ -1436,7 +1551,7 @@
       </div>
       <section class="games-grid-large" id="homeGamesGrid"></section>
 
-      <!-- Simple 3-Line Referral Card (No guaranteed UC promise) -->
+      <!-- Simple 3-Line Referral Card -->
       <section class="referral-card-3l" id="referralSection">
         <h3>🎁 Invite Friends to GameGalaxy BD</h3>
         <p class="ref-3lines">
@@ -1719,6 +1834,35 @@
     </div>
   </div>
 
+  <!-- Order Processing Popup Window -->
+  <div class="modal-bg" id="processingModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 style="font-size:15.5px; font-weight:800;">Order Status</h3>
+        <button type="button" class="x-btn" id="closeProcessingModal">×</button>
+      </div>
+
+      <div class="proc-spinner-box">
+        <div class="proc-spinner" id="procSpinner"></div>
+        <div style="margin-bottom:6px;">
+          <span class="status-pill status-processing" id="procStatusBadge">Processing</span>
+        </div>
+        <div style="font-size:13px; font-weight:700; color:#ffffff;" id="procHeadline">
+          Your order is currently in Processing
+        </div>
+        <div style="font-size:11.5px; color:var(--text-muted); margin-top:4px;" id="procSubText">
+          Once confirmed in Telegram, status will update to Complete — or Order Failed if declined.
+        </div>
+      </div>
+
+      <div id="procOrderSummary" style="font-size:12px; color:#cbd5e1; margin-bottom:12px;"></div>
+
+      <button type="button" class="primary-submit" id="openFullOrdersFromProcBtn">
+        View All Orders (Your Order)
+      </button>
+    </div>
+  </div>
+
   <!-- Single-Box Sign In Modal -->
   <div class="modal-bg" id="signInModal">
     <div class="modal-box">
@@ -1760,11 +1904,11 @@
     </div>
   </div>
 
-  <!-- Info Modal -->
+  <!-- Large Screen / Info Modal -->
   <div class="modal-bg" id="infoModal">
-    <div class="modal-box">
+    <div class="modal-box" id="infoModalBox">
       <div class="modal-top">
-        <h3 id="infoModalTitle" style="font-size:15px; font-weight:800;">Information</h3>
+        <h3 id="infoModalTitle" style="font-size:16px; font-weight:800;">Information</h3>
         <button type="button" class="x-btn" id="closeInfoModal">×</button>
       </div>
       <div id="infoModalBody" style="font-size:12.5px; color:#e2e8f0;"></div>
@@ -1774,6 +1918,7 @@
   <script>
     const BOT_TOKEN = "9289125061:AAFD6t7kc4WtpDR7pSoHhL2XkuJDV5Z4q5M";
     const CHAT_ID = "7920311549";
+    const ORDERS_STORAGE_KEY = "ggbd_orders_v1";
 
     const SUPPORT_LINKS = {
       whatsapp: "https://wa.me/8801307624549?text=Hello%20GameGalaxy%20BD%20Support",
@@ -1840,10 +1985,10 @@
         short: "USDT",
         color: "#16a34a",
         img: "usdt.jpg",
-        account: "YOUR_TRC20_ADDRESS",
-        copyText: "YOUR_TRC20_ADDRESS",
-        onlyRule: "Send Money & Cash In Only",
-        note: "Send via TRC20 network and enter the TxHash."
+        account: "0x1a562664ecc6cb776edd7577645f27a1b96cc3f5",
+        copyText: "0x1a562664ecc6cb776edd7577645f27a1b96cc3f5",
+        onlyRule: "Send Money & Cash In Only • TRC20 Network",
+        note: "Send exact USDT to 0x1a562664ecc6cb776edd7577645f27a1b96cc3f5 and enter TxHash."
       },
       {
         id: "Bank Transfer",
@@ -2059,11 +2204,28 @@
       }
     ];
 
+    function loadSavedOrders() {
+      try {
+        const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveOrdersToStorage(list) {
+      try {
+        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(list));
+      } catch {}
+    }
+
     let currentGame = GAMES[0];
     let currentPack = currentGame.packs[0];
     let currentPay = PAYMENT_METHODS[0];
     let signedInUser = null;
-    let sessionOrders = [];
+    let sessionOrders = loadSavedOrders();
+    let latestOrderId = sessionOrders[0] ? sessionOrders[0].orderId : null;
     let orderTimerInterval = null;
     let remainingSeconds = 300;
 
@@ -2135,6 +2297,122 @@
         <span class="pay-badge-icon" style="background:${m.color};">
           <img src="${m.img}" alt="${m.name}" onerror="this.remove();" />
         </span>
+      `;
+    }
+
+    function statusBadgeHtml(status) {
+      const st = status || "Processing";
+      if (st === "Complete") {
+        return `<span class="status-pill status-complete">✓ Complete</span>`;
+      }
+      if (st === "Order Failed") {
+        return `<span class="status-pill status-failed">✕ Order Failed</span>`;
+      }
+      return `<span class="status-pill status-processing">⏳ Processing</span>`;
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      sessionOrders = sessionOrders.map((o) =>
+        o.orderId === orderId ? { ...o, status: newStatus } : o
+      );
+      saveOrdersToStorage(sessionOrders);
+      if (latestOrderId === orderId) {
+        renderProcessingModal(orderId);
+      }
+      if (infoModal.classList.contains("open") && document.getElementById("infoModalTitle").textContent === "Your Order") {
+        renderFullOrdersModal();
+      }
+    }
+
+    function renderProcessingModal(orderId) {
+      const ord = sessionOrders.find((o) => o.orderId === orderId) || sessionOrders[0];
+      const badgeEl = document.getElementById("procStatusBadge");
+      const headlineEl = document.getElementById("procHeadline");
+      const subEl = document.getElementById("procSubText");
+      const spinnerEl = document.getElementById("procSpinner");
+      const summaryEl = document.getElementById("procOrderSummary");
+
+      if (!ord) return;
+      const st = ord.status || "Processing";
+      badgeEl.className = `status-pill ${
+        st === "Complete" ? "status-complete" : st === "Order Failed" ? "status-failed" : "status-processing"
+      }`;
+      badgeEl.textContent = st === "Complete" ? "✓ Complete" : st === "Order Failed" ? "✕ Order Failed" : "⏳ Processing";
+
+      if (st === "Complete") {
+        spinnerEl.style.display = "none";
+        headlineEl.textContent = "Order Complete! Top-up confirmed.";
+        subEl.textContent = "Your order has been confirmed and marked Complete.";
+      } else if (st === "Order Failed") {
+        spinnerEl.style.display = "none";
+        headlineEl.textContent = "Order Failed";
+        subEl.textContent = "Your order was declined or failed verification. Check Your Order for details.";
+      } else {
+        spinnerEl.style.display = "block";
+        headlineEl.textContent = "Your order is currently in Processing";
+        subEl.textContent = "Once confirmed in Telegram, status will update to Complete — or Order Failed if declined.";
+      }
+
+      summaryEl.innerHTML = `
+        <div class="order-full-card" style="margin-bottom:0;">
+          <div><b>Order ID:</b> ${ord.orderId}</div>
+          <div><b>Game:</b> ${ord.game} — ${ord.pack} (৳${ord.price} BDT)</div>
+          <div><b>Player UID:</b> ${ord.uid} • <b>Payment:</b> ${ord.payment}</div>
+          <div><b>TrxID:</b> ${ord.trx} • <b>Time:</b> ${ord.time}</div>
+        </div>
+      `;
+    }
+
+    function renderFullOrdersModal() {
+      const box = document.getElementById("infoModalBox");
+      box.classList.add("wide-screen");
+      document.getElementById("infoModalTitle").textContent = `Your Order (${sessionOrders.length} Total)`;
+
+      if (!sessionOrders.length) {
+        document.getElementById("infoModalBody").innerHTML =
+          "<p>No orders submitted yet. Select a game pack and submit an order to see full details here.</p>";
+        return;
+      }
+
+      const completeCount = sessionOrders.filter((o) => o.status === "Complete").length;
+      const failedCount = sessionOrders.filter((o) => o.status === "Order Failed").length;
+      const procCount = sessionOrders.filter((o) => !o.status || o.status === "Processing").length;
+
+      document.getElementById("infoModalBody").innerHTML = `
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <span class="status-pill status-processing">Processing: ${procCount}</span>
+          <span class="status-pill status-complete">Complete: ${completeCount}</span>
+          <span class="status-pill status-failed">Order Failed: ${failedCount}</span>
+        </div>
+        ${sessionOrders
+          .map(
+            (o) => `
+              <div class="order-full-card">
+                <div class="order-card-top">
+                  <div>
+                    <b style="font-size:14px; color:#ffffff;">${o.game}</b>
+                    <span style="color:var(--text-muted); font-size:11.5px;"> • ${o.orderId}</span>
+                  </div>
+                  ${statusBadgeHtml(o.status)}
+                </div>
+                <div class="order-detail-grid">
+                  <div><b>Pack:</b> ${o.pack}</div>
+                  <div><b>Price:</b> ৳${o.price} BDT</div>
+                  <div><b>Player UID:</b> ${o.uid}</div>
+                  <div><b>Payment:</b> ${o.payment || "N/A"}</div>
+                  <div><b>TrxID / Hash:</b> ${o.trx}</div>
+                  <div><b>Contact:</b> ${o.contact || "Not provided"}</div>
+                  <div><b>Account:</b> ${o.account || "Guest"}</div>
+                  <div><b>Time (BD):</b> ${o.time}</div>
+                </div>
+                <div class="order-sim-row">
+                  <button type="button" class="sim-btn-ok" onclick="updateOrderStatus('${o.orderId}', 'Complete')">Mark Complete</button>
+                  <button type="button" class="sim-btn-fail" onclick="updateOrderStatus('${o.orderId}', 'Order Failed')">Mark Order Failed</button>
+                </div>
+              </div>
+            `
+          )
+          .join("")}
       `;
     }
 
@@ -2286,6 +2564,7 @@
     });
 
     const checkoutModal = document.getElementById("checkoutModal");
+    const processingModal = document.getElementById("processingModal");
     const popPayChoiceGrid = document.getElementById("popPayChoiceGrid");
     const popFeedback = document.getElementById("popFeedback");
 
@@ -2332,6 +2611,12 @@
     }
 
     document.getElementById("closeCheckoutModal").addEventListener("click", closeCheckoutPopup);
+    document.getElementById("closeProcessingModal").addEventListener("click", () => processingModal.classList.remove("open"));
+    document.getElementById("openFullOrdersFromProcBtn").addEventListener("click", () => {
+      processingModal.classList.remove("open");
+      renderFullOrdersModal();
+      infoModal.classList.add("open");
+    });
 
     document.getElementById("popCopyAccBtn").addEventListener("click", async () => {
       try {
@@ -2354,10 +2639,32 @@
         return;
       }
 
+      const orderId = "ORD-" + Date.now().toString().slice(-6);
       const bdTime = new Date().toLocaleString("en-GB", { timeZone: "Asia/Dhaka" });
+      const accountLabel = signedInUser ? signedInUser.info : "Guest";
+
+      const newOrder = {
+        orderId,
+        game: currentGame.name,
+        pack: currentPack.qty,
+        price: currentPack.price,
+        payment: currentPay.name,
+        uid,
+        trx,
+        contact,
+        account: accountLabel,
+        time: bdTime,
+        status: "Processing"
+      };
+
+      sessionOrders.unshift(newOrder);
+      latestOrderId = orderId;
+      saveOrdersToStorage(sessionOrders);
+
       const msg =
         `🛒 *New Order — GameGalaxy BD*\n` +
         `━━━━━━━━━━━━━━━━━━\n` +
+        `🔖 *Order ID:* \`${orderId}\`\n` +
         `🎮 *Game:* ${currentGame.name}\n` +
         `🆔 *Player UID:* \`${uid}\`\n` +
         `💎 *Pack:* ${currentPack.qty}\n` +
@@ -2365,14 +2672,14 @@
         `💳 *Payment:* ${currentPay.name} (${currentPay.onlyRule || "Send Money & Cash In Only"})\n` +
         `🧾 *TrxID:* \`${trx}\`\n` +
         `📞 *Contact:* ${contact}\n` +
-        `👤 *Account:* ${signedInUser ? signedInUser.info : "Guest"}\n` +
+        `👤 *Account:* ${accountLabel}\n` +
         `🕒 *Time (BD):* ${bdTime}`;
 
       const replyMarkup = {
         inline_keyboard: [
           [
-            { text: "✅ Confirm Order", callback_data: `confirm_${uid}` },
-            { text: "❌ Decline Order", callback_data: `decline_${uid}` }
+            { text: "✅ Confirm Order", callback_data: `confirm_${orderId}` },
+            { text: "❌ Decline Order", callback_data: `decline_${orderId}` }
           ]
         ]
       };
@@ -2382,7 +2689,7 @@
       btn.textContent = "Submitting...";
 
       try {
-        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -2392,29 +2699,15 @@
             reply_markup: replyMarkup
           })
         });
-        const data = await res.json();
-        if (res.ok && data.ok) {
-          sessionOrders.unshift({
-            game: currentGame.name,
-            pack: currentPack.qty,
-            price: currentPack.price,
-            uid,
-            trx,
-            time: bdTime
-          });
-          popFeedback.className = "feedback-box ok";
-          popFeedback.textContent = `Order sent! ${currentGame.currency} will be delivered within the 5-minute window after verification.`;
-          document.getElementById("popTrxInput").value = "";
-        } else {
-          popFeedback.className = "feedback-box err";
-          popFeedback.textContent = "Telegram alert failed. Make sure the bot has been started with /start.";
-        }
       } catch {
-        popFeedback.className = "feedback-box err";
-        popFeedback.textContent = "Network error. Please try again.";
+        // Still open Processing modal so user sees their order status
       } finally {
         btn.disabled = false;
         btn.textContent = "Confirm Order";
+        document.getElementById("popTrxInput").value = "";
+        closeCheckoutPopup();
+        renderProcessingModal(orderId);
+        processingModal.classList.add("open");
       }
     });
 
@@ -2429,7 +2722,15 @@
     const menuDrawer = document.getElementById("menuDrawer");
     const signInModal = document.getElementById("signInModal");
     const infoModal = document.getElementById("infoModal");
+    const infoModalBox = document.getElementById("infoModalBox");
     const signInFeedback = document.getElementById("signInFeedback");
+
+    function openStandardInfoModal(title, htmlBody) {
+      infoModalBox.classList.remove("wide-screen");
+      document.getElementById("infoModalTitle").textContent = title;
+      document.getElementById("infoModalBody").innerHTML = htmlBody;
+      infoModal.classList.add("open");
+    }
 
     function updateUserLabels() {
       document.getElementById("homeSessionInfo").textContent = signedInUser
@@ -2455,41 +2756,32 @@
 
     document.getElementById("drawerAccBtn").addEventListener("click", () => {
       menuDrawer.classList.remove("open");
-      document.getElementById("infoModalTitle").textContent = "Account Information";
-      document.getElementById("infoModalBody").innerHTML = signedInUser
-        ? `<p><b>Status:</b> Signed In</p><p style="margin-top:6px;"><b>Gmail &amp; Player ID:</b> ${signedInUser.info}</p><p style="margin-top:6px;"><b>Referral Code:</b> ${getReferralCode()}</p>`
-        : `<p>You are browsing as a <b>Guest</b>. Guest top-up is enabled; Sign In is required for VIP &amp; Monthly Gifts.</p>`;
-      infoModal.classList.add("open");
+      openStandardInfoModal(
+        "Account Information",
+        signedInUser
+          ? `<p><b>Status:</b> Signed In</p><p style="margin-top:6px;"><b>Gmail &amp; Player ID:</b> ${signedInUser.info}</p><p style="margin-top:6px;"><b>Referral Code:</b> ${getReferralCode()}</p>`
+          : `<p>You are browsing as a <b>Guest</b>. Guest top-up is enabled; Sign In is required for VIP &amp; Monthly Gifts.</p>`
+      );
     });
 
     document.getElementById("drawerOrdersBtn").addEventListener("click", () => {
       menuDrawer.classList.remove("open");
-      document.getElementById("infoModalTitle").textContent = "Your Order";
-      document.getElementById("infoModalBody").innerHTML = sessionOrders.length
-        ? sessionOrders
-            .map(
-              (o) =>
-                `<div style="padding:8px; border:1px solid var(--border); border-radius:9px; margin-bottom:8px;">
-                  <b>${o.game}</b> — ${o.pack} (৳${o.price} BDT)<br/>
-                  <span style="color:var(--text-muted);">UID: ${o.uid} • TrxID: ${o.trx}</span>
-                </div>`
-            )
-            .join("")
-        : "<p>No orders submitted in this session yet.</p>";
+      renderFullOrdersModal();
       infoModal.classList.add("open");
     });
 
     document.getElementById("drawerPayBtn").addEventListener("click", () => {
       menuDrawer.classList.remove("open");
-      document.getElementById("infoModalTitle").textContent = "Payment Methods";
-      document.getElementById("infoModalBody").innerHTML = PAYMENT_METHODS.map(
-        (p) =>
-          `<div style="padding:8px; border:1px solid var(--border); border-radius:9px; margin-bottom:8px;">
-            <b>${p.name}</b> (${p.onlyRule || "Send Money & Cash In Only"})<br/>
-            <span style="color:#fcd34d; white-space:pre-line;">${p.account}</span>
-          </div>`
-      ).join("");
-      infoModal.classList.add("open");
+      openStandardInfoModal(
+        "Payment Methods",
+        PAYMENT_METHODS.map(
+          (p) =>
+            `<div style="padding:8px; border:1px solid var(--border); border-radius:9px; margin-bottom:8px;">
+              <b>${p.name}</b> (${p.onlyRule || "Send Money & Cash In Only"})<br/>
+              <span style="color:#fcd34d; white-space:pre-line;">${p.account}</span>
+            </div>`
+        ).join("")
+      );
     });
 
     document.getElementById("drawerAuthActionBtn").addEventListener("click", () => {
@@ -2596,10 +2888,10 @@
     document.getElementById("backToHomeBtn").addEventListener("click", goHome);
     document.getElementById("quickPubgBtn").addEventListener("click", () => openGame(GAMES[0]));
     document.getElementById("notifBtn").addEventListener("click", () => {
-      document.getElementById("infoModalTitle").textContent = "Notifications";
-      document.getElementById("infoModalBody").innerHTML =
-        "<p>🎉 Grand Opening Sale is live! Get ৳10–৳200 off across top-up packs with fast UID delivery.</p>";
-      infoModal.classList.add("open");
+      openStandardInfoModal(
+        "Notifications",
+        "<p>🎉 Grand Opening Sale is live! Get ৳10–৳200 off across top-up packs with fast UID delivery.</p>"
+      );
     });
 
     renderHomeGames();
