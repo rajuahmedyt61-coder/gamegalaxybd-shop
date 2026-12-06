@@ -314,10 +314,10 @@
       font-weight: 600;
     }
 
-    /* 3-Line Referral Card + Interactive Referral Logic */
+    /* Simple 3-Line Referral Card (No guaranteed UC promise) */
     .referral-card-3l {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(245, 158, 11, 0.12));
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(99, 102, 241, 0.1));
+      border: 1px solid rgba(56, 189, 248, 0.32);
       border-radius: 16px;
       padding: 15px 16px;
       margin-top: 18px;
@@ -350,13 +350,13 @@
 
     .ref-code-pill {
       font-size: 12px;
-      font-weight: 800;
-      color: #fcd34d;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-weight: 700;
+      color: #e2e8f0;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       padding: 6px 10px;
       border-radius: 8px;
-      flex: 1 1 200px;
+      flex: 1 1 220px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -366,43 +366,11 @@
       background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
       color: #050b14;
       border: none;
-      padding: 7px 12px;
+      padding: 7px 14px;
       border-radius: 8px;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
-    }
-
-    .ref-claim-btn {
-      background: linear-gradient(135deg, var(--gold), #ea580c);
-      color: #070b14;
-      border: none;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .ref-tiers {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .ref-tier-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 11.5px;
-    }
-
-    .ref-tier-box strong {
-      display: block;
-      color: var(--theme-primary);
-      font-size: 12.5px;
     }
 
     /* Game Cards Grid */
@@ -756,7 +724,6 @@
       color: #fcd34d;
     }
 
-    /* Enlarged Pack Currency Logo Box */
     .pack-thumb-wrap {
       width: 88px;
       height: 64px;
@@ -814,7 +781,6 @@
       border-radius: 6px;
     }
 
-    /* Payment Cards with Logo */
     .avail-pay-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1204,9 +1170,36 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
+    }
+
+    /* 5-Minute Delivery Timer Banner */
+    .delivery-timer-bar {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #a7f3d0;
+    }
+
+    .timer-badge {
+      background: rgba(7, 11, 20, 0.75);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
     .x-btn {
@@ -1301,6 +1294,8 @@
       font-weight: 800;
       color: #fcd34d;
       word-break: break-all;
+      white-space: pre-line;
+      line-height: 1.4;
     }
 
     .copy-sm {
@@ -1313,6 +1308,19 @@
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
+    }
+
+    .pay-only-rule {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fbbf24;
+      margin-top: 5px;
+    }
+
+    .pay-sub-note {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
     .primary-submit {
@@ -1347,7 +1355,7 @@
     }
 
     @media (max-width: 680px) {
-      .mf-mid-grid, .mf-contact-row, .ref-tiers { grid-template-columns: 1fr; }
+      .mf-mid-grid, .mf-contact-row { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 560px) {
@@ -1428,34 +1436,18 @@
       </div>
       <section class="games-grid-large" id="homeGamesGrid"></section>
 
-      <!-- 3-Line Referral Card + Interactive Referral Logic (Up to 1800 UC) -->
+      <!-- Simple 3-Line Referral Card (No guaranteed UC promise) -->
       <section class="referral-card-3l" id="referralSection">
-        <h3>🎁 Referral Bonus Program — Up to 1800 UC</h3>
+        <h3>🎁 Invite Friends to GameGalaxy BD</h3>
         <p class="ref-3lines">
-          Invite your squad and friends to top up on GameGalaxy BD using your referral link or code.<br/>
-          Earn milestone rewards step by step and unlock up to 1800 UC bonus on qualifying referrals.<br/>
-          Copy your link below and submit your referral bonus claim once your referrals complete orders.
+          Share your personal referral link with friends and squadmates.<br/>
+          They can browse games, choose top-up packs, and join tournaments easily.<br/>
+          Copy your link below anytime to invite new players.
         </p>
 
         <div class="ref-logic-bar">
-          <span class="ref-code-pill" id="referralLinkDisplay">https://gamegalaxybd.com/?ref=GG-GUEST1800</span>
+          <span class="ref-code-pill" id="referralLinkDisplay">https://gamegalaxybd.com/?ref=GG-GUEST</span>
           <button type="button" class="ref-act-btn" id="copyReferralBtn">Copy Link</button>
-          <button type="button" class="ref-claim-btn" id="claimReferralBtn">Claim Bonus (Up to 1800 UC)</button>
-        </div>
-
-        <div class="ref-tiers">
-          <div class="ref-tier-box">
-            <strong>Tier 1 • +300 UC</strong>
-            <span>5 Qualified Referrals</span>
-          </div>
-          <div class="ref-tier-box">
-            <strong>Tier 2 • +600 UC</strong>
-            <span>12 Qualified Referrals</span>
-          </div>
-          <div class="ref-tier-box">
-            <strong>Max Tier • +900 UC (1800 UC Total)</strong>
-            <span>25 Qualified Referrals</span>
-          </div>
         </div>
 
         <div class="feedback-box" id="referralFeedback"></div>
@@ -1681,6 +1673,12 @@
         <button type="button" class="x-btn" id="closeCheckoutModal">×</button>
       </div>
 
+      <!-- 5-Minute Delivery Countdown -->
+      <div class="delivery-timer-bar" id="deliveryTimerBar">
+        <span id="deliveryTimerStatus">⏱️ UC will arrive within 5 minutes time remaining</span>
+        <span class="timer-badge" id="deliveryCountdownText">05:00</span>
+      </div>
+
       <div class="popup-summary-strip">
         <div>
           <div style="font-size:11px; color:var(--text-muted);" id="popGameLabel">PUBG Mobile</div>
@@ -1700,12 +1698,13 @@
         <div class="pay-choice-grid" id="popPayChoiceGrid"></div>
 
         <div class="acc-detail-card">
-          <div style="font-size:10.5px; color:var(--text-muted); margin-bottom:3px;">Send Payment To:</div>
+          <div style="font-size:10.5px; color:var(--text-muted); margin-bottom:4px;">Send Payment To:</div>
           <div class="acc-flex">
-            <span class="acc-num" id="popAccNumber">01XXXXXXXXX</span>
+            <span class="acc-num" id="popAccNumber">01307624549</span>
             <button type="button" class="copy-sm" id="popCopyAccBtn">Copy</button>
           </div>
-          <div style="font-size:11px; color:var(--text-muted); margin-top:5px;" id="popPayNote"></div>
+          <div class="pay-only-rule" id="popPayOnlyRule">Send Money &amp; Cash In Only</div>
+          <div class="pay-sub-note" id="popPayNote"></div>
         </div>
 
         <label class="input-lbl" for="popTrxInput">Transaction ID (TrxID) / Hash *</label>
@@ -1777,7 +1776,7 @@
     const CHAT_ID = "7920311549";
 
     const SUPPORT_LINKS = {
-      whatsapp: "https://wa.me/8801XXXXXXXXX?text=Hello%20GameGalaxy%20BD%20Support",
+      whatsapp: "https://wa.me/8801307624549?text=Hello%20GameGalaxy%20BD%20Support",
       telegram: "https://t.me/YourSupportUsername",
       messenger: "https://m.me/YourPageUsername"
     };
@@ -1791,16 +1790,74 @@
     ];
 
     const PAYMENT_METHODS = [
-      { id: "bKash", name: "bKash", short: "bK", color: "#e2136e", img: "bkash.jpg", account: "01XXXXXXXXX (Personal)", note: "Send Money and enter the TrxID." },
-      { id: "Nagad", name: "Nagad", short: "NG", color: "#f97316", img: "nagad.jpg", account: "01XXXXXXXXX (Personal)", note: "Send Money and enter the TrxID." },
-      { id: "Rocket", name: "Rocket", short: "RK", color: "#8b5cf6", img: "rocket.jpg", account: "01XXXXXXXXX-X", note: "Send Money and enter the TrxID." },
-      { id: "Upay", name: "Upay", short: "UP", color: "#eab308", img: "upay.jpg", account: "01XXXXXXXXX", note: "Send Money and enter the TrxID." },
-      { id: "USDT", name: "USDT (TRC20)", short: "USDT", color: "#16a34a", img: "usdt.jpg", account: "YOUR_TRC20_ADDRESS", note: "Send exact USDT via TRC20 and enter TxHash." },
-      { id: "Bank Transfer", name: "Bank Transfer", short: "BNK", color: "#2563eb", img: "bank.jpg", account: "Bank Acc: XXXXXXXXXXXXXX", note: "Complete transfer and enter reference / TrxID." }
+      {
+        id: "bKash",
+        name: "bKash",
+        short: "bK",
+        color: "#e2136e",
+        img: "bkash.jpg",
+        account: "01307624549",
+        copyText: "01307624549",
+        onlyRule: "Send Money & Cash In Only",
+        note: "Use Send Money or Cash In only, then enter the TrxID."
+      },
+      {
+        id: "Nagad",
+        name: "Nagad",
+        short: "NG",
+        color: "#f97316",
+        img: "nagad.jpg",
+        account: "01935514125",
+        copyText: "01935514125",
+        onlyRule: "Send Money & Cash In Only",
+        note: "Use Send Money or Cash In only, then enter the TrxID."
+      },
+      {
+        id: "Rocket",
+        name: "Rocket",
+        short: "RK",
+        color: "#8b5cf6",
+        img: "rocket.jpg",
+        account: "01935514125",
+        copyText: "01935514125",
+        onlyRule: "Send Money & Cash In Only",
+        note: "Use Send Money or Cash In only, then enter the TrxID."
+      },
+      {
+        id: "Upay",
+        name: "Upay",
+        short: "UP",
+        color: "#eab308",
+        img: "upay.jpg",
+        account: "01935514125",
+        copyText: "01935514125",
+        onlyRule: "Send Money & Cash In Only",
+        note: "Use Send Money or Cash In only, then enter the TrxID."
+      },
+      {
+        id: "USDT",
+        name: "USDT (TRC20)",
+        short: "USDT",
+        color: "#16a34a",
+        img: "usdt.jpg",
+        account: "YOUR_TRC20_ADDRESS",
+        copyText: "YOUR_TRC20_ADDRESS",
+        onlyRule: "Send Money & Cash In Only",
+        note: "Send via TRC20 network and enter the TxHash."
+      },
+      {
+        id: "Bank Transfer",
+        name: "Bank Transfer",
+        short: "BNK",
+        color: "#2563eb",
+        img: "bank.jpg",
+        account: "Bank: IBBL (NPSB Only)\nHolder: Md Raju Sikder\nAcc No: 20503380202424014",
+        copyText: "20503380202424014",
+        onlyRule: "Send Money & Cash In Only • NPSB Only",
+        note: "IBBL • Account Holder: Md Raju Sikder • NPSB transfer only."
+      }
     ];
 
-    // Small / up to 600 UC -> uc1.jpg or uc2.jpg randomly
-    // Above 600 UC -> uc3.jpg or uc4.jpg randomly
     function pickUcImageByAmount(ucAmount) {
       if (ucAmount <= 600) {
         return Math.random() < 0.5 ? "uc1.jpg" : "uc2.jpg";
@@ -1808,7 +1865,6 @@
       return Math.random() < 0.5 ? "uc3.jpg" : "uc4.jpg";
     }
 
-    // Grand Opening discount: 10 to 200 BDT less than reference prices
     const PUBG_GRAND_OPENING_PACKS = [
       { qty: "30 UC", ucNum: 30, bonus: "", refPrice: 54, strike: 59, discount: 10, off: "-8.47%", pop: "" },
       { qty: "60 UC", ucNum: 60, bonus: "", refPrice: 109, strike: 119, discount: 12, off: "-8.4%", pop: "Popular" },
@@ -2008,6 +2064,8 @@
     let currentPay = PAYMENT_METHODS[0];
     let signedInUser = null;
     let sessionOrders = [];
+    let orderTimerInterval = null;
+    let remainingSeconds = 300;
 
     const homeView = document.getElementById("homeView");
     const gameDetailView = document.getElementById("gameDetailView");
@@ -2020,9 +2078,44 @@
     document.querySelectorAll(".js-ms-link").forEach((a) => (a.href = SUPPORT_LINKS.messenger));
     document.getElementById("ftYear").textContent = new Date().getFullYear();
 
+    function formatTimeMMSS(sec) {
+      const safe = Math.max(0, sec);
+      const mins = String(Math.floor(safe / 60)).padStart(2, "0");
+      const rem = String(safe % 60).padStart(2, "0");
+      return `${mins}:${rem}`;
+    }
+
+    function stopDeliveryTimer() {
+      if (orderTimerInterval) {
+        clearInterval(orderTimerInterval);
+        orderTimerInterval = null;
+      }
+    }
+
+    function startDeliveryTimer(seconds = 300) {
+      stopDeliveryTimer();
+      remainingSeconds = seconds;
+      const countdownEl = document.getElementById("deliveryCountdownText");
+      const statusEl = document.getElementById("deliveryTimerStatus");
+      statusEl.textContent = `⏱️ ${currentGame.currency} will arrive within 5 minutes time remaining`;
+      countdownEl.textContent = formatTimeMMSS(remainingSeconds);
+
+      orderTimerInterval = setInterval(() => {
+        remainingSeconds -= 1;
+        if (remainingSeconds <= 0) {
+          remainingSeconds = 0;
+          countdownEl.textContent = "00:00";
+          statusEl.textContent = "⏱️ 5-minute window finished — contact support if pending";
+          stopDeliveryTimer();
+          return;
+        }
+        countdownEl.textContent = formatTimeMMSS(remainingSeconds);
+      }, 1000);
+    }
+
     function getReferralCode() {
-      const base = signedInUser && signedInUser.info ? signedInUser.info : "GUEST1800";
-      const clean = base.replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 10) || "GUEST1800";
+      const base = signedInUser && signedInUser.info ? signedInUser.info : "GUEST";
+      const clean = base.replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 10) || "GUEST";
       return `GG-${clean}`;
     }
 
@@ -2178,7 +2271,7 @@
       });
     }
 
-    // Referral Logic Buttons
+    // Simple Referral Copy Button
     const referralFeedback = document.getElementById("referralFeedback");
     document.getElementById("copyReferralBtn").addEventListener("click", async () => {
       const link = getReferralLink();
@@ -2188,29 +2281,7 @@
         referralFeedback.textContent = `Copied referral link: ${link}`;
       } catch {
         referralFeedback.className = "feedback-box ok";
-        referralFeedback.textContent = `Referral Code: ${getReferralCode()} — Share with friends to earn up to 1800 UC!`;
-      }
-    });
-
-    document.getElementById("claimReferralBtn").addEventListener("click", async () => {
-      const code = getReferralCode();
-      const userInfo = signedInUser ? signedInUser.info : "Guest User";
-      const rMsg =
-        `🎁 *Referral Bonus Claim (Up to 1800 UC) — GameGalaxy BD*\n` +
-        `━━━━━━━━━━━━━━━━━━\n` +
-        `🔗 *Referral Code:* \`${code}\`\n` +
-        `👤 *User:* ${userInfo}`;
-      try {
-        await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ chat_id: CHAT_ID, text: rMsg, parse_mode: "Markdown" })
-        });
-        referralFeedback.className = "feedback-box ok";
-        referralFeedback.textContent = `Referral bonus claim (${code}, up to 1800 UC) sent for verification!`;
-      } catch {
-        referralFeedback.className = "feedback-box err";
-        referralFeedback.textContent = "Network error while submitting referral bonus claim.";
+        referralFeedback.textContent = `Referral link: ${link}`;
       }
     });
 
@@ -2236,6 +2307,7 @@
 
     function syncPopupPayBox() {
       document.getElementById("popAccNumber").textContent = currentPay.account;
+      document.getElementById("popPayOnlyRule").textContent = currentPay.onlyRule || "Send Money & Cash In Only";
       document.getElementById("popPayNote").textContent = currentPay.note;
       document.getElementById("popCopyAccBtn").textContent = "Copy";
     }
@@ -2250,16 +2322,20 @@
       popFeedback.className = "feedback-box";
       renderPopupPayChoices();
       syncPopupPayBox();
+      startDeliveryTimer(300);
       checkoutModal.classList.add("open");
     }
 
-    document.getElementById("closeCheckoutModal").addEventListener("click", () => {
+    function closeCheckoutPopup() {
       checkoutModal.classList.remove("open");
-    });
+      stopDeliveryTimer();
+    }
+
+    document.getElementById("closeCheckoutModal").addEventListener("click", closeCheckoutPopup);
 
     document.getElementById("popCopyAccBtn").addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(currentPay.account);
+        await navigator.clipboard.writeText(currentPay.copyText || currentPay.account);
         document.getElementById("popCopyAccBtn").textContent = "Copied ✓";
       } catch {
         document.getElementById("popCopyAccBtn").textContent = "Failed";
@@ -2286,7 +2362,7 @@
         `🆔 *Player UID:* \`${uid}\`\n` +
         `💎 *Pack:* ${currentPack.qty}\n` +
         `💰 *Price:* ৳${currentPack.price} BDT\n` +
-        `💳 *Payment:* ${currentPay.name}\n` +
+        `💳 *Payment:* ${currentPay.name} (${currentPay.onlyRule || "Send Money & Cash In Only"})\n` +
         `🧾 *TrxID:* \`${trx}\`\n` +
         `📞 *Contact:* ${contact}\n` +
         `👤 *Account:* ${signedInUser ? signedInUser.info : "Guest"}\n` +
@@ -2327,7 +2403,7 @@
             time: bdTime
           });
           popFeedback.className = "feedback-box ok";
-          popFeedback.textContent = "Order sent! We will process your top-up after TrxID verification.";
+          popFeedback.textContent = `Order sent! ${currentGame.currency} will be delivered within the 5-minute window after verification.`;
           document.getElementById("popTrxInput").value = "";
         } else {
           popFeedback.className = "feedback-box err";
@@ -2409,7 +2485,8 @@
       document.getElementById("infoModalBody").innerHTML = PAYMENT_METHODS.map(
         (p) =>
           `<div style="padding:8px; border:1px solid var(--border); border-radius:9px; margin-bottom:8px;">
-            <b>${p.name}</b><br/><span style="color:#fcd34d;">${p.account}</span>
+            <b>${p.name}</b> (${p.onlyRule || "Send Money & Cash In Only"})<br/>
+            <span style="color:#fcd34d; white-space:pre-line;">${p.account}</span>
           </div>`
       ).join("");
       infoModal.classList.add("open");
@@ -2521,7 +2598,7 @@
     document.getElementById("notifBtn").addEventListener("click", () => {
       document.getElementById("infoModalTitle").textContent = "Notifications";
       document.getElementById("infoModalBody").innerHTML =
-        "<p>🎉 Grand Opening Sale is live! Get ৳10–৳200 off across top-up packs and up to 1800 UC referral bonus.</p>";
+        "<p>🎉 Grand Opening Sale is live! Get ৳10–৳200 off across top-up packs with fast UID delivery.</p>";
       infoModal.classList.add("open");
     });
 
