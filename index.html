@@ -3,38 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Game Galaxy - Slot Practice UI</title>
+  <title>Game Galaxy - Lobby to Slot Game UI</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
     body {
-      background: #0d0d0d;
+      background: #0b0b0d;
       color: #ffffff;
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 76px;
-      position: relative;
+      padding-bottom: 72px;
       overflow-x: hidden;
     }
 
-    /* Header */
+    /* ================= LOBBY HEADER ================= */
     .header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: #141414;
+      z-index: 40;
+      background: #141416;
       padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #242424;
+      border-bottom: 1px solid #242428;
     }
     .header-left { display: flex; align-items: center; gap: 10px; }
     .drawer-btn {
       width: 34px;
       height: 34px;
       border-radius: 8px;
-      background: #1f1f1f;
+      background: #1f1f23;
       border: 1px solid #333;
       color: #ff9800;
       font-size: 18px;
@@ -44,12 +43,12 @@
     .brand span:first-child { color: #facc15; }
     .brand span:last-child { color: #22c55e; margin-left: 4px; }
 
-    .header-right { display: flex; align-items: center; gap: 8px; }
+    .header-right { display: flex; align-items: center; gap: 7px; }
     .pts-pill {
-      background: #222;
-      border: 1px solid #383838;
+      background: #202024;
+      border: 1px solid #36363c;
       color: #ff9800;
-      padding: 6px 10px;
+      padding: 5px 10px;
       border-radius: 20px;
       font-size: 12px;
       font-weight: 700;
@@ -68,36 +67,24 @@
       background: linear-gradient(180deg, #ff9d00, #e66b00);
       border: none;
       color: #fff;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .user-chip {
-      background: #1e293b;
-      border: 1px solid #334155;
-      color: #f8fafc;
-      padding: 6px 10px;
+      padding: 6px 13px;
       border-radius: 20px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* Main Container */
+    /* ================= LOBBY BODY ================= */
     .container { padding: 12px; }
-
-    /* Hero Banner */
     .hero-banner {
-      background: linear-gradient(135deg, #14532d, #064e3b, #1e1b4b);
-      border: 1px solid #2d2d2d;
+      background: linear-gradient(135deg, #4c1d95, #1e1b4b, #0f172a);
+      border: 1px solid #312e81;
       border-radius: 14px;
       padding: 16px;
       margin-bottom: 12px;
     }
-    .hero-banner h2 { font-size: 18px; color: #fde047; margin-bottom: 5px; }
-    .hero-banner p { font-size: 12px; color: #e5e7eb; margin-bottom: 10px; }
+    .hero-banner h2 { font-size: 18px; color: #fde047; margin-bottom: 4px; }
+    .hero-banner p { font-size: 12px; color: #cbd5e1; margin-bottom: 10px; }
     .hero-cta {
       background: #facc15;
       color: #000;
@@ -109,153 +96,74 @@
       cursor: pointer;
     }
 
-    /* 3 Shortcut Cards */
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .quick-card {
-      border-radius: 10px;
-      padding: 11px 8px;
-      font-size: 12px;
-      font-weight: 800;
-      min-height: 68px;
+    .section-head {
       display: flex;
-      flex-direction: column;
       justify-content: space-between;
-      cursor: pointer;
+      align-items: center;
+      margin: 10px 0;
     }
-    .qc-orange { background: linear-gradient(135deg, #d97706, #92400e); }
-    .qc-red { background: linear-gradient(135deg, #dc2626, #7f1d1d); }
-    .qc-purple { background: linear-gradient(135deg, #7c3aed, #4c1d95); }
-    .quick-card small { font-size: 9px; font-weight: 500; opacity: 0.9; }
-
-    /* Slot Game Arena */
-    .slot-arena {
-      background: #161616;
-      border: 1px solid #2b2b2b;
+    .section-head h3 { font-size: 15px; font-weight: 700; }
+    .badge-all {
+      background: #ff8800;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
       border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
     }
-    .slot-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .slot-mode-badge {
-      font-size: 11px;
-      background: #262626;
-      color: #facc15;
-      padding: 4px 10px;
-      border-radius: 12px;
-      font-weight: 700;
-    }
-    .free-spin-tag {
-      font-size: 11px;
-      background: #14532d;
-      color: #86efac;
-      padding: 4px 10px;
-      border-radius: 12px;
-      font-weight: 700;
-      display: none;
-    }
-    .reels-grid {
-      background: #0f0f0f;
-      border: 1px solid #2a2a2a;
-      border-radius: 12px;
-      padding: 12px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .reel {
-      background: #1c1c1c;
-      border: 1px solid #2f2f2f;
-      border-radius: 10px;
-      height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 38px;
-      transition: transform 0.12s ease, border-color 0.12s ease;
-    }
-    .reel.spinning {
-      transform: scale(1.04);
-      border-color: #ff9800;
-    }
-    .slot-msg {
-      text-align: center;
-      font-size: 12px;
-      min-height: 20px;
-      color: #d1d5db;
-      margin-bottom: 12px;
-    }
-    .slot-msg.win { color: #22c55e; font-weight: 700; }
-    .slot-controls {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-    .bet-box {
-      display: flex;
-      align-items: center;
-      background: #101010;
-      border: 1px solid #333;
-      border-radius: 10px;
-      padding: 5px 8px;
-      gap: 8px;
-    }
-    .bet-box button {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      border: none;
-      background: #262626;
-      color: #fff;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .bet-box span { min-width: 34px; text-align: center; font-weight: 700; font-size: 13px; }
-    .spin-btn {
-      flex: 1;
-      height: 42px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(180deg, #ff9d00, #e66b00);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .spin-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    /* Game Selection Grid */
-    .section-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+    /* 3-Column Game Cards */
     .games-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 9px;
     }
     .game-card {
-      background: #181818;
-      border: 1px solid #292929;
-      border-radius: 10px;
+      border-radius: 12px;
+      height: 138px;
       padding: 10px 8px;
-      cursor: pointer;
-      min-height: 92px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      position: relative;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: transform 0.15s ease;
+      overflow: hidden;
     }
-    .game-card.selected { border-color: #ff9800; background: #231a10; }
-    .game-card .g-icon { font-size: 22px; }
-    .game-card .g-name { font-size: 12px; font-weight: 700; color: #fde047; }
-    .game-card .g-type { font-size: 10px; color: #9ca3af; }
+    .game-card:active { transform: scale(0.96); }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mult-tag {
+      background: rgba(0,0,0,0.55);
+      color: #fde047;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .card-center {
+      text-align: center;
+      font-size: 36px;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
+    }
+    .card-bottom { text-align: center; }
+    .card-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+    }
+    .card-provider {
+      font-size: 9px;
+      font-weight: 700;
+      color: #e2e8f0;
+      opacity: 0.85;
+      letter-spacing: 0.5px;
+    }
 
     /* Bottom Nav */
     .bottom-nav {
@@ -265,12 +173,12 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      background: #141414;
-      border-top: 1px solid #262626;
+      background: #141416;
+      border-top: 1px solid #252529;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       padding: 8px 0;
-      z-index: 50;
+      z-index: 40;
     }
     .nav-item {
       display: flex;
@@ -283,66 +191,224 @@
     }
     .nav-item.active { color: #ff8800; font-weight: 700; }
 
-    /* Left Drawer Sidebar */
+    /* ================= LEFT DRAWER ================= */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.65);
+      background: rgba(0,0,0,0.7);
       display: none;
-      z-index: 90;
+      z-index: 80;
     }
     .overlay.open { display: block; }
     .sidebar {
       position: fixed;
       top: 0;
       left: -100%;
-      width: 82%;
-      max-width: 330px;
+      width: 80%;
+      max-width: 320px;
       height: 100vh;
-      background: #121212;
-      z-index: 100;
+      background: #131315;
+      z-index: 90;
       padding: 14px;
-      overflow-y: auto;
       transition: left 0.25s ease;
-      border-right: 1px solid #262626;
+      border-right: 1px solid #26262a;
     }
     .sidebar.open { left: 0; }
-    .drawer-top { display: flex; justify-content: flex-end; margin-bottom: 10px; }
-    .close-btn { background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; }
-    .lang-box {
-      background: #1b1712;
-      border: 1px solid #3a2e1f;
-      border-radius: 25px;
-      padding: 6px 8px 6px 14px;
+    .drawer-item {
+      background: #1c1c20;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    /* ================= FULLSCREEN GAME VIEW ================= */
+    .game-screen {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: radial-gradient(circle at top, #291808, #0b0b0d 65%);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .game-screen.active { display: flex; }
+
+    /* Loading Overlay inside Game */
+    .loader-box {
+      position: absolute;
+      inset: 0;
+      background: #0b0b0d;
+      z-index: 110;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+    }
+    .loader-box.show { display: flex; }
+    .progress-track {
+      width: 70%;
+      height: 8px;
+      background: #222;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff9800, #facc15);
+      transition: width 0.2s ease;
+    }
+
+    .game-topbar {
+      background: rgba(18,18,22,0.92);
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      border-bottom: 1px solid #2b2b30;
     }
-    .lang-toggle {
+    .back-btn {
+      background: #242429;
+      border: 1px solid #383840;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .game-header-title { font-size: 15px; font-weight: 800; color: #fde047; }
+    .sound-btn {
+      background: #242429;
+      border: 1px solid #383840;
+      color: #fff;
       width: 32px;
       height: 32px;
-      border-radius: 50%;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* 5x3 Slot Machine Board */
+    .board-wrap {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .marquee-win {
+      background: rgba(0,0,0,0.55);
+      border: 1px solid #3b2d18;
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #facc15;
+    }
+    .slot-board {
+      background: #121215;
+      border: 2px solid #d97706;
+      border-radius: 14px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      box-shadow: 0 0 25px rgba(217, 119, 6, 0.22);
+    }
+    .reel-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cell {
+      background: linear-gradient(180deg, #1f1f24, #151518);
+      border: 1px solid #2d2d34;
+      border-radius: 8px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .cell.blur {
+      transform: scale(0.94);
+      opacity: 0.7;
+      border-color: #ff9800;
+    }
+    .cell.hit {
+      border-color: #facc15;
+      background: radial-gradient(circle, #422006, #1c1917);
+      transform: scale(1.05);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
+    }
+
+    /* Game Bottom Controls */
+    .game-footer {
+      background: #141418;
+      border-top: 1px solid #28282e;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .stats-row b { color: #ff9800; font-size: 14px; }
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .bet-control {
+      display: flex;
+      align-items: center;
+      background: #1f1f24;
+      border: 1px solid #34343c;
+      border-radius: 12px;
+      padding: 6px 10px;
+      gap: 10px;
+    }
+    .bet-control button {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
       border: none;
-      background: linear-gradient(180deg, #ff9d00, #e66b00);
+      background: #2e2e36;
       color: #fff;
+      font-size: 16px;
       font-weight: bold;
       cursor: pointer;
     }
-    .drawer-menu-item {
-      background: #1a1a1a;
-      border-radius: 10px;
-      padding: 11px 14px;
-      margin-bottom: 8px;
-      font-size: 13px;
+    .spin-trigger {
+      flex: 1;
+      height: 50px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(180deg, #ff9d00, #ea580c);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 1px;
       cursor: pointer;
-      display: flex;
-      justify-content: space-between;
+      box-shadow: 0 4px 15px rgba(234, 88, 12, 0.45);
     }
-    .drawer-menu-item.active { background: #2b1d12; color: #ff9800; font-weight: 700; }
+    .spin-trigger:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    /* Auth Modal (Login / Register) */
-    .modal-backdrop {
+    /* Auth Modal */
+    .modal {
       position: fixed;
       inset: 0;
       background: rgba(0,0,0,0.75);
@@ -350,282 +416,389 @@
       justify-content: center;
       align-items: center;
       padding: 16px;
-      z-index: 120;
+      z-index: 150;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
+    .modal.open { display: flex; }
+    .modal-box {
       width: 100%;
-      max-width: 380px;
-      background: #161616;
-      border: 1px solid #2c2c2c;
+      max-width: 360px;
+      background: #16161a;
+      border: 1px solid #2d2d34;
       border-radius: 14px;
       padding: 18px;
     }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .modal-head h3 { font-size: 17px; }
-    .field {
+    .modal-box input {
       width: 100%;
-      background: #0d0d0d;
-      border: 1px solid #2f2f2f;
+      background: #0d0d10;
+      border: 1px solid #333;
       color: #fff;
-      padding: 11px 12px;
+      padding: 11px;
       border-radius: 10px;
       margin-bottom: 10px;
-      font-size: 13px;
       outline: none;
     }
-    .submit-btn {
-      width: 100%;
-      height: 42px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(180deg, #ff9d00, #e66b00);
-      color: #fff;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      margin-top: 4px;
-    }
-    .switch-auth {
-      margin-top: 12px;
-      text-align: center;
-      font-size: 12px;
-      color: #9ca3af;
-    }
-    .switch-auth span { color: #ff9800; font-weight: 700; cursor: pointer; text-decoration: underline; }
   </style>
 </head>
 <body>
 
-  <!-- Left Drawer & Overlay -->
+  <!-- Left Drawer -->
   <div class="overlay" id="overlay" onclick="toggleDrawer()"></div>
   <aside class="sidebar" id="sidebar">
-    <div class="drawer-top">
-      <button class="close-btn" onclick="toggleDrawer()">✕</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <strong style="color:#ff9800;">MENU</strong>
+      <button onclick="toggleDrawer()" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;">✕</button>
     </div>
-
-    <div class="lang-box">
-      <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;">
-        <span id="langFlag">🇺🇸</span>
-        <span id="langText">English</span>
-      </div>
-      <button class="lang-toggle" onclick="toggleLang()">⇅</button>
-    </div>
-
-    <div class="drawer-menu-item active" onclick="toggleDrawer()"><span>🏠 Home</span><span>›</span></div>
-    <div class="drawer-menu-item" onclick="claimFreeBonus();toggleDrawer();"><span>🎁 +250 Demo Bonus</span><span>›</span></div>
-    <div class="drawer-menu-item" onclick="openAuth('login');toggleDrawer();"><span>🔐 Login</span><span>›</span></div>
-    <div class="drawer-menu-item" onclick="openAuth('register');toggleDrawer();"><span>📝 Register</span><span>›</span></div>
-    <div class="drawer-menu-item" onclick="resetDemo();toggleDrawer();"><span>🔄 Reset Demo Pts</span><span>›</span></div>
+    <div class="drawer-item" onclick="toggleDrawer()"><span>🏠 Games Lobby</span><span>›</span></div>
+    <div class="drawer-item" onclick="addPracticePts();toggleDrawer()"><span>🎁 +500 Practice Pts</span><span>›</span></div>
+    <div class="drawer-item" onclick="openAuth('login');toggleDrawer()"><span>🔐 Login</span><span>›</span></div>
+    <div class="drawer-item" onclick="openAuth('register');toggleDrawer()"><span>📝 Register</span><span>›</span></div>
   </aside>
 
-  <!-- Sticky Header -->
+  <!-- Lobby Top Bar -->
   <header class="header">
     <div class="header-left">
       <button class="drawer-btn" onclick="toggleDrawer()">☰</button>
       <div class="brand"><span>GAME</span><span>GALAXY</span></div>
     </div>
-    <div class="header-right" id="authArea">
-      <span class="pts-pill">Pts: <span id="ptsDisplay">1000</span></span>
+    <div class="header-right" id="headerAuth">
+      <span class="pts-pill">Pts: <span id="lobbyPts">1000</span></span>
       <button class="btn-login" onclick="openAuth('login')">Login</button>
       <button class="btn-register" onclick="openAuth('register')">Register</button>
     </div>
   </header>
 
-  <!-- Main Screen -->
+  <!-- Lobby Content -->
   <main class="container">
     <div class="hero-banner">
-      <h2>SLOT PRACTICE LAB</h2>
-      <p>Test reel matching, multipliers & free spins with practice points</p>
-      <button class="hero-cta" onclick="claimFreeBonus()">+250 PRACTICE PTS</button>
+      <h2>TAP ANY SLOT CARD TO PLAY</h2>
+      <p>Full-screen 5x3 reel demo with sound effects & multiplier lines</p>
+      <button class="hero-cta" onclick="addPracticePts()">+500 FREE DEMO PTS</button>
     </div>
 
-    <div class="quick-grid">
-      <div class="quick-card qc-orange" onclick="claimFreeBonus()">
-        <div>FREE<br>PTS</div>
-        <small>+250 PRACTICE</small>
-      </div>
-      <div class="quick-card qc-red" onclick="openAuth('register')">
-        <div>NEW<br>ACCOUNT</div>
-        <small>LOCAL SAVE</small>
-      </div>
-      <div class="quick-card qc-purple" onclick="selectTheme(2)">
-        <div>ROYAL<br>REELS</div>
-        <small>HIGH MULT</small>
-      </div>
+    <div class="section-head">
+      <h3>🎰 Slots Lobby</h3>
+      <span class="badge-all">All 6</span>
     </div>
 
-    <!-- Active Slot Machine -->
-    <section class="slot-arena">
-      <div class="slot-top">
-        <span class="slot-mode-badge" id="activeThemeLabel">🍒 Classic Fruit Slot</span>
-        <span class="free-spin-tag" id="freeSpinBadge">Free Spins: <span id="freeSpinCount">0</span></span>
-      </div>
-
-      <div class="reels-grid">
-        <div class="reel" id="r0">🍒</div>
-        <div class="reel" id="r1">💎</div>
-        <div class="reel" id="r2">👑</div>
-      </div>
-
-      <div class="slot-msg" id="slotMsg">Select a slot style below & press SPIN</div>
-
-      <div class="slot-controls">
-        <div class="bet-box">
-          <button id="betMinus">-</button>
-          <span id="betAmt">20</span>
-          <button id="betPlus">+</button>
-        </div>
-        <button class="spin-btn" id="spinBtn">SPIN</button>
-      </div>
-    </section>
-
-    <!-- 3 Practice Slot Presets -->
-    <div class="section-title">🎰 Practice Slot Presets</div>
-    <div class="games-grid">
-      <div class="game-card selected" id="preset0" onclick="selectTheme(0)">
-        <div class="g-icon">🍒</div>
-        <div>
-          <div class="g-name">Fruit Rush</div>
-          <div class="g-type">3-Reel Demo</div>
-        </div>
-      </div>
-      <div class="game-card" id="preset1" onclick="selectTheme(1)">
-        <div class="g-icon">⚡</div>
-        <div>
-          <div class="g-name">Power Multiplier</div>
-          <div class="g-type">Bonus Spins</div>
-        </div>
-      </div>
-      <div class="game-card" id="preset2" onclick="selectTheme(2)">
-        <div class="g-icon">👑</div>
-        <div>
-          <div class="g-name">Royal Crown</div>
-          <div class="g-type">High Mult Demo</div>
-        </div>
-      </div>
-    </div>
+    <div class="games-grid" id="lobbyGrid"></div>
   </main>
 
   <!-- Bottom Nav -->
   <nav class="bottom-nav">
     <div class="nav-item active"><span>🏠</span><span>Home</span></div>
-    <div class="nav-item" onclick="claimFreeBonus()"><span>🎁</span><span>Bonus</span></div>
-    <div class="nav-item" onclick="selectTheme(1)"><span>⚡</span><span>Slots</span></div>
+    <div class="nav-item" onclick="addPracticePts()"><span>🎁</span><span>Bonus</span></div>
+    <div class="nav-item" onclick="launchGame(0)"><span>🎰</span><span>Play</span></div>
     <div class="nav-item" onclick="openAuth('login')"><span>🔐</span><span>Login</span></div>
     <div class="nav-item" onclick="openAuth('register')"><span>👤</span><span>Profile</span></div>
   </nav>
 
-  <!-- Login / Register Modal -->
-  <div class="modal-backdrop" id="authModal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="modalTitle">Login</h3>
-        <button class="close-btn" onclick="closeAuth()">✕</button>
+  <!-- Fullscreen Game Screen -->
+  <section class="game-screen" id="gameScreen">
+    <!-- Loading Screen -->
+    <div class="loader-box" id="loaderBox">
+      <div style="font-size:44px;" id="loaderIcon">🃏</div>
+      <div style="font-size:16px;font-weight:800;color:#fde047;" id="loaderTitle">Loading Game...</div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <!-- Game Header -->
+    <div class="game-topbar">
+      <button class="back-btn" onclick="exitGame()">← Lobby</button>
+      <div class="game-header-title" id="activeGameTitle">Super Ace Demo</div>
+      <button class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊</button>
+    </div>
+
+    <!-- Center 5x3 Reels -->
+    <div class="board-wrap">
+      <div class="marquee-win" id="winBanner">Match 3+ symbols across any row!</div>
+      <div class="slot-board" id="slotBoard"></div>
+    </div>
+
+    <!-- Game Controls -->
+    <div class="game-footer">
+      <div class="stats-row">
+        <span>Practice Pts: <b id="gamePts">1000</b></span>
+        <span>Last Win: <b id="lastWin">0</b></span>
       </div>
-      <form id="authForm">
-        <input type="text" class="field" id="authPhone" placeholder="Phone or Username (Practice)" required />
-        <input type="password" class="field" id="authPass" placeholder="Password" required />
-        <input type="password" class="field" id="authConfirm" placeholder="Confirm Password" style="display:none;" />
-        <button type="submit" class="submit-btn" id="modalSubmit">Login</button>
+      <div class="action-row">
+        <div class="bet-control">
+          <button onclick="changeBet(-10)">-</button>
+          <span id="betDisplay" style="font-weight:800;min-width:34px;text-align:center;">20</span>
+          <button onclick="changeBet(10)">+</button>
+        </div>
+        <button class="spin-trigger" id="spinBtn" onclick="spinReels()">SPIN</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Auth Modal -->
+  <div class="modal" id="authModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+        <h3 id="authTitle">Login</h3>
+        <button onclick="closeAuth()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button>
+      </div>
+      <form onsubmit="submitAuth(event)">
+        <input type="text" id="userInput" placeholder="Username / Phone (Practice)" required />
+        <input type="password" id="passInput" placeholder="Password" required />
+        <button type="submit" class="btn-register" style="width:100%;height:40px;font-size:14px;">Continue</button>
       </form>
-      <div class="switch-auth" id="switchAuthText">
-        No account yet? <span onclick="openAuth('register')">Register</span>
-      </div>
     </div>
   </div>
 
   <script>
-    const themes = [
+    const gamesData = [
       {
-        label: "🍒 Fruit Rush Demo",
-        symbols: [
-          { icon: "🍒", m2: 1.5, m3: 4 },
-          { icon: "🍋", m2: 1.8, m3: 5 },
-          { icon: "🔔", m2: 2.2, m3: 8 },
-          { icon: "💎", m2: 3.0, m3: 12 },
-          { icon: "🎁", m2: 1.0, m3: 2, freeSpin: 2 }
-        ]
+        name: "Super Ace",
+        provider: "PRACTICE DEMO",
+        tag: "1000X",
+        icon: "🃏",
+        bg: "linear-gradient(145deg, #b45309, #451a03)",
+        symbols: ["♠️", "♥️", "♦️", "♣️", "🃏", "👑"]
       },
       {
-        label: "⚡ Power Multiplier Demo",
-        symbols: [
-          { icon: "⚡", m2: 2.0, m3: 6 },
-          { icon: "🔥", m2: 2.5, m3: 9 },
-          { icon: "💎", m2: 3.5, m3: 15 },
-          { icon: "👑", m2: 4.0, m3: 20 },
-          { icon: "🎁", m2: 1.5, m3: 3, freeSpin: 3 }
-        ]
+        name: "Fruity Bonanza",
+        provider: "PRACTICE DEMO",
+        tag: "5000X",
+        icon: "🍓",
+        bg: "linear-gradient(145deg, #be185d, #4c0519)",
+        symbols: ["🍒", "🍋", "🍇", "🍉", "🍓", "💎"]
       },
       {
-        label: "👑 Royal Crown Demo",
-        symbols: [
-          { icon: "👑", m2: 3.0, m3: 18 },
-          { icon: "💎", m2: 2.8, m3: 14 },
-          { icon: "🏆", m2: 2.5, m3: 10 },
-          { icon: "⭐", m2: 2.0, m3: 7 },
-          { icon: "🎁", m2: 1.5, m3: 3, freeSpin: 2 }
-        ]
+        name: "Wild Bounty",
+        provider: "PRACTICE DEMO",
+        tag: "2000X",
+        icon: "🤠",
+        bg: "linear-gradient(145deg, #92400e, #27272a)",
+        symbols: ["🤠", "🔫", "💰", "🐎", "⭐", "🏆"]
+      },
+      {
+        name: "Queen of Inca",
+        provider: "PRACTICE DEMO",
+        tag: "3000X",
+        icon: "👸",
+        bg: "linear-gradient(145deg, #065f46, #022c22)",
+        symbols: ["👸", "🗿", "🐍", "🔥", "💎", "👑"]
+      },
+      {
+        name: "Coin Up",
+        provider: "PRACTICE DEMO",
+        tag: "HOT",
+        icon: "🪙",
+        bg: "linear-gradient(145deg, #c2410c, #431407)",
+        symbols: ["🪙", "⚡", "🔔", "💰", "7️⃣", "💎"]
+      },
+      {
+        name: "Jackpot Joker",
+        provider: "PRACTICE DEMO",
+        tag: "VIP",
+        icon: "🤡",
+        bg: "linear-gradient(145deg, #6d28d9, #2e1065)",
+        symbols: ["🤡", "🎭", "🎲", "⭐", "💎", "👑"]
       }
     ];
 
-    let state = JSON.parse(localStorage.getItem("gg_slot_demo")) || {
-      points: 1000,
-      freeSpins: 0,
-      themeIndex: 0,
-      user: null
-    };
-
+    let points = 1000;
     let bet = 20;
-    let spinning = false;
-    let authMode = "login";
+    let activeGame = gamesData[0];
+    let isSpinning = false;
+    let soundOn = true;
+    let audioCtx = null;
 
-    const ptsDisplay = document.getElementById("ptsDisplay");
-    const betAmtEl = document.getElementById("betAmt");
-    const slotMsg = document.getElementById("slotMsg");
-    const spinBtn = document.getElementById("spinBtn");
-    const freeSpinBadge = document.getElementById("freeSpinBadge");
-    const freeSpinCountEl = document.getElementById("freeSpinCount");
-    const reels = [document.getElementById("r0"), document.getElementById("r1"), document.getElementById("r2")];
-
-    function saveState() {
-      localStorage.setItem("gg_slot_demo", JSON.stringify(state));
-      renderUI();
+    // Web Audio API দিয়ে হালকা রিল ও উইন সাউন্ড
+    function playTone(freq, duration, type = "sine") {
+      if (!soundOn) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
     }
 
-    function renderUI() {
-      ptsDisplay.textContent = state.points;
-      betAmtEl.textContent = bet;
-      document.getElementById("activeThemeLabel").textContent = themes[state.themeIndex].label;
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById("soundToggle").textContent = soundOn ? "🔊" : "🔇";
+    }
 
-      [0, 1, 2].forEach((i) => {
-        document.getElementById("preset" + i).classList.toggle("selected", i === state.themeIndex);
-      });
+    // লবিতে ৬টি গেম কার্ড রেন্ডার করা
+    function renderLobby() {
+      const grid = document.getElementById("lobbyGrid");
+      grid.innerHTML = gamesData.map((g, idx) => `
+        <div class="game-card" style="background:${g.bg};" onclick="launchGame(${idx})">
+          <div class="card-top">
+            <span class="mult-tag">${g.tag}</span>
+            <span style="font-size:12px;">🤍</span>
+          </div>
+          <div class="card-center">${g.icon}</div>
+          <div class="card-bottom">
+            <div class="card-title">${g.name}</div>
+            <div class="card-provider">${g.provider}</div>
+          </div>
+        </div>
+      `).join("");
+    }
 
-      if (state.freeSpins > 0) {
-        freeSpinBadge.style.display = "inline-block";
-        freeSpinCountEl.textContent = state.freeSpins;
-      } else {
-        freeSpinBadge.style.display = "none";
+    // কার্ডে ক্লিক করলে লোডিং হয়ে ফুল-স্ক্রিন গেমে ঢোকা
+    function launchGame(idx) {
+      activeGame = gamesData[idx];
+      document.getElementById("activeGameTitle").textContent = activeGame.name;
+      document.getElementById("loaderIcon").textContent = activeGame.icon;
+      document.getElementById("loaderTitle").textContent = `Entering ${activeGame.name}...`;
+
+      const screen = document.getElementById("gameScreen");
+      const loader = document.getElementById("loaderBox");
+      const fill = document.getElementById("progressFill");
+
+      screen.classList.add("active");
+      loader.classList.add("show");
+      fill.style.width = "10%";
+
+      buildBoard();
+      updatePointsUI();
+
+      setTimeout(() => { fill.style.width = "65%"; }, 200);
+      setTimeout(() => { fill.style.width = "100%"; }, 450);
+      setTimeout(() => {
+        loader.classList.remove("show");
+        document.getElementById("winBanner").textContent = `${activeGame.name} Ready! Press SPIN`;
+      }, 650);
+    }
+
+    function exitGame() {
+      if (isSpinning) return;
+      document.getElementById("gameScreen").classList.remove("active");
+    }
+
+    // ৫ কলাম x ৩ সারি বোর্ড তৈরি
+    function buildBoard() {
+      const board = document.getElementById("slotBoard");
+      board.innerHTML = "";
+      for (let c = 0; c < 5; c++) {
+        const col = document.createElement("div");
+        col.className = "reel-col";
+        for (let r = 0; r < 3; r++) {
+          const cell = document.createElement("div");
+          cell.className = "cell";
+          cell.id = `cell-${c}-${r}`;
+          cell.textContent = randomSym();
+          col.appendChild(cell);
+        }
+        board.appendChild(col);
+      }
+    }
+
+    function randomSym() {
+      const syms = activeGame.symbols;
+      return syms[Math.floor(Math.random() * syms.length)];
+    }
+
+    function updatePointsUI() {
+      document.getElementById("lobbyPts").textContent = points;
+      document.getElementById("gamePts").textContent = points;
+      document.getElementById("betDisplay").textContent = bet;
+    }
+
+    function addPracticePts() {
+      points += 500;
+      updatePointsUI();
+    }
+
+    function changeBet(delta) {
+      if (isSpinning) return;
+      const next = bet + delta;
+      if (next >= 10 && next <= 200) {
+        bet = next;
+        updatePointsUI();
+      }
+    }
+
+    function spinReels() {
+      if (isSpinning) return;
+      if (bet > points) {
+        document.getElementById("winBanner").textContent = "Not enough practice pts! Add +500 in Lobby.";
+        return;
       }
 
-      const authArea = document.getElementById("authArea");
-      if (state.user) {
-        authArea.innerHTML = `
-          <span class="pts-pill">Pts: <span id="ptsDisplay">${state.points}</span></span>
-          <span class="user-chip" onclick="logoutUser()">👤 ${state.user} (Out)</span>
-        `;
+      isSpinning = true;
+      points -= bet;
+      updatePointsUI();
+      document.getElementById("spinBtn").disabled = true;
+      document.getElementById("winBanner").textContent = "Spinning...";
+
+      // আগের হাইলাইট মুছে ফেলা
+      for (let c = 0; c < 5; c++) {
+        for (let r = 0; r < 3; r++) {
+          const el = document.getElementById(`cell-${c}-${r}`);
+          el.classList.remove("hit");
+          el.classList.add("blur");
+        }
+      }
+
+      const finalMatrix = Array.from({ length: 5 }, () =>
+        Array.from({ length: 3 }, () => randomSym())
+      );
+
+      const spinTimers = [];
+      for (let c = 0; c < 5; c++) {
+        spinTimers[c] = setInterval(() => {
+          for (let r = 0; r < 3; r++) {
+            document.getElementById(`cell-${c}-${r}`).textContent = randomSym();
+          }
+        }, 70);
+
+        // একে একে ৫টি কলাম থামানো
+        setTimeout(() => {
+          clearInterval(spinTimers[c]);
+          playTone(220 + c * 45, 0.08, "triangle");
+          for (let r = 0; r < 3; r++) {
+            const cell = document.getElementById(`cell-${c}-${r}`);
+            cell.textContent = finalMatrix[c][r];
+            cell.classList.remove("blur");
+          }
+
+          if (c === 4) {
+            calculateLines(finalMatrix);
+            isSpinning = false;
+            document.getElementById("spinBtn").disabled = false;
+          }
+        }, 450 + c * 220);
+      }
+    }
+
+    // বাম থেকে ডানে ৩, ৪ বা ৫টি সিম্বল মিললে হিসাব
+    function calculateLines(matrix) {
+      let totalWin = 0;
+      for (let r = 0; r < 3; r++) {
+        const first = matrix[0][r];
+        let streak = 1;
+        for (let c = 1; c < 5; c++) {
+          if (matrix[c][r] === first) streak++;
+          else break;
+        }
+        if (streak >= 3) {
+          const mult = streak === 3 ? 2.5 : streak === 4 ? 6 : 15;
+          totalWin += Math.round(bet * mult);
+          for (let c = 0; c < streak; c++) {
+            document.getElementById(`cell-${c}-${r}`).classList.add("hit");
+          }
+        }
+      }
+
+      document.getElementById("lastWin").textContent = totalWin;
+      if (totalWin > 0) {
+        points += totalWin;
+        updatePointsUI();
+        document.getElementById("winBanner").textContent = `BIG MATCH! +${totalWin} Practice Pts!`;
+        playTone(523, 0.12);
+        setTimeout(() => playTone(659, 0.18), 110);
       } else {
-        authArea.innerHTML = `
-          <span class="pts-pill">Pts: <span id="ptsDisplay">${state.points}</span></span>
-          <button class="btn-login" onclick="openAuth('login')">Login</button>
-          <button class="btn-register" onclick="openAuth('register')">Register</button>
-        `;
+        document.getElementById("winBanner").textContent = "No line match. Spin again!";
       }
     }
 
@@ -634,157 +807,25 @@
       document.getElementById("overlay").classList.toggle("open");
     }
 
-    function toggleLang() {
-      const isEng = document.getElementById("langText").textContent === "English";
-      document.getElementById("langFlag").textContent = isEng ? "🇧🇩" : "🇺🇸";
-      document.getElementById("langText").textContent = isEng ? "বাংলা" : "English";
-    }
-
-    function selectTheme(idx) {
-      if (spinning) return;
-      state.themeIndex = idx;
-      saveState();
-      slotMsg.className = "slot-msg";
-      slotMsg.textContent = `Switched to ${themes[idx].label}`;
-    }
-
-    function claimFreeBonus() {
-      state.points += 250;
-      saveState();
-      slotMsg.className = "slot-msg win";
-      slotMsg.textContent = "Added +250 practice points!";
-    }
-
-    function resetDemo() {
-      state.points = 1000;
-      state.freeSpins = 0;
-      saveState();
-      slotMsg.className = "slot-msg";
-      slotMsg.textContent = "Demo reset to 1000 practice points.";
-    }
-
-    document.getElementById("betMinus").onclick = () => {
-      if (!spinning && bet > 10) { bet -= 10; betAmtEl.textContent = bet; }
-    };
-    document.getElementById("betPlus").onclick = () => {
-      if (!spinning && bet < 200) { bet += 10; betAmtEl.textContent = bet; }
-    };
-
-    function pickSym() {
-      const list = themes[state.themeIndex].symbols;
-      return list[Math.floor(Math.random() * list.length)];
-    }
-
-    function evaluateSpin(res) {
-      const [a, b, c] = res;
-      slotMsg.className = "slot-msg";
-
-      if (a.freeSpin && a.icon === b.icon && b.icon === c.icon) {
-        state.freeSpins += a.freeSpin;
-        const bonusPts = bet * a.m3;
-        state.points += bonusPts;
-        slotMsg.className = "slot-msg win";
-        slotMsg.textContent = `3x ${a.icon}! +${bonusPts} pts & +${a.freeSpin} Free Spins!`;
-      } else if (a.icon === b.icon && b.icon === c.icon) {
-        const winPts = Math.round(bet * a.m3);
-        state.points += winPts;
-        slotMsg.className = "slot-msg win";
-        slotMsg.textContent = `3x ${a.icon} Match! +${winPts} pts (${a.m3}x)`;
-      } else if (a.icon === b.icon || b.icon === c.icon || a.icon === c.icon) {
-        const m = (a.icon === b.icon || a.icon === c.icon) ? a : b;
-        const winPts = Math.round(bet * m.m2);
-        state.points += winPts;
-        slotMsg.className = "slot-msg win";
-        slotMsg.textContent = `2x ${m.icon} Match! +${winPts} pts (${m.m2}x)`;
-      } else {
-        slotMsg.textContent = "No match this round. Try again!";
-      }
-      saveState();
-    }
-
-    spinBtn.onclick = () => {
-      if (spinning) return;
-
-      const usingFreeSpin = state.freeSpins > 0;
-      if (!usingFreeSpin) {
-        if (bet > state.points) {
-          slotMsg.className = "slot-msg";
-          slotMsg.textContent = "Not enough practice points! Claim +250 bonus.";
-          return;
-        }
-        state.points -= bet;
-      } else {
-        state.freeSpins -= 1;
-      }
-
-      spinning = true;
-      spinBtn.disabled = true;
-      slotMsg.className = "slot-msg";
-      slotMsg.textContent = usingFreeSpin ? "Spinning using Free Spin..." : "Spinning reels...";
-      saveState();
-
-      reels.forEach((r) => r.classList.add("spinning"));
-      const loop = setInterval(() => {
-        reels.forEach((r) => { r.textContent = pickSym().icon; });
-      }, 75);
-
-      const finalRes = [pickSym(), pickSym(), pickSym()];
-      finalRes.forEach((sym, idx) => {
-        setTimeout(() => {
-          reels[idx].textContent = sym.icon;
-          reels[idx].classList.remove("spinning");
-          if (idx === 2) {
-            clearInterval(loop);
-            evaluateSpin(finalRes);
-            spinning = false;
-            spinBtn.disabled = false;
-          }
-        }, 600 + idx * 320);
-      });
-    };
-
-    /* Auth Modal Logic (Local Practice Only) */
     function openAuth(mode) {
-      authMode = mode;
+      document.getElementById("authTitle").textContent = mode === "login" ? "Login" : "Register";
       document.getElementById("authModal").classList.add("open");
-      document.getElementById("modalTitle").textContent = mode === "login" ? "Login" : "Register";
-      document.getElementById("modalSubmit").textContent = mode === "login" ? "Login" : "Create Account";
-      document.getElementById("authConfirm").style.display = mode === "register" ? "block" : "none";
-      document.getElementById("switchAuthText").innerHTML = mode === "login"
-        ? `No account yet? <span onclick="openAuth('register')">Register</span>`
-        : `Already have an account? <span onclick="openAuth('login')">Login</span>`;
     }
-
     function closeAuth() {
       document.getElementById("authModal").classList.remove("open");
     }
-
-    function logoutUser() {
-      state.user = null;
-      saveState();
+    function submitAuth(e) {
+      e.preventDefault();
+      const user = document.getElementById("userInput").value.trim();
+      if (!user) return;
+      document.getElementById("headerAuth").innerHTML = `
+        <span class="pts-pill">Pts: <span id="lobbyPts">${points}</span></span>
+        <span class="pts-pill" style="color:#fff;">👤 ${user}</span>
+      `;
+      closeAuth();
     }
 
-    document.getElementById("authForm").onsubmit = (e) => {
-      e.preventDefault();
-      const phone = document.getElementById("authPhone").value.trim();
-      const pass = document.getElementById("authPass").value;
-      const confirmPass = document.getElementById("authConfirm").value;
-
-      if (authMode === "register" && pass !== confirmPass) {
-        alert("Passwords do not match!");
-        return;
-      }
-      if (!phone || !pass) return;
-
-      state.user = phone;
-      saveState();
-      closeAuth();
-      document.getElementById("authForm").reset();
-      slotMsg.className = "slot-msg win";
-      slotMsg.textContent = `Welcome, ${phone}! Practice progress saved locally.`;
-    };
-
-    renderUI();
+    renderLobby();
   </script>
 </body>
 </html>
